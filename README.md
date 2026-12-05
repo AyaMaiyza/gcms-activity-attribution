@@ -145,12 +145,26 @@ torsion. No model can recover what the descriptor has already discarded.
 | ECFP4 count-based | 11 / 11 | no (ρ = −0.64) |
 | **atom-pair count-based** | 11 / 11 | **yes (ρ = +0.93)** |
 
-And a second consequence, which is why an aggregate benchmark is not the test:
-on 12,563 structures measured against one *S. aureus* strain — 11,340 aromatic,
-**12** acyclic lipids — leave-publication-out AUROC is 0.666 for count ECFP and
-0.633 for atom-pair. The aggregate selects ECFP: the descriptor that learns this
-series backwards. A minority chemotype cannot move an aggregate metric, however
-badly the chosen descriptor serves it.
+This was then tested properly — eight organisms, nine descriptors, five models,
+leave-publication-out — and the full result is in
+[BENCHMARK_RESULTS.md](BENCHMARK_RESULTS.md). Two things came out of it.
+
+The degeneracy generalises: **three widely used descriptor families** (ECFP
+binary, RDKit path, MACCS) collapse three of four reference series to one point.
+
+But the hypothesis that an aggregate benchmark would *prefer* a degenerate
+descriptor was **refuted**: the aggregate selected ECFP4 count, which collapses
+nothing. What is true is weaker and about detection, not bias — the metric is
+blind to the problem. All nine descriptors fall within 0.046 AUROC of each other,
+the per-organism winner is unstable (six different winners across eight
+organisms), and **in three of the eight the best descriptor by the standard
+metric is one that collapses series entirely**.
+
+So atom-pair is used here on narrow grounds, honestly stated: it is *not* the
+best by aggregate AUROC — fourth of nine, 0.007 behind ECFP4 count — but it
+separates every reference series and is the only descriptor that ranks them in
+the right direction. For read-across among lipids that matters more than 0.007
+on a mostly-aromatic benchmark.
 
 ## Check it before trusting it
 

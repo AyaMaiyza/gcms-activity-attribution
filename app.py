@@ -311,13 +311,27 @@ measured analogue and labels it an estimate.
 with st.expander("Why atom-pair fingerprints, not ECFP"):
     st.markdown("""
 Similarity search uses atom-pair fingerprints, which encode topological distances.
-Binary circular fingerprints cannot be used here: **ECFP4 assigns Tanimoto 1.000 to
-every saturated fatty acid from C7 to C20, and to every 1-alkanol from C6 to C20** —
-they are the same point in its feature space. Yet 1-tridecanol inhibits at 4 µg/mL
-and 1-octadecanol not at all above 512 µg/mL, measured in one laboratory on one
-strain. The same holds for ECFP6, ECFP8, RDKit path, topological torsion and MACCS.
+A binary circular fingerprint cannot be used for this chemistry: **ECFP4 assigns
+Tanimoto 1.000 to every saturated fatty acid from C7 to C20, and to every
+1-alkanol from C6 to C20** — one point in its feature space. Yet 1-tridecanol
+inhibits at 4 µg/mL and 1-octadecanol not at all above 512, measured in one
+laboratory on one strain. MACCS keys and the RDKit path fingerprint collapse the
+same series. Reproduce it with `python descriptor_failure.py`.
 
-Run `python descriptor_failure.py` to reproduce it.
+Atom-pair is **not** the best descriptor by aggregate performance. Benchmarked
+over eight organisms, nine descriptors and five models with
+leave-publication-out cross-validation, it ranks fourth of nine — mean AUROC
+0.734 against 0.741 for ECFP4 count. It is used here because it separates every
+reference homologous series and is the only descriptor that ranks them in the
+right direction, which is what read-across among lipids needs.
+
+That benchmark also refuted the idea that an aggregate metric would *prefer* a
+degenerate descriptor: it selected ECFP4 count, which collapses nothing. The
+honest finding is that the metric is **blind** to the degeneracy rather than
+biased toward it — all nine descriptors sit within 0.046 AUROC, the
+per-organism winner is unstable, and in three of the eight organisms the best
+descriptor by the standard metric collapses series entirely. Full result in
+BENCHMARK_RESULTS.md in the repository.
 """)
 
 with st.expander("Limits to report alongside any result"):
