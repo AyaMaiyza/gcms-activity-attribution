@@ -185,3 +185,73 @@ The app's default is ±0.15, adjustable in the sidebar. Coverage is traded for
 reliability deliberately: a compound the model declines to classify is reported
 as "too close to call", which a user can act on, where a coin-flip labelled
 "inactive" is worse than silence.
+
+## Two more attempts: fused descriptors, and conformal prediction
+
+Both were run after the five above, on the same *S. aureus* set with
+publication-disjoint splits. The absolute numbers in this section come from a
+simpler pipeline than the one that produced 0.726 (five folds, unregularised
+logistic regression, no per-fold tuning), so only the comparisons *within* each
+table are meaningful.
+
+### Fusing descriptors does not help — it hurts
+
+Every earlier test put one descriptor against the model at a time. Concatenating
+them was untried, so it was tried.
+
+| Representation | AUROC | Balanced accuracy |
+|---|---|---|
+| atom-pair only | 0.645 | 0.602 |
+| **ECFP4 count only** | **0.665** | **0.620** |
+| atom-pair + ECFP4 | 0.651 | 0.607 |
+| atom-pair + ECFP4 + 10 physicochemical descriptors | 0.650 | 0.608 |
+
+ECFP4 alone beats the concatenation of both fingerprints by 0.014, and adding
+molecular weight, logP, TPSA, rotatable bonds, H-bond donors and acceptors, ring
+counts, fraction sp3 and heavy-atom count moves nothing (0.651 → 0.650). The
+fingerprints already encode those properties, so the extra columns are
+redundant, and doubling the feature count spreads the same regularisation budget
+over twice the parameters. Fusion is the sixth lever to fail.
+
+### Conformal prediction: a guarantee that holds, and a caveat
+
+Class-conditional (Mondrian) inductive conformal prediction was fitted with the
+training publications split 75/25 into fitting and calibration sets, so no
+publication is shared between fitting, calibration and test.
+
+| Target error | Decisive | Abstains | Empirical coverage | Error among decisive | Bal. acc. among decisive |
+|---|---|---|---|---|---|
+| 0.05 | 18.3% | 81.7% | 95.4% | 25.4% | 0.720 |
+| 0.10 | 34.1% | 65.9% | 89.9% | 29.5% | 0.688 |
+| 0.20 | 60.7% | 39.3% | 80.2% | 32.6% | 0.667 |
+
+**The guarantee holds empirically** — 95.4 / 89.9 / 80.2% against targets of
+95 / 90 / 80% — even though grouping by publication breaks the exchangeability
+that the theory assumes. That it survives the group split is a result in itself.
+
+At matched coverage, conformal's decisive subset is slightly more accurate than
+the fixed confidence band on identical probabilities: 0.720 vs 0.698 at 18.3%
+kept, 0.688 vs 0.676 at 34.1%, 0.667 vs 0.653 at 60.7%. Modest, consistent, and
+it comes with a dial in the units a user cares about.
+
+**What the guarantee covers, and what it does not.** It guarantees that the true
+label lies *inside the prediction set* at the target rate. It does **not**
+guarantee that a decisive call is right at that rate. At a target error of 0.05
+the coverage is 95.4% while the error among decisive calls is 25.4% — the
+coverage is met mostly by the 81.7% of structures that receive the set
+{active, inactive}, which contains the truth by construction. Reporting this as
+"a guaranteed 5% error rate" would be wrong.
+
+### Why the app keeps the fixed band anyway
+
+Conformal is the better framework, and the app still does not use it, for a
+reason that is about this data rather than the method. Calibrating the app's own
+head-group model would mean calibrating on its ~65 curated records: valid at any
+n, but with quantiles so coarse that the number would look rigorous and mean
+little. Handing the decision to the ECFP4 classifier instead — which does have
+12,742 structures to calibrate on — would hand lipid calls to the model this
+same benchmark shows cannot separate homologous lipid series (Table 1). Neither
+trade is worth a guarantee.
+
+So the band stays, and conformal is recorded here as the method of choice for
+anyone working on a compound class with enough measured data to calibrate it.
