@@ -100,6 +100,34 @@ C10. The app says so instead of guessing.
 
 ---
 
+## D — a compound the model should refuse to judge
+
+**Endpoint: 25, relation `=`**
+
+```
+monolaurin	30.0	CCCCCCCCCCCC(=O)OCC(O)CO
+linolenic acid	40.0	CCC/C=C\C/C=C\C/C=C\CCCCCCCC(=O)O
+unidentified peak	30.0	
+```
+
+| expected | value |
+|---|---|
+| ΣFIC | **0.936** |
+| coverage | 30.0% literature, 70.0% unattributable |
+| linolenic acid | 🤷 `model: too close to call` (p = 0.51) |
+
+Linolenic acid has no MIC record for *S. aureus* in the database, so the
+classifier is asked, and it returns p = 0.51 — a coin flip. With the abstention
+band at its default of ±0.15 the app says so. Set the band to 0 in the sidebar
+and the same compound comes back as "classified ACTIVE (p=0.51)", which is the
+same coin flip wearing a verdict. ΣFIC is identical either way, because an
+active classification contributes no FIC; what changes is what the user is told
+to do next — go and measure it, rather than believe it.
+
+This is the branch to check after any change to the model or the band.
+
+---
+
 ## Note on the input format
 
 Names containing commas need **tab**-separated input, not commas — otherwise
