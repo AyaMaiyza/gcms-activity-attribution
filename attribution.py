@@ -158,7 +158,11 @@ class Record:
 
 
 class Database:
-    """MIC records keyed by structure, for one or more organisms."""
+    """MIC records keyed by structure, for one or more organisms.
+
+    `organism=None` loads every record, which is what the app does once to list
+    the organisms; passing one keeps only its records, which is what the lookup
+    and the similarity index use."""
 
     def __init__(self, path: Path | None = None, organism: str | None = None):
         p = path or (DATA_DIR / "mic_reference.csv.gz")
@@ -166,12 +170,13 @@ class Database:
         self.keys: list[str] = []
         self.smiles_of: dict[str, str] = {}
         self.organisms: dict[str, int] = {}
+        import csv
         opener = gzip.open if str(p).endswith(".gz") else open
-        with opener(p, "rt") as f:
-            header = f.readline().rstrip("\n").split(",")
+        with opener(p, "rt", newline="") as f:
+            reader = csv.reader(f)
+            header = next(reader)
             idx = {name: i for i, name in enumerate(header)}
-            for line in f:
-                row = next(__import__("csv").reader([line]))
+            for row in reader:
                 org = row[idx["organism"]]
                 self.organisms[org] = self.organisms.get(org, 0) + 1
                 if organism and org != organism:
@@ -229,7 +234,7 @@ class Similarity:
 
     available = False
 
-    def __init__(self, db: Database):
+    def __init__(self, db: Database, cache_dir: Path | None = None):
         self.db = db
         self.fps = []
         self.keys = []
@@ -240,18 +245,64 @@ class Similarity:
             RDLogger.DisableLog("rdApp.*")
             self._Chem = Chem
             self._gen = rdFingerprintGenerator.GetAtomPairGenerator(fpSize=2048)
-            for k in db.keys:
-                smi = db.smiles_of[k]
-                m = Chem.MolFromSmiles(smi)
-                if m is None:
-                    continue
-                self.fps.append(self._gen.GetCountFingerprint(m))
-                self.keys.append(k)
-                d = descriptors(smi)
-                self.groups.append(d["head_group"] if d else "other")
-            self.available = True
-        except Exception:
+        except ImportError:
             self.available = False
+            return
+
+        # Building the index over tens of thousands of structures takes tens of
+        # seconds, which is too long to make someone wait for on every restart,
+        # so it is cached beside the data and keyed to the database's contents.
+        cache = self._cache_path(db, cache_dir)
+        if cache is not None and cache.exists():
+            try:
+                self._load_cache(cache)
+                self.available = True
+                return
+            except Exception:
+                pass                      # a stale or truncated cache: rebuild
+
+        from rdkit.DataStructs import cDataStructs  # noqa: F401  (needed by FromBinary)
+        for k in db.keys:
+            smi = db.smiles_of[k]
+            m = self._Chem.MolFromSmiles(smi)
+            if m is None:
+                continue
+            self.fps.append(self._gen.GetCountFingerprint(m))
+            self.keys.append(k)
+            d = descriptors(smi)
+            self.groups.append(d["head_group"] if d else "other")
+        self.available = True
+        if cache is not None:
+            try:
+                self._save_cache(cache)
+            except Exception:
+                pass                      # a read-only directory is not an error
+
+    @staticmethod
+    def _cache_path(db: Database, cache_dir: Path | None) -> Path | None:
+        import hashlib
+        h = hashlib.sha256()
+        h.update(str(len(db.keys)).encode())
+        for k in db.keys[:200]:
+            h.update(k.encode())
+        d = Path(cache_dir) if cache_dir else DATA_DIR
+        return d / f".fp_{h.hexdigest()[:16]}.pkl"
+
+    def _save_cache(self, path: Path) -> None:
+        import pickle
+        with open(path, "wb") as f:
+            pickle.dump({"keys": self.keys, "groups": self.groups,
+                         "fps": [fp.ToBinary() for fp in self.fps]}, f, protocol=4)
+
+    def _load_cache(self, path: Path) -> None:
+        import pickle
+        from rdkit.DataStructs.cDataStructs import UIntSparseIntVect
+        with open(path, "rb") as f:
+            d = pickle.load(f)
+        fps = [UIntSparseIntVect(b) for b in d["fps"]]
+        if len(fps) != len(d["keys"]):
+            raise ValueError("cache is inconsistent")
+        self.fps, self.keys, self.groups = fps, d["keys"], d["groups"]
 
     def nearest(self, smiles: str, same_head_group: bool = True) -> tuple[str, float] | None:
         """Nearest measured structure, by default restricted to the same head group.

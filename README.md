@@ -67,20 +67,22 @@ isolate the fractions add.
 
 In order, and always labelled:
 
-1. **Measured for that compound** — 12,613 structures with MIC values against
-   *S. aureus*, from 910 publications via ChEMBL, plus a curated lipid set.
+1. **Measured for that compound** — 27,819 structures with MIC values across
+   eight organisms, from 2,122 publications via ChEMBL, plus a curated lipid set.
 2. **Estimated from the nearest measured analogue** — atom-pair Tanimoto above a
    threshold you set. Flagged as an estimate, never as a measurement.
 3. **A class verdict from a classifier** — a class, not a concentration.
 4. **Nothing** — the fraction counts as unattributable and the app says why.
 
 Where several records exist for one compound, the spread between them is shown.
-It is often large: of the structures with more than one record, 18% differ by
-more than 10×.
+It is often large: the median spread between repeated measurements of one
+compound is about 2x, and 3.8x for *E. coli*.
 
-### Adding organisms
+### Organisms
 
-The shipped database covers *S. aureus*. Add others from ChEMBL:
+The shipped database covers eight: *S. aureus*, *E. coli*, *P. aeruginosa*,
+*E. faecalis*, *B. subtilis*, *C. albicans*, *K. pneumoniae* and *S. pyogenes*,
+each restricted to one type strain. Add another from ChEMBL:
 
 ```bash
 python build_database.py --organism "Escherichia coli" --tax-id 562 --strain-contains 25922
@@ -173,7 +175,7 @@ that the worked example reproduces ΣFIC 0.288 with shortfall = 1/FIC throughout
 | `test_attribution.py` | self-test |
 | `descriptor_failure.py` | reproduces the fingerprint result above |
 | `build_database.py` | add an organism from ChEMBL |
-| `data/mic_reference.csv.gz` | 14,664 MIC records, 12,613 structures, 910 publications |
+| `data/mic_reference.csv.gz` | 76,611 MIC records, 27,819 structures, 2,122 publications, 8 organisms |
 | `data/name_cache.json` | 197 GC-MS regulars, name → structure, for offline use |
 | `data/model.json` | coefficients, domain bounds, training support, validation figures |
 | `data/example_sargassum_methanol.csv` | the worked example |
