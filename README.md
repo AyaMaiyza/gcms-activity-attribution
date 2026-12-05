@@ -69,8 +69,18 @@ In order, and always labelled:
 
 1. **Measured for that compound** — 27,819 structures with MIC values across
    eight organisms, from 2,122 publications via ChEMBL, plus a curated lipid set.
-2. **Estimated from the nearest measured analogue** — atom-pair Tanimoto above a
-   threshold you set. Flagged as an estimate, never as a measurement.
+2. **Estimated from the nearest measured analogue of the same head group** —
+   atom-pair Tanimoto above a threshold you set. Flagged as an estimate, never as
+   a measurement.
+
+   On choosing that threshold: measured over this database, unrelated compounds
+   sit at atom-pair Tanimoto 0.12 (median) and 0.28 (95th percentile), so below
+   about 0.3 you are accepting noise. The 0.4 conventionally used for read-across
+   comes from ECFP-based work; ECFP4 0.40 falls at the same percentile of
+   nearest-neighbour similarity as atom-pair 0.43, so 0.4-0.45 here is that same
+   convention. MIC is a noisier endpoint than IC50 -- repeated measurements of one
+   compound differ by about 2x at the median -- so a looser threshold buys less
+   here than it would for IC50.
 3. **A class verdict from a classifier** — a class, not a concentration.
 4. **Nothing** — the fraction counts as unattributable and the app says why.
 

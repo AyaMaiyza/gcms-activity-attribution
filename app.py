@@ -69,8 +69,17 @@ with st.sidebar:
                         disabled=not sim.available,
                         help="When a compound is not in the database, estimate from "
                              "its closest measured analogue. Flagged as an estimate.")
-    thr = st.slider("Minimum similarity to accept", 0.50, 0.95, 0.65, 0.05,
+    thr = st.slider("Minimum similarity to accept", 0.30, 0.95, 0.65, 0.05,
                     disabled=not (use_sim and sim.available))
+    st.caption(
+        "Measured on this database, atom-pair Tanimoto: unrelated compounds sit at "
+        "0.12 (median) and 0.28 (95th percentile), so a threshold below about 0.3 "
+        "accepts noise. The 0.4 commonly used for read-across comes from ECFP "
+        "studies; ECFP4 0.40 falls at the same percentile as atom-pair **0.43**, so "
+        "0.4–0.45 here is the equivalent of that convention. Note that MIC is a "
+        "noisier endpoint than IC50 — repeated measurements of one compound in this "
+        "database differ by about 2× at the median — so a looser threshold buys less "
+        "than it would for IC50.")
     if not sim.available:
         st.caption("RDKit is not installed, so similarity search is off. "
                    "`pip install rdkit` to enable it.")
