@@ -1,0 +1,128 @@
+{
+ "cutoff_ug_ml": 128.0,
+ "features": [
+  "chain_dev_from_12",
+  "is_polyol_ester",
+  "is_monohydric_ester",
+  "n_cis",
+  "n_trans"
+ ],
+ "box_features": [
+  "chain_length",
+  "n_double_bonds",
+  "n_cis",
+  "n_trans",
+  "branched",
+  "n_oxygen"
+ ],
+ "mean": [
+  4.333333,
+  0.333333,
+  0.105263,
+  0.701754,
+  0.122807
+ ],
+ "scale": [
+  3.186228,
+  0.471405,
+  0.306892,
+  1.337252,
+  0.421783
+ ],
+ "coef": [
+  -0.647322,
+  1.042481,
+  -0.481832,
+  0.998967,
+  -0.330573
+ ],
+ "intercept": -0.648718,
+ "ad_low": {
+  "chain_length": 1.0,
+  "n_double_bonds": 0.0,
+  "n_cis": 0.0,
+  "n_trans": 0.0,
+  "branched": 0.0,
+  "n_oxygen": 1.0
+ },
+ "ad_high": {
+  "chain_length": 22.0,
+  "n_double_bonds": 6.0,
+  "n_cis": 6.0,
+  "n_trans": 2.0,
+  "branched": 0.0,
+  "n_oxygen": 5.0
+ },
+ "represented_head_groups": [
+  "free acid",
+  "monoglyceride",
+  "methyl ester",
+  "ethyl ester",
+  "alcohol acetate"
+ ],
+ "n_train": 57,
+ "n_active": 16,
+ "validation": {
+  "in_domain": {
+   "name": "in-domain (random 5-fold, development set)",
+   "n": 57,
+   "auroc": 0.906,
+   "accuracy": 0.86,
+   "sensitivity": 0.938,
+   "specificity": 0.829
+  },
+  "head_group_held_out": {
+   "name": "head group held out of training",
+   "n": 57,
+   "auroc": 0.585,
+   "accuracy": 0.754,
+   "sensitivity": 0.188,
+   "specificity": 0.976
+  }
+ },
+ "head_group_support": {
+  "alcohol acetate": 1,
+  "diglyceride": 1,
+  "ethyl ester": 3,
+  "fatty alcohol": 2,
+  "free acid": 30,
+  "methyl ester": 2,
+  "monoglyceride": 18
+ },
+ "head_group_active": {
+  "alcohol acetate": 0,
+  "diglyceride": 0,
+  "ethyl ester": 0,
+  "fatty alcohol": 0,
+  "free acid": 4,
+  "methyl ester": 0,
+  "monoglyceride": 12
+ },
+ "min_support": 3,
+ "inactive_bound": 4000.0,
+ "support_group": {
+  "free acid": "free acid",
+  "monoglyceride": "monoglyceride",
+  "methyl ester": "monohydric ester",
+  "ethyl ester": "monohydric ester",
+  "alcohol acetate": "monohydric ester"
+ },
+ "group_support": {
+  "free acid": 30,
+  "monoglyceride": 18,
+  "monohydric ester": 6
+ },
+ "group_active": {
+  "free acid": 4,
+  "monoglyceride": 12,
+  "monohydric ester": 0
+ },
+ "refuse_head_groups": {
+  "diglyceride": "one training record (inactive), and the descriptor set cannot distinguish a diglyceride from a monoglyceride",
+  "fatty alcohol": "two training records only; the published alkanol series was held out for external testing",
+  "aldehyde": "no training records",
+  "ketone": "no training records",
+  "amide": "no training records",
+  "other": "head group not recognised"
+ }
+}
