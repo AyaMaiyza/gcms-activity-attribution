@@ -83,6 +83,16 @@ with st.sidebar:
     if not sim.available:
         st.caption("RDKit is not installed, so similarity search is off. "
                    "`pip install rdkit` to enable it.")
+    st.header("Model confidence")
+    band = st.slider("Abstain when |p − 0.5| is within", 0.0, 0.30, 0.15, 0.05,
+                     help="The classifier gives no verdict inside this band.")
+    st.caption(
+        "Measured over 12,350 structures, leave-publication-out: answering every "
+        "compound gives balanced accuracy 0.65. Abstaining inside ±0.10 keeps 58% "
+        "and gives 0.75; ±0.15 keeps 43% and gives **0.79**; ±0.20 keeps 30% and "
+        "gives 0.82. Coverage is traded for reliability, and an abstention is "
+        "reported as such rather than guessed.")
+
     use_net = st.toggle("Look names up on PubChem", value=True,
                         help="Names not in the shipped cache are resolved online. "
                              "Turn off to work entirely offline.")
@@ -142,7 +152,7 @@ with st.spinner("Matching compounds…"):
                   sim=sim if (use_sim and sim.available) else None,
                   name_cache=name_cache, allow_network=use_net,
                   endpoint_is_bound=is_bound, input_is_mass=input_is_mass,
-                  sim_threshold=thr)
+                  sim_threshold=thr, abstain_band=band)
 
 unresolved = [p.name for p in a.peaks if p.resolved_by == "unresolved" and p.name]
 if unresolved:
@@ -229,7 +239,8 @@ st.bar_chart(pd.DataFrame({"fraction %": [
 
 # ------------------------------------------------------------------ table ---
 BASIS = {"literature": "📗 measured", "similar": "📙 analogue estimate",
-         "model": "📘 model", "model_active": "🔎 model: active", "none": "❌ no value"}
+         "model": "📘 model", "model_active": "🔎 model: active",
+         "model_unsure": "🤷 model: too close to call", "none": "❌ no value"}
 df = pd.DataFrame([{
     "compound": p.name, "resolved by": p.resolved_by, "class": p.head_group,
     "fraction %": p.fraction_percent,

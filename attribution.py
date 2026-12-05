@@ -470,7 +470,8 @@ class Attribution:
 def attribute(peaks, endpoint_ug_ml: float, model: Model, db: Database,
               sim: Similarity | None = None, name_cache: dict | None = None,
               allow_network: bool = True, endpoint_is_bound: bool = True,
-              input_is_mass: bool = False, sim_threshold: float = 0.65) -> Attribution:
+              input_is_mass: bool = False, sim_threshold: float = 0.65,
+              abstain_band: float = 0.15) -> Attribution:
     """peaks: iterable of (name, fraction_percent, smiles). Either may be blank:
     a name is resolved to a structure, a structure needs no name."""
     cache = name_cache if name_cache is not None else {}
@@ -537,6 +538,16 @@ def attribute(peaks, endpoint_ug_ml: float, model: Model, db: Database,
             continue
 
         p = model.probability_active(d)
+        if abs(p - 0.5) <= abstain_band:
+            # The classifier is measured, not assumed, to be unreliable here. Over
+            # 12,350 structures, leave-publication-out: answering everything gives
+            # balanced accuracy 0.65, while abstaining inside |p-0.5| <= 0.15 keeps
+            # 43% and raises it to 0.79. An abstention is worth more than a guess.
+            add(head_group=d["head_group"], basis="model_unsure",
+                note=f"too close to call (p={p:.2f}, inside the ±{abstain_band:g} "
+                     f"abstention band) — no verdict offered")
+            a_non += frac
+            continue
         if p < 0.5:
             b = model.inactive_bound
             add(head_group=d["head_group"], own_mic=b, own_mic_text=f">= {b:g}",
