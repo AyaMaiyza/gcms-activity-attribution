@@ -1,0 +1,1386 @@
+{
+"OC=O": {
+"name": "formic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 999.99,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 999.99,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CC(=O)O": {
+"name": "acetic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 499.49,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 499.49,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCC(=O)O": {
+"name": "propionic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 499.68,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 499.68,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCC(=O)O": {
+"name": "butyric acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 1000.01,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 1000.01,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCC(=O)O": {
+"name": "hexanoic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 500.1,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 500.1,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CC=CC=CC(=O)O": {
+"name": "sorbic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 999.34,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 999.34,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCC(=O)O": {
+"name": "octanoic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 1999.9,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 1999.9,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCC(=O)OCC(O)CO": {
+"name": "monocaprylin",
+"hg": "monoglyceride",
+"lowest": {
+"rel": "=",
+"mic": 125.04,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 125.04,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCC(=O)O": {
+"name": "capric acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 250.15,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 250.15,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCC(=O)OCC(O)CO": {
+"name": "monocaprin",
+"hg": "monoglyceride",
+"lowest": {
+"rel": "=",
+"mic": 32.03,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 32.03,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCC(=O)O": {
+"name": "undecanoic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 500.27,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 500.27,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCC(=O)OCC(O)CO": {
+"name": "monoundecanoin",
+"hg": "monoglyceride",
+"lowest": {
+"rel": "=",
+"mic": 15.98,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 15.98,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"C=CCCCCCCCCC(=O)O": {
+"name": "10-undecenoic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 998.79,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 998.79,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"C=CCCCCCCCCC(=O)OCC(O)CO": {
+"name": "monoundecenoin",
+"hg": "monoglyceride",
+"lowest": {
+"rel": "=",
+"mic": 62.98,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 62.98,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCCCO": {
+"name": "lauryl alcohol",
+"hg": "fatty alcohol",
+"lowest": {
+"rel": "=",
+"mic": 1000.7,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 1000.7,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCCC(=O)OCC(O)CO": {
+"name": "monolaurin",
+"hg": "monoglyceride",
+"lowest": {
+"rel": "=",
+"mic": 8.01,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 8.01,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"C=CCCCCCCCCCC(=O)O": {
+"name": "11-dodecenoic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 500.42,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 500.42,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"C=CCCCCCCCCCC(=O)OCC(O)CO": {
+"name": "monododecenoin",
+"hg": "monoglyceride",
+"lowest": {
+"rel": "=",
+"mic": 16.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 16.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCCCC(=O)O": {
+"name": "tridecanoic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 250.1,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 250.1,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCCCC(=O)OCC(O)CO": {
+"name": "monotridecanoin",
+"hg": "monoglyceride",
+"lowest": {
+"rel": "=",
+"mic": 4.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 4.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"C=CCCCCCCCCCCC(=O)O": {
+"name": "12-tridecenoic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 250.04,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 250.04,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCCCCC(=O)O": {
+"name": "myristic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 999.2,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 999.2,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCCCCCO": {
+"name": "tetradecanol",
+"hg": "fatty alcohol",
+"lowest": {
+"rel": "=",
+"mic": 250.16,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 250.16,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCCCCC(=O)OCC(O)CO": {
+"name": "monomyristin",
+"hg": "monoglyceride",
+"lowest": {
+"rel": "=",
+"mic": 15.98,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 15.98,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCC=CCCCCCCCC(=O)O": {
+"name": "myristoleic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 249.92,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 249.92,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCC=CCCCCCCCC(=O)O": {
+"name": "palmitoleic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 249.77,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 249.77,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCC=CCCCCCCCC(=O)OCC(O)CO": {
+"name": "monopalmitolein",
+"hg": "monoglyceride",
+"lowest": {
+"rel": "=",
+"mic": 124.89,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 124.89,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCCCCCCCCC(=O)O": {
+"name": "stearic acid",
+"hg": "free acid",
+"lowest": {
+"rel": ">=",
+"mic": 1600.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "BMC Complement Altern Med 2009, doi 10.1186/1472-6882-9-25"
+},
+"n_records": 2,
+"spread": 2.5,
+"all": [
+{
+"rel": ">=",
+"mic": 1600.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "BMC Complement Altern Med 2009, doi 10.1186/1472-6882-9-25"
+},
+{
+"rel": "=",
+"mic": 3999.98,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCC=CCCCCCCCC(=O)O": {
+"name": "oleic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 31.99,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 3,
+"spread": 125.0,
+"all": [
+{
+"rel": "=",
+"mic": 31.99,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+{
+"rel": ">=",
+"mic": 1600.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "BMC Complement Altern Med 2009, doi 10.1186/1472-6882-9-25"
+},
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCC=CCC=CCCCCCCCC(=O)OCC(O)CO": {
+"name": "monolinolein",
+"hg": "monoglyceride",
+"lowest": {
+"rel": "=",
+"mic": 499.64,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 499.64,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCC=CCC=CCC=CCCCCCCCC(=O)O": {
+"name": "linolenic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 15.99,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 15.99,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCC=CCC=CCC=CCCCCCCCC(=O)OCC(O)CO": {
+"name": "monolinolenin",
+"hg": "monoglyceride",
+"lowest": {
+"rel": "=",
+"mic": 62.98,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 62.98,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCC=CCC=CCC=CCCCCC(=O)O": {
+"name": "gamma-linolenic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 63.06,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 2,
+"spread": 8.1,
+"all": [
+{
+"rel": "=",
+"mic": 63.06,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+{
+"rel": "=",
+"mic": 512.0,
+"strain": "S. aureus ATCC 43300 (MRSA)",
+"src": "Desbois & Lawlor 2013, Mar Drugs 11:4544, doi 10.3390/md11114544"
+}
+]
+},
+"CCCCCC=CCC=CCC=CCCCCC(=O)OCC(O)CO": {
+"name": "mono-gamma-linolenin",
+"hg": "monoglyceride",
+"lowest": {
+"rel": "=",
+"mic": 8.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 8.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCC=CCC=CCC=CCC=CCCCC(=O)OCC(O)CO": {
+"name": "monoarachidonin",
+"hg": "monoglyceride",
+"lowest": {
+"rel": "=",
+"mic": 32.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 32.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCC=CCC=CCC=CCC=CCC=CCCCC(=O)O": {
+"name": "eicosapentaenoic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 124.93,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 2,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 124.93,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+{
+"rel": "=",
+"mic": 128.0,
+"strain": "S. aureus ATCC 43300 (MRSA)",
+"src": "Desbois & Lawlor 2013, Mar Drugs 11:4544, doi 10.3390/md11114544"
+}
+]
+},
+"CCC=CCC=CCC=CCC=CCC=CCC=CCCC(=O)O": {
+"name": "docosahexaenoic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 128.0,
+"strain": "S. aureus ATCC 43300 (MRSA)",
+"src": "Desbois & Lawlor 2013, Mar Drugs 11:4544, doi 10.3390/md11114544"
+},
+"n_records": 2,
+"spread": 7.8,
+"all": [
+{
+"rel": "=",
+"mic": 128.0,
+"strain": "S. aureus ATCC 43300 (MRSA)",
+"src": "Desbois & Lawlor 2013, Mar Drugs 11:4544, doi 10.3390/md11114544"
+},
+{
+"rel": "=",
+"mic": 998.92,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCC(=O)OCC(O)CO": {
+"name": "monobutyrin",
+"hg": "monoglyceride",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCC(=O)OCC": {
+"name": "ethyl caprylate",
+"hg": "ethyl ester",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCC(=O)OC": {
+"name": "methyl caprate",
+"hg": "methyl ester",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCC(=O)OCC": {
+"name": "ethyl caprate",
+"hg": "ethyl ester",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCC)O": {
+"name": "1,2-dilaurin",
+"hg": "diglyceride",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCCC(=O)OC": {
+"name": "methyl laurate",
+"hg": "methyl ester",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCCC(=O)OCC": {
+"name": "ethyl laurate",
+"hg": "ethyl ester",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CC(=O)OCCCCCCCCCCCC": {
+"name": "lauryl acetate",
+"hg": "alcohol acetate",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCCCCCCC(=O)O": {
+"name": "palmitic acid",
+"hg": "free acid",
+"lowest": {
+"rel": ">=",
+"mic": 102.57,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL1150144 (2002); molecule CHEMBL82293"
+},
+"n_records": 4,
+"spread": 39.0,
+"all": [
+{
+"rel": ">=",
+"mic": 102.57,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL1150144 (2002); molecule CHEMBL82293"
+},
+{
+"rel": ">",
+"mic": 103.4,
+"strain": "S. aureus ATCC 25923",
+"src": "ChEMBL CHEMBL1150144 (2002), J Nat Prod"
+},
+{
+"rel": ">=",
+"mic": 1600.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "BMC Complement Altern Med 2009, doi 10.1186/1472-6882-9-25"
+},
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCCCCCCC(=O)OCC(O)CO": {
+"name": "monopalmitin",
+"hg": "monoglyceride",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCCCCCCCCC(=O)OCC(O)CO": {
+"name": "monostearin",
+"hg": "monoglyceride",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCC=CCCCCCCCC(=O)OCC(O)CO": {
+"name": "monoolein",
+"hg": "monoglyceride",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCC=CCC=CCCCCCCCC(=O)O": {
+"name": "linoleic acid",
+"hg": "free acid",
+"lowest": {
+"rel": ">=",
+"mic": 1600.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "BMC Complement Altern Med 2009, doi 10.1186/1472-6882-9-25"
+},
+"n_records": 3,
+"spread": 2.5,
+"all": [
+{
+"rel": ">=",
+"mic": 1600.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "BMC Complement Altern Med 2009, doi 10.1186/1472-6882-9-25"
+},
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCC=CC=CCCCCCCCCC(=O)O": {
+"name": "trans-10,cis-12 CLA",
+"hg": "free acid",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCC=CC=CCCCCCCCC(=O)O": {
+"name": "cis-9,trans-11 CLA",
+"hg": "free acid",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCCCCCCCCCCCCC(=O)O": {
+"name": "eicosanoic acid",
+"hg": "free acid",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCC=CCCCCCCCCCCCC(=O)O": {
+"name": "erucic acid",
+"hg": "free acid",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCCCCC=CCCCCCCCCCCCC(=O)OCC(O)CO": {
+"name": "monoerucin",
+"hg": "monoglyceride",
+"lowest": {
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": ">=",
+"mic": 4000.0,
+"strain": "S. aureus CMCC(B) 26003 (MRSA)",
+"src": "Zhang et al., PMC3274735"
+}
+]
+},
+"CCCCCC=CCC=CCC=CCCCCCCC(=O)O": {
+"name": "dihomo-gamma-linolenic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 1024.0,
+"strain": "S. aureus ATCC 43300 (MRSA)",
+"src": "Desbois & Lawlor 2013, Mar Drugs 11:4544, doi 10.3390/md11114544"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 1024.0,
+"strain": "S. aureus ATCC 43300 (MRSA)",
+"src": "Desbois & Lawlor 2013, Mar Drugs 11:4544, doi 10.3390/md11114544"
+}
+]
+},
+"CC(C)CCCC(C)CCCC(C)CCCC(C)=CCO": {
+"name": "phytol",
+"hg": "acyclic terpene alcohol",
+"lowest": {
+"rel": "=",
+"mic": 31.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "Baloyi 2023, repository.up.ac.za"
+},
+"n_records": 2,
+"spread": 16.5,
+"all": [
+{
+"rel": "=",
+"mic": 31.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "Baloyi 2023, repository.up.ac.za"
+},
+{
+"rel": ">=",
+"mic": 512.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "Molecules 2013 18:963 Table 3"
+}
+]
+},
+"CCCCCCCCCC=CCCCC(OC)C(=O)O": {
+"name": "2-methoxy-(11Z)-heptadecenoic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 99.55,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL1151330 (1998); molecule CHEMBL447196"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 99.55,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL1151330 (1998); molecule CHEMBL447196"
+}
+]
+},
+"CCCCCCC=CCCC=CCCCC(=O)O": {
+"name": "(5Z,9Z)-hexadecadienoic acid",
+"hg": "free acid",
+"lowest": {
+"rel": "=",
+"mic": 20.19,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL1150144 (2002); molecule CHEMBL464637"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 20.19,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL1150144 (2002); molecule CHEMBL464637"
+}
+]
+},
+"CC(C)CCCC=CCCC=CCCCC(=O)O": {
+"name": "15-methyl-(5Z,9Z)-hexadecadienoic acid",
+"hg": "free acid (branched)",
+"lowest": {
+"rel": "=",
+"mic": 60.58,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL1150144 (2002); molecule CHEMBL442810"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 60.58,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL1150144 (2002); molecule CHEMBL442810"
+}
+]
+},
+"CCCCCCCCCC(=O)CC=O": {
+"name": "houttuynin",
+"hg": "acyclic terpene aldehyde",
+"lowest": {
+"rel": "=",
+"mic": 32.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL3045868 (2013); molecule CHEMBL443876"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 32.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL3045868 (2013); molecule CHEMBL443876"
+}
+]
+},
+"CC(C)=CCCC(C)=CCO": {
+"name": "nerol",
+"hg": "acyclic terpene alcohol",
+"lowest": {
+"rel": "=",
+"mic": 512.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL5244281 (2023); molecule CHEMBL452683"
+},
+"n_records": 2,
+"spread": 2.0,
+"all": [
+{
+"rel": "=",
+"mic": 512.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL5244281 (2023); molecule CHEMBL452683"
+},
+{
+"rel": ">=",
+"mic": 1024.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL5244281 (2023); molecule CHEMBL452683"
+}
+]
+},
+"CC(C)CCCC(C)CCO": {
+"name": "3,7-dimethyl-1-octanol",
+"hg": "acyclic terpene alcohol",
+"lowest": {
+"rel": ">=",
+"mic": 1024.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL5244281 (2023); molecule CHEMBL3181881"
+},
+"n_records": 2,
+"spread": 2.0,
+"all": [
+{
+"rel": ">=",
+"mic": 1024.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL5244281 (2023); molecule CHEMBL3181881"
+},
+{
+"rel": "=",
+"mic": 2048.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL5244281 (2023); molecule CHEMBL3181881"
+}
+]
+},
+"CC(C)=CCCC(C)CC=O": {
+"name": "citronellal-type isoprenoid aldehyde",
+"hg": "acyclic terpene aldehyde",
+"lowest": {
+"rel": "=",
+"mic": 16384.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL6087462 (2025); molecule CHEMBL447944"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 16384.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL6087462 (2025); molecule CHEMBL447944"
+}
+]
+},
+"CC(C)=CCCC(C)=CC=O": {
+"name": "citral",
+"hg": "acyclic terpene aldehyde",
+"lowest": {
+"rel": "=",
+"mic": 1024.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL6087462 (2025); molecule CHEMBL1080997"
+},
+"n_records": 1,
+"spread": 1.0,
+"all": [
+{
+"rel": "=",
+"mic": 1024.0,
+"strain": "S. aureus ATCC 25923 (TARGET STRAIN)",
+"src": "ChEMBL CHEMBL6087462 (2025); molecule CHEMBL1080997"
+}
+]
+}
+}

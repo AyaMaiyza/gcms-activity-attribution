@@ -1,0 +1,31 @@
+compound,area_percent,smiles
+acetaldehyde diethyl acetal,4.05,CCOC(C)OCC
+"2,6,10-trimethyltetradecane",1.01,CC(C)CCCC(C)CCCC(C)CCCC
+methyl 12-methyltridecanoate,1.69,COC(=O)CCCCCCCCCCC(C)C
+"3,7,11-trimethyl-1-dodecanol",0.99,OCCC(C)CCCC(C)CCCC(C)C
+phytol-type isomer,15.64,CC(C)CCCC(C)CCCC(C)CCCC(C)=CCO
+ethyl palmitate,0.68,CCOC(=O)CCCCCCCCCCCCCCC
+phytol-type isomer,4.49,CC(C)CCCC(C)CCCC(C)CCCC(C)=CCO
+phytol-type isomer,6.93,CC(C)CCCC(C)CCCC(C)CCCC(C)=CCO
+hexahydrofarnesyl acetone,1.46,CC(=O)CCCC(C)CCCC(C)CCCC(C)C
+methyl palmitoleate,2.75,COC(=O)CCCCCCC/C=C\CCCCCC
+methyl palmitate,8.34,COC(=O)CCCCCCCCCCCCCCC
+ethyl palmitoleate,0.87,CCOC(=O)CCCCCCC/C=C\CCCCCC
+ethyl palmitate,3.5,CCOC(=O)CCCCCCCCCCCCCCC
+palmitic acid,11.16,CCCCCCCCCCCCCCCC(=O)O
+"1,3-dipalmitin",1.44,CCCCCCCCCCCCCCCC(=O)OCC(O)COC(=O)CCCCCCCCCCCCCCC
+methyl vaccenate,4.89,COC(=O)CCCCCCCCC/C=C\CCCCCC
+"methyl linoleate (E,E)",2.7,COC(=O)CCCCCCC/C=C/C/C=C/CCCCC
+methyl linolenate,2.15,COC(=O)CCCCCCC/C=C\C/C=C\C/C=C\CC
+ethyl oleate,1.62,CCOC(=O)CCCCCCC/C=C\CCCCCCCC
+ethyl linoleate,0.9,CCOC(=O)CCCCCCC/C=C\C/C=C\CCCCC
+rhodopin (unresolved),0.72,
+oleic acid,5.21,CCCCCCCC/C=C\CCCCCCCC(=O)O
+methyl arachidonate,3.29,COC(=O)CCC/C=C\C/C=C\C/C=C\C/C=C\CCCCC
+"1,3-dipalmitin",1.14,CCCCCCCCCCCCCCCC(=O)OCC(O)COC(=O)CCCCCCCCCCCCCCC
+unresolved steroid-like hit,0.82,
+ethyl arachidonate,1.91,CCOC(=O)CCC/C=C\C/C=C\C/C=C\C/C=C\CCCCC
+trimethyl-triphenyl-cyclotrisiloxane,2.46,C[Si]1(c2ccccc2)O[Si](C)(c2ccccc2)O[Si](C)(c2ccccc2)O1
+UNRESOLVED (see note),1.42,
+beta-carotene,1.86,CC1=C(C(CCC1)(C)C)C=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC2=C(CCCC2(C)C)C)C)C
+erucamide,3.89,NC(=O)CCCCCCCCCCC/C=C\CCCCCCCC
