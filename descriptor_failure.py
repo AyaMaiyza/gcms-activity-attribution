@@ -133,12 +133,15 @@ Two consequences for anyone building such a model:
   1. Do not use a binary circular fingerprint for aliphatic homologous series.
      No model can recover what the descriptor has already discarded.
 
-  2. Do not choose a descriptor on an aggregate benchmark. On 12,563 structures
-     measured against one S. aureus strain, 11,340 of them aromatic and 12
-     acyclic lipids, leave-publication-out AUROC is 0.666 for count ECFP and
-     0.633 for atom-pair -- so the aggregate selects ECFP, the descriptor that
-     learns this series backwards. A minority chemotype cannot move an aggregate
-     metric, however badly the chosen descriptor serves it.
+  2. An aggregate benchmark will not tell you this. Over eight organisms, nine
+     descriptors and five models with leave-publication-out cross-validation,
+     all nine descriptors fall within 0.046 AUROC of one another and the
+     per-organism winner is unstable: six different descriptors win across the
+     eight. In three of them the best descriptor by that metric is one that
+     collapses series entirely. The metric is blind to the degeneracy, not
+     biased toward it -- an earlier guess that it would actively prefer a
+     degenerate descriptor was tested and refuted. Count the distinct feature
+     vectors instead; it costs nothing. See BENCHMARK_RESULTS.md.
 """)
     return 0
 
