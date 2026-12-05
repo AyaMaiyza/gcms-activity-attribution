@@ -141,3 +141,47 @@ separates every reference series and is the only descriptor that ranks them in
 the right direction. For read-across among lipids and homologous series, which
 is what the tool does, that matters more than 0.007 of AUROC on a
 mostly-aromatic benchmark.
+
+## Five attempts to raise the ceiling, and the one that worked
+
+The eight-organism benchmark leaves the classifier at balanced accuracy 0.65
+when it must answer for every structure. Five routes to improve that were tried
+on the *S. aureus* set (12,350 structures, leave-publication-out GroupKFold
+throughout, so no publication's compounds appear in both train and test).
+
+**What the data permits.** Before trying anything, the label-noise ceiling was
+measured directly: over 263,186 pairs of independent MIC records for the same
+structure, 11.17% disagree about the active/inactive call at the 32 µg/mL
+cutoff. For a two-way label that gives a per-record error rate of p = 5.94% and
+a ceiling of 1 − p = **0.941**. Split by provenance, the disagreement is 5.28%
+within one publication (ceiling 0.973) and 11.56% between publications
+(ceiling 0.938). So the gap from 0.65 to ~0.94 is real headroom, not noise.
+An earlier claim in this project that 0.74 was the data ceiling was wrong and is
+withdrawn.
+
+| Attempt | Result | Verdict |
+|---|---|---|
+| Auxiliary records from the other seven organisms as a cross-organism activity profile | 0.718 / 0.714 / 0.776 vs 0.726 / 0.723 / 0.782 without them | worse by 0.007 |
+| Regression on log MIC, then thresholded | 0.713 vs 0.726; Spearman 0.447, MAE 0.69 log units (4.9×) | no better |
+| Nine descriptors × five models | best 0.726; see Table 3 | already exhausted |
+| More organisms, more records | 76,611 records changed nothing | no effect |
+| **Abstaining where the model is unsure** | see below | **the only lever** |
+
+Compounds near the cutoff are what the model gets wrong: excluding structures
+whose MIC sits within 2× of 32 µg/mL raises AUROC from 0.726 to 0.758, within
+4× to 0.779, within 8× to **0.825**. And the model's own confidence tracks that
+proximity — mean |p − 0.5| is 0.135 for structures near the cutoff against
+0.177 for those far from it. So the model can be asked to decline.
+
+| Abstention band | Structures kept | AUROC | Balanced accuracy |
+|---|---|---|---|
+| none (answer everything) | 100% | 0.726 | 0.652 |
+| \|p − 0.5\| ≤ 0.10 | 58% | 0.795 | 0.750 |
+| \|p − 0.5\| ≤ 0.15 | 43% | 0.825 | 0.785 |
+| \|p − 0.5\| ≤ 0.20 | 30% | 0.859 | 0.820 |
+| \|p − 0.5\| ≤ 0.25 | 21% | 0.887 | 0.838 |
+
+The app's default is ±0.15, adjustable in the sidebar. Coverage is traded for
+reliability deliberately: a compound the model declines to classify is reported
+as "too close to call", which a user can act on, where a coin-flip labelled
+"inactive" is worse than silence.
