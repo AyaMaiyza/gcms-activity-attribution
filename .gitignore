@@ -3,3 +3,8 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+
+# Fingerprint index, built on first use and keyed to the database's contents.
+# Tens of megabytes per organism, and rebuilt in about 20 seconds, so it is
+# cached at runtime rather than committed.
+data/.fp_*.pkl
