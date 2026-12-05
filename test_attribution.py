@@ -1,18 +1,18 @@
-"""Self-test. Run `python test_attribution.py` before trusting a result.
+"""Self-test. Run `python test_attribution.py` before trusting a result."""
 
-Checks three things:
-  1. the descriptors reproduce the reference values on every built-in structure
-  2. the refusal gate fires on the structures it is supposed to refuse
-  3. the worked example reproduces its published numbers
-"""
-
+import os
 import sys
 
-from attribution import (Model, attribute, descriptors, load_literature,
-                         parse_peak_table, structure_key)
+# Some environments run with PYTHONSAFEPATH set, which keeps the script's own
+# directory off sys.path, so importing the module beside this file would fail.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from attribution import (Database, Model, Similarity, attribute, descriptors,
+                         load_name_cache, parse_peak_table, resolve_name,
+                         structure_key)
 
 REFERENCE = [
-    # smiles, head_group, acyl chain, cis, trans, branched, n_oxygen
+    # smiles, head group, acyl chain, cis, trans, branched, oxygens
     ("CCCCCCCCCCCCCCCC(=O)O", "free acid", 16, 0, 0, 0, 2),
     ("CCCCCCCC/C=C\\CCCCCCCC(=O)O", "free acid", 18, 1, 0, 0, 2),
     ("C/C=C/C=C/C(=O)O", "free acid", 6, 0, 2, 0, 2),
@@ -28,23 +28,25 @@ REFERENCE = [
 ]
 
 MUST_REFUSE = [
-    ("COC(=O)CCCCCCCCCCC(C)C", "branched"),            # methyl 12-methyltridecanoate
-    ("CC(C)CCCC(C)CCCC(C)CCCC(C)=CCO", "branched"),    # phytol
-    ("CC(=O)CCCC(C)CCCC(C)CCCC(C)C", "ketone"),        # no training records
+    ("COC(=O)CCCCCCCCCCC(C)C", "branched"),
+    ("CC(C)CCCC(C)CCCC(C)CCCC(C)=CCO", "branched (phytol)"),
+    ("CC(=O)CCCC(C)CCCC(C)CCCC(C)C", "ketone, no training records"),
     ("CCCCCCCCCCCCCCCC(=O)OCC(O)COC(=O)CCCCCCCCCCCCCCC", "diglyceride"),
     ("NC(=O)CCCCCCCCCCC/C=C\\CCCCCCCC", "amide"),
-    ("CCCCCCCCCCCCO", "fatty alcohol"),
+    ("CCCCCCCCCCCCO", "fatty alcohol, 2 records"),
 ]
+MUST_ANSWER = ["CCCCCCCCCCCCCCCC(=O)O", "COC(=O)CCCCCCCCCCCCCCC",
+               "CCCCCCCCCCCC(=O)OCC(O)CO"]
 
-MUST_ANSWER = [
-    "CCCCCCCCCCCCCCCC(=O)O",            # palmitic acid, free acid
-    "COC(=O)CCCCCCCCCCCCCCC",           # methyl palmitate, monohydric ester
-    "CCCCCCCCCCCC(=O)OCC(O)CO",         # monolaurin, monoglyceride
+# name, fraction, smiles — the three accepted shapes plus awkward cases
+PARSE_CASES = [
+    ("palmitic acid, 11.16, CCCCCCCCCCCCCCCC(=O)O", "palmitic acid", 11.16, True),
+    ("phytol, 15.64", "phytol", 15.64, False),
+    ("CCCCCCCCCCCCO, 3.2", "", 3.2, True),
+    ("2,6,10-trimethyltetradecane\t1.01\tCC(C)CCCC(C)CCCC(C)CCCC",
+     "2,6,10-trimethyltetradecane", 1.01, True),
+    ("unidentified peak, 4.05", "unidentified peak", 4.05, False),
 ]
-
-# Published for the worked example, at an endpoint of <= 25 ug/mL.
-EXPECTED = {"sum_fic": 0.288, "area_literature": 43.43,
-            "area_model": 33.60, "area_unattributable": 22.95}
 
 
 def main() -> int:
@@ -52,47 +54,99 @@ def main() -> int:
 
     for smi, hg, acyl, cis, trans, br, n_o in REFERENCE:
         d = descriptors(smi)
-        got = (d["head_group"], d["chain_length"], d["n_cis"],
-               d["n_trans"], d["branched"], d["n_oxygen"])
+        got = (d["head_group"], d["chain_length"], d["n_cis"], d["n_trans"],
+               d["branched"], d["n_oxygen"])
         want = (hg, float(acyl), float(cis), float(trans), br, float(n_o))
         if got != want:
             fails.append(f"descriptors {smi}\n      got  {got}\n      want {want}")
     print(f"1. descriptors            {len(REFERENCE)} structures")
 
     model = Model()
-    for smi, expect in MUST_REFUSE:
-        why = model.refusal_reasons(descriptors(smi))
-        if not why:
-            fails.append(f"should have been refused ({expect}): {smi}")
+    for smi, why in MUST_REFUSE:
+        if not model.refusal_reasons(descriptors(smi)):
+            fails.append(f"should have been refused ({why}): {smi}")
     for smi in MUST_ANSWER:
-        why = model.refusal_reasons(descriptors(smi))
-        if why:
-            fails.append(f"should have been answered: {smi} -> {why}")
-    print(f"2. refusal gate           {len(MUST_REFUSE)} refused, {len(MUST_ANSWER)} answered")
+        r = model.refusal_reasons(descriptors(smi))
+        if r:
+            fails.append(f"should have been answered: {smi} -> {r}")
+    print(f"2. refusal gate           {len(MUST_REFUSE)} refused, "
+          f"{len(MUST_ANSWER)} answered")
 
-    lit = load_literature()
+    for line, want_name, want_frac, want_smiles in PARSE_CASES:
+        peaks, bad = parse_peak_table(line)
+        if bad or len(peaks) != 1:
+            fails.append(f"parse failed: {line!r} -> {peaks} skipped={bad}")
+            continue
+        name, frac, smi = peaks[0]
+        if name != want_name or abs(frac - want_frac) > 1e-9 or bool(smi) != want_smiles:
+            fails.append(f"parse {line!r}\n      got  ({name!r}, {frac}, {smi!r})\n"
+                         f"      want ({want_name!r}, {want_frac}, smiles={want_smiles})")
+    print(f"3. input parsing          {len(PARSE_CASES)} cases "
+          f"(name+SMILES, name only, SMILES only, tabs, commas in a name)")
+
+    cache = load_name_cache()
+    if len(cache) < 100:
+        fails.append(f"name cache looks too small: {len(cache)} entries")
+    for nm, expect in [("palmitic acid", "CCCCCCCCCCCCCCCC(=O)O"),
+                       ("Phytol", None), ("1-dodecanol", "CCCCCCCCCCCCO")]:
+        smi, how = resolve_name(nm, cache, allow_network=False)
+        if how != "cache":
+            fails.append(f"offline name lookup failed for {nm!r} -> {how}")
+        elif expect and structure_key(smi) != structure_key(expect):
+            fails.append(f"{nm!r} resolved to {smi}, expected {expect}")
+    if resolve_name("not a real compound xyzzy", cache, allow_network=False)[1] != "unresolved":
+        fails.append("a nonsense name should be unresolved offline")
+    print(f"4. name resolution        {len(cache)} cached compounds, offline, "
+          f"case-insensitive")
+
+    db = Database()
+    if len(db) < 10000:
+        fails.append(f"database too small: {len(db)} structures")
+    pa = db.lookup("CCCCCCCCCCCCCCCC(=O)O")
+    if not pa:
+        fails.append("palmitic acid missing from the database")
+    else:
+        s = Database.summarise(pa)
+        if not s["citation"].startswith("ChEMBL"):
+            fails.append(f"citation not formed: {s['citation']}")
+    if structure_key("CCCCCCCC/C=C\\CCCCCCCC(=O)O") not in db.by_key:
+        fails.append("stereo-insensitive lookup failed for oleic acid")
+    print(f"5. database               {len(db):,} structures, {db.n_records:,} records, "
+          f"{db.n_documents:,} publications, citations formed")
+
+    sim = Similarity(db)
+    if sim.available:
+        near = sim.nearest("CCCCCCCCCCCCCCC(=O)O")   # pentadecanoic acid
+        if near is None or near[1] < 0.5:
+            fails.append(f"similarity search gave nothing useful: {near}")
+        print(f"6. similarity search      on, nearest to pentadecanoic acid: "
+              f"Tanimoto {near[1]:.2f}")
+    else:
+        print("6. similarity search      skipped (rdkit not installed)")
+
     rows = open("data/example_sargassum_methanol.csv").read().splitlines()[1:]
     peaks, bad = parse_peak_table("\n".join(rows))
     if bad:
         fails.append(f"example rows skipped: {bad}")
-    a = attribute(peaks, 25.0, model, lit, endpoint_is_bound=True)
-    for k, want in EXPECTED.items():
-        got = getattr(a, k)
-        if abs(got - want) > 0.02:
-            fails.append(f"worked example {k}: got {got:.3f}, expected {want}")
-    print(f"3. worked example         SumFIC {a.sum_fic:.3f}"
-          f"  ({a.percent_explained:.1f}% explained,"
-          f" {a.synergy_needed:.1f}x synergy needed)")
-    print(f"   coverage               literature {a.area_literature:.2f}%"
-          f"  model {a.area_model:.2f}%  unattributable {a.area_unattributable:.2f}%")
-
-    # Structure lookup must ignore stereochemistry.
-    if structure_key("CCCCCCCC/C=C\\CCCCCCCC(=O)O") not in lit:
-        fails.append("stereo-insensitive lookup failed for oleic acid")
+    a = attribute(peaks, 25.0, model, db, sim=None, name_cache=cache,
+                  allow_network=False, endpoint_is_bound=True)
+    for p in a.peaks:
+        if p.fic is not None and p.shortfall is not None:
+            if abs(p.shortfall - 1.0 / p.fic) > 1e-6:
+                fails.append(f"shortfall is not 1/FIC for {p.name}")
+                break
+    ranked = [p for p in a.priority if p.shortfall is not None]
+    if ranked != sorted(ranked, key=lambda p: p.shortfall):
+        fails.append("priority is not sorted by shortfall")
+    print(f"7. worked example         SumFIC {a.sum_fic:.3f}, "
+          f"{len(ranked)} compounds ranked, shortfall = 1/FIC throughout")
+    if ranked:
+        b = ranked[0]
+        print(f"   closest candidate      {b.name} — short by {b.shortfall:,.1f}x")
 
     print()
     if fails:
-        print(f"FAILED  ({len(fails)})")
+        print(f"FAILED ({len(fails)})")
         for f in fails:
             print("  -", f)
         return 1

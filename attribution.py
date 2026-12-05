@@ -1,30 +1,46 @@
-"""Core logic for extract activity attribution. No Streamlit, no RDKit.
+"""Core logic for extract activity attribution. No Streamlit.
 
 Separated from the UI so it can be tested on its own: run `python test_attribution.py`.
 
-The question: for a crude extract with a measured antibacterial endpoint and a
-GC-MS peak list, how much of the observed inhibition can the identified
-compounds actually account for under concentration additivity?
+Two questions, one calculation:
+
+  "Can the identified compounds account for the measured activity?"   (attribution)
+  "Which compound should I isolate first?"                            (priority)
+
+Both come from the same quantity: the concentration of each compound present at
+the extract's endpoint, divided by the concentration that compound needs on its
+own. Under Loewe additivity a mixture that just inhibits growth satisfies
+sum(FIC) = 1.
 """
 
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import re
-from dataclasses import dataclass, asdict
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass, asdict, field
 from pathlib import Path
 
 DATA_DIR = Path(__file__).parent / "data"
 
 
-# ----------------------------------------------------------------------------
-# Structure descriptors from a SMILES string.
-# Verified to reproduce the reference implementation exactly on 87 structures
-# (the whole built-in literature set plus the worked example).
-# ----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# Structures
+# ---------------------------------------------------------------------------
+
+def structure_key(smiles: str) -> str:
+    """Lookup key with stereochemistry ignored, so a compound matches whether or
+    not stereo marks were supplied."""
+    return re.sub(r"[/\\@]", "", str(smiles))
+
 
 def descriptors(smiles: str) -> dict | None:
+    """Head group and chain descriptors from a SMILES string, without a
+    cheminformatics library. Verified against a reference implementation on 87
+    structures; see test_attribution.py."""
     s = str(smiles).strip()
     if len(s) < 2:
         return None
@@ -76,23 +92,203 @@ def descriptors(smiles: str) -> dict | None:
     }
 
 
-def structure_key(smiles: str) -> str:
-    """Lookup key: stereochemistry ignored, so a compound matches with or
-    without stereo marks."""
-    return re.sub(r"[/\\@]", "", str(smiles))
+# ---------------------------------------------------------------------------
+# Resolving a compound: name, SMILES, or both
+# ---------------------------------------------------------------------------
+
+PUBCHEM = ("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{}"
+           "/property/SMILES,ConnectivitySMILES,MolecularFormula,MolecularWeight/JSON")
 
 
-# ----------------------------------------------------------------------------
-# The classifier, and the gate that makes it refuse rather than guess.
-# ----------------------------------------------------------------------------
+def load_name_cache(path: Path | None = None) -> dict:
+    p = path or (DATA_DIR / "name_cache.json")
+    try:
+        return json.loads(Path(p).read_text())
+    except Exception:
+        return {}
+
+
+def resolve_name(name: str, cache: dict, allow_network: bool = True,
+                 timeout: float = 12.0) -> tuple[str, str]:
+    """name -> (smiles, how). `how` is one of: cache, pubchem, unresolved.
+
+    The cache is consulted first so the app works with no network at all."""
+    key = str(name).strip().lower()
+    if not key:
+        return "", "unresolved"
+    hit = cache.get(key)
+    if hit and hit.get("smiles"):
+        return hit["smiles"], "cache"
+    if not allow_network:
+        return "", "unresolved"
+    try:
+        url = PUBCHEM.format(urllib.parse.quote(str(name).strip()))
+        with urllib.request.urlopen(url, timeout=timeout) as r:
+            pr = json.loads(r.read())["PropertyTable"]["Properties"][0]
+        smi = pr.get("SMILES") or pr.get("ConnectivitySMILES") or ""
+        if smi:
+            cache[key] = {"cid": pr.get("CID"), "smiles": smi,
+                          "flat": pr.get("ConnectivitySMILES", ""),
+                          "formula": pr.get("MolecularFormula", ""),
+                          "mw": float(pr.get("MolecularWeight") or 0)}
+            return smi, "pubchem"
+    except Exception:
+        pass
+    return "", "unresolved"
+
+
+# ---------------------------------------------------------------------------
+# The MIC reference database
+# ---------------------------------------------------------------------------
+
+@dataclass
+class Record:
+    mic: float
+    rel: str
+    strain: str
+    doc: str
+    journal: str
+    year: int
+    name: str
+
+    def citation(self) -> str:
+        bits = [b for b in (self.journal, str(self.year) if self.year else "") if b]
+        ref = " ".join(bits) if bits else "no journal recorded"
+        return f"ChEMBL {self.doc} ({ref})"
+
+
+class Database:
+    """MIC records keyed by structure, for one or more organisms."""
+
+    def __init__(self, path: Path | None = None, organism: str | None = None):
+        p = path or (DATA_DIR / "mic_reference.csv.gz")
+        self.by_key: dict[str, list[Record]] = {}
+        self.keys: list[str] = []
+        self.smiles_of: dict[str, str] = {}
+        self.organisms: dict[str, int] = {}
+        opener = gzip.open if str(p).endswith(".gz") else open
+        with opener(p, "rt") as f:
+            header = f.readline().rstrip("\n").split(",")
+            idx = {name: i for i, name in enumerate(header)}
+            for line in f:
+                row = next(__import__("csv").reader([line]))
+                org = row[idx["organism"]]
+                self.organisms[org] = self.organisms.get(org, 0) + 1
+                if organism and org != organism:
+                    continue
+                smi = row[idx["smiles"]]
+                try:
+                    mic = float(row[idx["mic_ug_ml"]])
+                except ValueError:
+                    continue
+                k = structure_key(smi)
+                self.by_key.setdefault(k, []).append(Record(
+                    mic=mic, rel=row[idx["rel"]] or "=", strain=row[idx["strain"]],
+                    doc=row[idx["doc"]], journal=row[idx["journal"]],
+                    year=int(row[idx["year"]] or 0), name=row[idx["name"]]))
+                self.smiles_of.setdefault(k, smi)
+        self.keys = list(self.by_key)
+
+    def __len__(self) -> int:
+        return len(self.by_key)
+
+    @property
+    def n_records(self) -> int:
+        return sum(len(v) for v in self.by_key.values())
+
+    @property
+    def n_documents(self) -> int:
+        return len({r.doc for v in self.by_key.values() for r in v})
+
+    def lookup(self, smiles: str) -> list[Record] | None:
+        return self.by_key.get(structure_key(smiles))
+
+    @staticmethod
+    def summarise(recs: list[Record]) -> dict:
+        """The lowest value is used: it is the most favourable to the compound,
+        which keeps an exclusion one-sided. The spread is reported because the
+        same compound is often measured orders of magnitude apart."""
+        lo = min(recs, key=lambda r: r.mic)
+        hi = max(r.mic for r in recs)
+        return {"mic": lo.mic, "rel": lo.rel, "strain": lo.strain,
+                "citation": lo.citation(), "n_records": len(recs),
+                "spread": round(hi / lo.mic, 1) if lo.mic > 0 else None,
+                "citations": sorted({r.citation() for r in recs})}
+
+
+# ---------------------------------------------------------------------------
+# Similarity search (optional: needs RDKit)
+# ---------------------------------------------------------------------------
+
+class Similarity:
+    """Nearest-neighbour search over the database. Atom-pair fingerprints, because
+    binary circular fingerprints cannot separate a homologous series: ECFP4 gives
+    Tanimoto 1.000 for every saturated fatty acid from C7 to C20, while chain
+    length is the dominant determinant of potency in that class.
+    See descriptor_failure.py."""
+
+    available = False
+
+    def __init__(self, db: Database):
+        self.db = db
+        self.fps = []
+        self.keys = []
+        self.groups = []
+        try:
+            from rdkit import Chem, RDLogger
+            from rdkit.Chem import rdFingerprintGenerator
+            RDLogger.DisableLog("rdApp.*")
+            self._Chem = Chem
+            self._gen = rdFingerprintGenerator.GetAtomPairGenerator(fpSize=2048)
+            for k in db.keys:
+                smi = db.smiles_of[k]
+                m = Chem.MolFromSmiles(smi)
+                if m is None:
+                    continue
+                self.fps.append(self._gen.GetCountFingerprint(m))
+                self.keys.append(k)
+                d = descriptors(smi)
+                self.groups.append(d["head_group"] if d else "other")
+            self.available = True
+        except Exception:
+            self.available = False
+
+    def nearest(self, smiles: str, same_head_group: bool = True) -> tuple[str, float] | None:
+        """Nearest measured structure, by default restricted to the same head group.
+
+        Without that restriction the search picks chemically wrong analogues: a
+        fatty acid is the nearest neighbour of its own methyl ester at Tanimoto
+        0.72, yet the free acid inhibits around 100 ug/mL where the ester is
+        inactive above 4000. Head group matters nearly as much as chain length,
+        and a distance-based fingerprint does not capture it."""
+        if not self.available:
+            return None
+        from rdkit import DataStructs
+        m = self._Chem.MolFromSmiles(str(smiles))
+        if m is None:
+            return None
+        d = descriptors(smiles)
+        want = d["head_group"] if d else None
+        q = self._gen.GetCountFingerprint(m)
+        sims = DataStructs.BulkTanimotoSimilarity(q, self.fps)
+        pool = range(len(sims))
+        if same_head_group and want:
+            pool = [i for i in pool if self.groups[i] == want]
+            if not pool:
+                return None
+        i = max(pool, key=sims.__getitem__)
+        return self.keys[i], float(sims[i])
+
+
+# ---------------------------------------------------------------------------
+# The classifier, and the gate that makes it refuse rather than guess
+# ---------------------------------------------------------------------------
 
 class Model:
     def __init__(self, path: Path | None = None):
-        p = path or (DATA_DIR / "model.json")
-        self.m = json.loads(Path(p).read_text())
+        self.m = json.loads(Path(path or (DATA_DIR / "model.json")).read_text())
 
     def refusal_reasons(self, d: dict) -> list[str]:
-        """Empty list means the model may answer for this structure."""
         m, why = self.m, []
         if d["ring_or_hetero"]:
             why.append("contains a ring or a non-C/H/O atom")
@@ -109,7 +305,7 @@ class Model:
         for f in m["box_features"]:
             lo, hi = m["ad_low"][f], m["ad_high"][f]
             if d[f] < lo or d[f] > hi:
-                why.append(f"{f.replace('_', ' ')} {d[f]:g} outside training range {lo:g}-{hi:g}")
+                why.append(f"{f.replace('_',' ')} {d[f]:g} outside training range {lo:g}-{hi:g}")
         return why
 
     def probability_active(self, d: dict) -> float:
@@ -128,26 +324,25 @@ class Model:
         return self.m["validation"]
 
 
-def load_literature(path: Path | None = None) -> dict:
-    p = path or (DATA_DIR / "literature.json")
-    return json.loads(Path(p).read_text())
-
-
-# ----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Attribution
-# ----------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 
 @dataclass
 class PeakResult:
     name: str
-    area_percent: float
+    fraction_percent: float
+    smiles: str
+    resolved_by: str                 # given | cache | pubchem | unresolved
     head_group: str
-    conc_at_endpoint: float          # ug/mL
-    own_mic: float | None            # ug/mL
+    conc_at_endpoint: float
+    own_mic: float | None
     own_mic_text: str
-    basis: str                       # literature | model | model_active | none
+    basis: str                       # literature | similar | model | model_active | none
     note: str
     fic: float | None
+    shortfall: float | None          # how many times more potent it would have to be
+    citations: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -156,13 +351,64 @@ class Attribution:
     percent_explained: float
     synergy_needed: float | None
     area_literature: float
+    area_similar: float
     area_model: float
     area_unattributable: float
     area_total: float
     endpoint: float
     endpoint_is_bound: bool
+    input_is_mass: bool
     candidates: list[str]
     peaks: list[PeakResult]
+
+    @property
+    def priority(self) -> list[PeakResult]:
+        """Isolation priority, per peak: closest to accounting for the activity
+        first. Same arithmetic as the attribution, read the other way round."""
+        have = [p for p in self.peaks if p.shortfall is not None]
+        rest = [p for p in self.peaks if p.shortfall is None]
+        return sorted(have, key=lambda p: p.shortfall) + \
+            sorted(rest, key=lambda p: -p.fraction_percent)
+
+    @property
+    def priority_by_compound(self) -> list[PeakResult]:
+        """Isolation priority with peaks of the same structure combined.
+
+        A chromatogram often splits one compound across several peaks (isomers,
+        or the same name at three retention times). For deciding what to isolate,
+        the fractions add: what matters is how much of that compound the extract
+        holds in total, not how many peaks it was spread over."""
+        groups: dict[str, list[PeakResult]] = {}
+        singles: list[PeakResult] = []
+        for p in self.peaks:
+            if p.smiles:
+                groups.setdefault(structure_key(p.smiles), []).append(p)
+            else:
+                singles.append(p)
+        merged: list[PeakResult] = []
+        for members in groups.values():
+            if len(members) == 1:
+                merged.append(members[0])
+                continue
+            first = members[0]
+            frac = sum(m.fraction_percent for m in members)
+            conc = sum(m.conc_at_endpoint for m in members)
+            fic = sum(m.fic for m in members if m.fic is not None) or None
+            names = sorted({m.name for m in members})
+            merged.append(PeakResult(
+                name=names[0] if len(names) == 1 else " / ".join(names),
+                fraction_percent=frac, smiles=first.smiles,
+                resolved_by=first.resolved_by, head_group=first.head_group,
+                conc_at_endpoint=conc, own_mic=first.own_mic,
+                own_mic_text=first.own_mic_text, basis=first.basis,
+                note=f"{len(members)} peaks of the same structure combined · {first.note}",
+                fic=fic,
+                shortfall=(first.own_mic / conc) if (first.own_mic and conc > 0) else None,
+                citations=first.citations))
+        have = [p for p in merged if p.shortfall is not None]
+        rest = [p for p in merged if p.shortfall is None] + singles
+        return sorted(have, key=lambda p: p.shortfall) + \
+            sorted(rest, key=lambda p: -p.fraction_percent)
 
     def as_dict(self) -> dict:
         d = asdict(self)
@@ -170,93 +416,141 @@ class Attribution:
         return d
 
 
-def attribute(peaks, endpoint_ug_ml: float, model: Model, literature: dict,
-              endpoint_is_bound: bool = True) -> Attribution:
-    """peaks: iterable of (name, area_percent, smiles). smiles may be empty."""
+def attribute(peaks, endpoint_ug_ml: float, model: Model, db: Database,
+              sim: Similarity | None = None, name_cache: dict | None = None,
+              allow_network: bool = True, endpoint_is_bound: bool = True,
+              input_is_mass: bool = False, sim_threshold: float = 0.65) -> Attribution:
+    """peaks: iterable of (name, fraction_percent, smiles). Either may be blank:
+    a name is resolved to a structure, a structure needs no name."""
+    cache = name_cache if name_cache is not None else {}
     out, cand = [], []
-    a_lit = a_mdl = a_non = a_tot = 0.0
+    a_lit = a_sim = a_mdl = a_non = a_tot = 0.0
 
-    for name, area, smiles in peaks:
-        area = float(area)
-        a_tot += area
-        conc = endpoint_ug_ml * area / 100.0
+    for name, frac, smiles in peaks:
+        frac = float(frac)
+        a_tot += frac
+        conc = endpoint_ug_ml * frac / 100.0
+        smiles = str(smiles or "").strip()
+        how = "given" if smiles else "unresolved"
+        if not smiles and name:
+            smiles, how = resolve_name(name, cache, allow_network)
+
+        def add(**kw):
+            base = dict(name=name or "(unnamed)", fraction_percent=frac, smiles=smiles,
+                        resolved_by=how, head_group="-", conc_at_endpoint=conc,
+                        own_mic=None, own_mic_text="-", basis="none", note="",
+                        fic=None, shortfall=None, citations=[])
+            base.update(kw)
+            out.append(PeakResult(**base))
+
         d = descriptors(smiles) if smiles else None
-
         if d is None:
-            out.append(PeakResult(name, area, "-", conc, None, "-", "none",
-                                  "no structure supplied", None))
-            a_non += area
+            add(note="no structure: give a SMILES, or a name PubChem recognises")
+            a_non += frac
             continue
 
-        hit = literature.get(structure_key(smiles))
-        if hit:
-            low = hit["lowest"]
-            note = f"{low['src']} | {low['strain']}"
-            if hit["n_records"] > 1:
-                note += f" | {hit['n_records']} records, {hit['spread']}x spread"
-            out.append(PeakResult(name, area, d["head_group"], conc, low["mic"],
-                                  ("" if low["rel"] == "=" else low["rel"] + " ") + str(low["mic"]),
-                                  "literature", note, conc / low["mic"]))
-            a_lit += area
+        recs = db.lookup(smiles)
+        if recs:
+            s = Database.summarise(recs)
+            note = f"{s['citation']} · {s['strain']}"
+            if s["n_records"] > 1:
+                note += f" · {s['n_records']} records, {s['spread']}x spread"
+            add(head_group=d["head_group"], own_mic=s["mic"],
+                own_mic_text=("" if s["rel"] == "=" else s["rel"] + " ") + f"{s['mic']:g}",
+                basis="literature", note=note, fic=conc / s["mic"],
+                shortfall=s["mic"] / conc if conc > 0 else None,
+                citations=s["citations"])
+            a_lit += frac
+            continue
+
+        near = sim.nearest(smiles) if sim is not None else None
+        if near and near[1] >= sim_threshold:
+            k, t = near
+            s = Database.summarise(db.by_key[k])
+            add(head_group=d["head_group"], own_mic=s["mic"],
+                own_mic_text=f"~{s['mic']:g}", basis="similar",
+                note=(f"nearest measured analogue of the same head group, Tanimoto {t:.2f} "
+                      f"— an estimate, not a "
+                      f"measurement of this compound · {s['citation']}"),
+                fic=conc / s["mic"], shortfall=s["mic"] / conc if conc > 0 else None,
+                citations=s["citations"])
+            a_sim += frac
             continue
 
         why = model.refusal_reasons(d)
         if why:
-            out.append(PeakResult(name, area, d["head_group"], conc, None, "-",
-                                  "none", "outside the model's domain: " + why[0], None))
-            a_non += area
+            extra = f"; nearest measured analogue only Tanimoto {near[1]:.2f}" if near else ""
+            add(head_group=d["head_group"],
+                note="outside the model's domain: " + why[0] + extra)
+            a_non += frac
             continue
 
         p = model.probability_active(d)
         if p < 0.5:
-            bound = model.inactive_bound
-            out.append(PeakResult(
-                name, area, d["head_group"], conc, bound, f">= {bound:g}", "model",
-                f"classified inactive (p={p:.2f}); assigned the training set's inactive bound",
-                conc / bound))
-            a_mdl += area
+            b = model.inactive_bound
+            add(head_group=d["head_group"], own_mic=b, own_mic_text=f">= {b:g}",
+                basis="model",
+                note=f"classified inactive (p={p:.2f}); assigned the training set's inactive bound",
+                fic=conc / b, shortfall=b / conc if conc > 0 else None)
+            a_mdl += frac
         else:
-            out.append(PeakResult(
-                name, area, d["head_group"], conc, None, "-", "model_active",
-                f"classified ACTIVE (p={p:.2f}) - no concentration available, so it adds no FIC",
-                None))
-            a_non += area
-            cand.append(name)
+            add(head_group=d["head_group"], basis="model_active",
+                note=f"classified ACTIVE (p={p:.2f}) — a class, not a concentration, so it adds no FIC")
+            a_non += frac
+            cand.append(name or smiles)
 
     s = sum(p.fic for p in out if p.fic is not None)
     return Attribution(
-        sum_fic=s,
-        percent_explained=100.0 * s,
+        sum_fic=s, percent_explained=100.0 * s,
         synergy_needed=(1.0 / s) if s > 0 else None,
-        area_literature=a_lit, area_model=a_mdl,
+        area_literature=a_lit, area_similar=a_sim, area_model=a_mdl,
         area_unattributable=a_non, area_total=a_tot,
         endpoint=endpoint_ug_ml, endpoint_is_bound=endpoint_is_bound,
-        candidates=cand, peaks=out,
-    )
+        input_is_mass=input_is_mass, candidates=cand, peaks=out)
 
 
 def parse_peak_table(text: str):
-    """One peak per line: name, area %, SMILES. Tabs or commas.
+    """One peak per line. Accepts, tab- or comma-separated:
+         name, fraction, SMILES
+         name, fraction                 (structure resolved from the name)
+         SMILES, fraction               (no name)
     Returns (peaks, skipped_line_numbers)."""
     peaks, bad = [], []
     for i, line in enumerate(text.splitlines(), start=1):
         t = line.strip()
-        if not t:
+        if not t or t.lower().startswith(("compound,", "compound\t", "name,", "name\t")):
             continue
         fields = [x.strip() for x in (t.split("\t") if "\t" in t else t.split(","))]
-        if len(fields) < 2:
+        nums = [j for j, f in enumerate(fields) if _is_num(f)]
+        if not nums:
             bad.append(i)
             continue
-        if len(fields) >= 3:
-            smiles = fields[-1]
-            area_raw = fields[-2]
-            name = ", ".join(fields[:-2])
-        else:
-            smiles, area_raw, name = "", fields[1], fields[0]
-        try:
-            area = float(area_raw)
-        except ValueError:
+        j = nums[-1]
+        frac = float(fields[j])
+        rest = fields[:j] + fields[j + 1:]
+        smiles = next((f for f in rest if _looks_like_smiles(f)), "")
+        name = ", ".join(f for f in rest if f != smiles).strip(", ")
+        if not name and not smiles:
             bad.append(i)
             continue
-        peaks.append((name or f"peak {i}", area, smiles))
+        peaks.append((name, frac, smiles))
     return peaks, bad
+
+
+def _is_num(s: str) -> bool:
+    try:
+        float(s)
+        return True
+    except ValueError:
+        return False
+
+
+def _looks_like_smiles(s: str) -> bool:
+    """A SMILES has no spaces and uses SMILES-only punctuation, or is an all-caps
+    organic string. Chemical names with hyphens and digits must not match."""
+    if not s or " " in s:
+        return False
+    if re.search(r"[=#@\[\]\\/]|\(=", s):
+        return True
+    return bool(re.fullmatch(r"[CNOSPFIBrcnospl()0-9+\-]{3,}", s)) and \
+        bool(re.search(r"[A-Z]", s)) and not re.search(r"[a-z]{3,}", s)

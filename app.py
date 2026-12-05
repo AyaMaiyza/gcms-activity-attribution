@@ -8,226 +8,325 @@ import io
 import pandas as pd
 import streamlit as st
 
-from attribution import Model, attribute, load_literature, parse_peak_table
+from attribution import (Database, Model, Similarity, attribute, load_name_cache,
+                         parse_peak_table)
 
 st.set_page_config(page_title="Extract Activity Attribution",
                    page_icon="🧪", layout="wide")
 
 
+@st.cache_resource(show_spinner="Loading the MIC reference database…")
+def load(organism: str | None):
+    db = Database(organism=organism)
+    return db, Similarity(db), Model(), load_name_cache()
+
+
 @st.cache_resource
-def load():
-    return Model(), load_literature()
+def organisms():
+    return Database().organisms
 
 
-model, literature = load()
-
+ORGS = organisms()
 st.title("Extract Activity Attribution")
-st.caption("How much of a crude extract's antibacterial activity can its "
-           "GC-MS-identified compounds actually account for?")
-
-st.info(
-    "**The question.** At the concentration where the extract inhibits growth, "
-    "is any identified compound present at or above its own inhibitory "
-    "concentration? If the sum falls short, the active principle is not among "
-    "the compounds you identified — or the components are acting together.",
-    icon="❓")
+st.caption("Which compound in an extract can account for its antibacterial "
+           "activity — and which should you isolate first?")
 
 # ---------------------------------------------------------------- sidebar ---
 with st.sidebar:
-    st.header("Extract endpoint")
-    rel = st.radio(
-        "Relation", ["≤  lowest active concentration tested", "=  titrated MIC"],
-        help="If the assay only showed the extract was active at the lowest "
-             "concentration tested, choose ≤. Every result is then an upper "
-             "bound: the true endpoint is lower, which makes the shortfall "
-             "larger, not smaller.")
-    is_bound = rel.startswith("≤")
-    col_a, col_b = st.columns([2, 1])
-    value = col_a.number_input("Value", min_value=0.0, value=25.0, step=1.0)
-    unit = col_b.selectbox("Unit", ["µg/mL", "mg/mL"])
-    endpoint = value * (1000.0 if unit == "mg/mL" else 1.0)
-    st.metric("Endpoint used", f"{endpoint:,.0f} µg/mL")
+    st.header("Organism")
+    org = st.selectbox("Reference MIC data", sorted(ORGS),
+                       format_func=lambda o: f"{o}  ({ORGS[o]:,} records)")
+    db, sim, model, name_cache = load(org)
+    st.caption(f"{len(db):,} structures · {db.n_records:,} records · "
+               f"{db.n_documents:,} source publications")
+    if len(ORGS) == 1:
+        st.caption("Add another organism with `python build_database.py`; "
+                   "see the README.")
 
-    st.divider()
-    st.header("The model")
-    v = model.validation
-    st.dataframe(pd.DataFrame([
-        {"validation": "head group represented in training",
-         "AUROC": v["in_domain"]["auroc"], "accuracy": v["in_domain"]["accuracy"],
-         "sens.": v["in_domain"]["sensitivity"], "spec.": v["in_domain"]["specificity"]},
-        {"validation": "head group held out of training",
-         "AUROC": v["head_group_held_out"]["auroc"],
-         "accuracy": v["head_group_held_out"]["accuracy"],
-         "sens.": v["head_group_held_out"]["sensitivity"],
-         "spec.": v["head_group_held_out"]["specificity"]},
-    ]), hide_index=True, use_container_width=True)
-    st.caption(
-        "The second row is why the app refuses rather than guesses: outside the "
-        "chemical classes it was trained on, the classifier is close to chance. "
-        "It supplies a **class**, never an MIC in µg/mL — that was tested across "
-        "laboratories and failed, so it is not offered.")
+    st.header("Extract endpoint")
+    rel = st.radio("Relation", ["≤  lowest active concentration tested",
+                                "=  titrated MIC"],
+                   help="Choose ≤ if the assay only showed the extract was active at "
+                        "the lowest concentration tested. Every result is then an "
+                        "upper bound: the true endpoint is lower, which makes the "
+                        "shortfall larger, not smaller.")
+    is_bound = rel.startswith("≤")
+    c1, c2 = st.columns([2, 1])
+    value = c1.number_input("Value", min_value=0.0, value=25.0, step=1.0)
+    unit = c2.selectbox("Unit", ["µg/mL", "mg/mL"])
+    endpoint = value * (1000.0 if unit == "mg/mL" else 1.0)
+
+    st.header("Composition")
+    basis = st.radio("The second column is", ["GC-MS peak area %",
+                                              "calibrated mass %"],
+                     help="Peak area is a relative detector response, not a mass "
+                          "fraction. If you have calibrated against standards, say "
+                          "so — the assumption is then no longer needed.")
+    input_is_mass = basis.startswith("calibrated")
+
+    st.header("Matching")
+    use_sim = st.toggle("Use nearest-measured-analogue estimates", value=True,
+                        disabled=not sim.available,
+                        help="When a compound is not in the database, estimate from "
+                             "its closest measured analogue. Flagged as an estimate.")
+    thr = st.slider("Minimum similarity to accept", 0.50, 0.95, 0.65, 0.05,
+                    disabled=not (use_sim and sim.available))
+    if not sim.available:
+        st.caption("RDKit is not installed, so similarity search is off. "
+                   "`pip install rdkit` to enable it.")
+    use_net = st.toggle("Look names up on PubChem", value=True,
+                        help="Names not in the shipped cache are resolved online. "
+                             "Turn off to work entirely offline.")
 
 # ------------------------------------------------------------------ input ---
-st.subheader("GC-MS peak list")
+st.subheader("Composition")
+st.caption("One compound per line: **name, fraction, SMILES** — tabs or commas. "
+           "Give a name, a SMILES, or both; a name alone is resolved to a structure.")
 
 tab_paste, tab_upload, tab_example = st.tabs(["Paste", "Upload CSV", "Worked example"])
 text = ""
-
 with tab_paste:
-    text = st.text_area(
-        "One peak per line — compound name, peak area %, SMILES — tabs or commas",
-        height=220, key="pasted",
-        placeholder="palmitic acid, 11.16, CCCCCCCCCCCCCCCC(=O)O\n"
-                    "phytol, 15.64, CC(C)CCCC(C)CCCC(C)CCCC(C)=CCO")
-
+    text = st.text_area("Composition", height=230, key="pasted", label_visibility="collapsed",
+                        placeholder="palmitic acid, 11.16\n"
+                                    "phytol, 15.64\n"
+                                    "methyl palmitate, 8.34, COC(=O)CCCCCCCCCCCCCCC\n"
+                                    "unidentified peak, 4.05")
 with tab_upload:
-    up = st.file_uploader("CSV with columns: compound, area_percent, smiles", type="csv")
+    up = st.file_uploader("CSV with a compound column, a fraction column, "
+                          "and optionally smiles", type="csv")
     if up is not None:
         df_in = pd.read_csv(up)
-        need = {"compound", "area_percent", "smiles"}
-        if not need.issubset(df_in.columns):
-            st.error(f"CSV needs the columns {sorted(need)}; found {list(df_in.columns)}")
+        cols = {c.lower().strip(): c for c in df_in.columns}
+        name_c = next((cols[c] for c in ("compound", "name") if c in cols), None)
+        frac_c = next((cols[c] for c in ("area_percent", "area", "mass_percent",
+                                         "fraction", "percent") if c in cols), None)
+        smi_c = next((cols[c] for c in ("smiles", "structure") if c in cols), None)
+        if frac_c is None or (name_c is None and smi_c is None):
+            st.error("Need a fraction column, and a compound/name or smiles column. "
+                     f"Found: {list(df_in.columns)}")
         else:
-            df_in["smiles"] = df_in["smiles"].fillna("")
+            df_in = df_in.fillna("")
             text = "\n".join(
-                f"{r.compound}\t{r.area_percent}\t{r.smiles}" for r in df_in.itertuples())
-            st.success(f"Read {len(df_in)} peaks.")
-
+                f"{r[name_c] if name_c else ''}\t{r[frac_c]}\t{r[smi_c] if smi_c else ''}"
+                for _, r in df_in.iterrows())
+            st.success(f"Read {len(df_in)} rows.")
 with tab_example:
-    st.write("Methanol extract of *Sargassum* sp., one GC-MS run, 30 peaks, "
-             "99.98% of chromatogram area. Endpoint ≤ 25 µg/mL against "
-             "*Staphylococcus aureus* ATCC 25923.")
+    st.write("Methanol extract of *Sargassum* sp., one GC-MS run, 30 peaks, 99.98% of "
+             "chromatogram area, active at ≤ 25 µg/mL against *S. aureus* ATCC 25923.")
     if st.button("Load this example"):
         st.session_state["pasted"] = open(
             "data/example_sargassum_methanol.csv").read().split("\n", 1)[1]
         st.rerun()
 
-if not text:
+if not text.strip():
     st.stop()
 
 peaks, skipped = parse_peak_table(text)
 if skipped:
-    st.warning(f"Skipped line(s) {skipped} — could not read a numeric area.")
+    st.warning(f"Skipped line(s) {skipped} — no numeric fraction found.")
 if not peaks:
-    st.error("No peaks read. Check the format.")
+    st.error("Nothing read. Each line needs a number for the fraction.")
     st.stop()
 
-# ----------------------------------------------------------------- result ---
-a = attribute(peaks, endpoint, model, literature, endpoint_is_bound=is_bound)
+with st.spinner("Matching compounds…"):
+    a = attribute(peaks, endpoint, model, db,
+                  sim=sim if (use_sim and sim.available) else None,
+                  name_cache=name_cache, allow_network=use_net,
+                  endpoint_is_bound=is_bound, input_is_mass=input_is_mass,
+                  sim_threshold=thr)
 
-st.subheader("Result")
+unresolved = [p.name for p in a.peaks if p.resolved_by == "unresolved" and p.name]
+if unresolved:
+    st.warning("No structure found for: **" + ", ".join(unresolved) + "** — "
+               "add a SMILES for these, or their area stays unattributable.", icon="🔍")
+
+# --------------------------------------------------------------- priority ---
+st.subheader("Isolation priority")
+st.caption("Ranked by how close each compound comes to accounting for the activity "
+           "on its own. The shortfall is the factor by which its potency would have "
+           "to exceed every reported value for it to be the active principle.")
+
+combine = st.toggle("Combine peaks of the same structure", value=True,
+                    help="A chromatogram often splits one compound across several "
+                         "peaks. For deciding what to isolate, the fractions add.")
+ranking = a.priority_by_compound if combine else a.priority
+pri = [p for p in ranking if p.shortfall is not None][:12]
+if pri:
+    st.dataframe(pd.DataFrame([{
+        "rank": i + 1, "compound": p.name, "fraction %": p.fraction_percent,
+        "present at endpoint (µg/mL)": round(p.conc_at_endpoint, 3),
+        "its own MIC (µg/mL)": p.own_mic_text,
+        "shortfall": f"{p.shortfall:,.1f}×",
+        "basis": p.basis.replace("_", " "),
+    } for i, p in enumerate(pri)]), hide_index=True, use_container_width=True)
+    best = pri[0]
+    st.info(f"**Closest candidate: {best.name}** — present at "
+            f"{best.conc_at_endpoint:.2f} µg/mL where it needs "
+            f"{best.own_mic_text} µg/mL, so it falls short by "
+            f"**{best.shortfall:,.1f}×**. "
+            + ("Nothing in this list is within 2× of accounting for the activity."
+               if best.shortfall > 2 else
+               "This is close enough to be worth isolating and testing directly."),
+            icon="🎯")
+else:
+    st.error("No compound could be given an inhibitory concentration, so nothing can "
+             "be ranked. See the reasons in the table below.", icon="⛔")
+
+no_value = [p for p in ranking if p.shortfall is None]
+if no_value:
+    with st.expander(f"{len(no_value)} compound(s) could not be given a value "
+                     f"({a.area_unattributable:.1f}% of the total) — and why"):
+        st.dataframe(pd.DataFrame([{
+            "compound": p.name, "fraction %": p.fraction_percent,
+            "class": p.head_group, "reason": p.note,
+        } for p in no_value]), hide_index=True, use_container_width=True)
+
+# ------------------------------------------------------------- additivity ---
+st.subheader("Can the identified compounds account for the activity?")
 if a.sum_fic <= 0:
-    st.error(
-        f"**Nothing could be attributed.** None of the {len(a.peaks)} peaks has a "
-        f"measured MIC in the built-in set, and the model refused every one of "
-        f"them — see the reason against each compound below. The whole "
-        f"{a.area_unattributable:.1f}% of chromatogram area is unattributable, so "
-        f"this extract's activity cannot be assigned to its identified "
-        f"constituents on the evidence available.", icon="⛔")
+    st.error(f"**Nothing could be attributed.** No compound has a measured value and "
+             f"the model refused every one. The whole {a.area_unattributable:.1f}% is "
+             f"unattributable, so the activity cannot be assigned to the identified "
+             f"constituents on the evidence available.", icon="⛔")
 elif a.sum_fic < 1:
-    msg = (f"**Shortfall.** The identified compounds account for "
-           f"**{a.percent_explained:.1f}%** of the inhibition required at an "
-           f"endpoint of {'≤ ' if is_bound else ''}{endpoint:,.0f} µg/mL. "
-           f"Closing the gap would need **{a.synergy_needed:.1f}×** synergy, or "
-           f"an active principle among the {a.area_unattributable:.1f}% of "
-           f"chromatogram area with no value.")
+    msg = (f"**Shortfall.** Together they account for **{a.percent_explained:.1f}%** "
+           f"of the inhibition required at {'≤ ' if is_bound else ''}"
+           f"{endpoint:,.0f} µg/mL. Closing the gap needs "
+           f"**{a.synergy_needed:.1f}×** synergy, or an active principle among the "
+           f"{a.area_unattributable:.1f}% with no value.")
     if is_bound:
-        msg += (" Because the endpoint is an upper bound, this percentage is "
-                "an upper bound too.")
+        msg += " The endpoint is an upper bound, so this percentage is one too."
     st.error(msg, icon="⚠️")
 else:
-    st.success(
-        f"**Additivity reached.** The identified compounds account for "
-        f"{a.percent_explained:.1f}% of the inhibition required. This does not "
-        f"establish that they *are* responsible: every assumption in the "
-        f"calculation favours them.", icon="✅")
-
-if a.candidates:
-    st.warning("Classified active by the model but not quantifiable, so they add "
-               "no FIC: **" + ", ".join(a.candidates) + "**", icon="🔎")
+    st.success(f"**Additivity reached** at {a.percent_explained:.1f}%. This does not "
+               f"establish that they *are* responsible: every assumption favours them. "
+               f"It can also mean the endpoint was measured too high.", icon="✅")
 
 m1, m2, m3, m4 = st.columns(4)
-m1.metric("ΣFIC", f"{a.sum_fic:.3f}", help="1.0 means additivity alone explains the activity")
-m2.metric("Inhibition explained", f"{a.percent_explained:.1f}%")
+m1.metric("ΣFIC", f"{a.sum_fic:.3f}")
+m2.metric("Explained", f"{a.percent_explained:.1f}%")
 m3.metric("Synergy needed", f"{a.synergy_needed:.1f}×" if a.synergy_needed else "—")
-m4.metric("Unattributable area", f"{a.area_unattributable:.1f}%",
-          help=f"of {a.area_total:.1f}% total area read")
+m4.metric("Unattributable", f"{a.area_unattributable:.1f}%",
+          help=f"of {a.area_total:.1f}% total read")
 
-st.caption("Where each compound's inhibitory concentration came from")
-st.bar_chart(pd.DataFrame({
-    "chromatogram area %": [a.area_literature, a.area_model, a.area_unattributable]},
-    index=["measured in the literature", "class verdict from the model",
-           "no value — unattributable"]), horizontal=True)
+st.caption("⚠️ ΣFIC is a sum, so one disputed MIC can dominate it. The per-compound "
+           "shortfalls above are the robust reading: each survives a large error in "
+           "its own inputs.")
+st.caption("Where each inhibitory concentration came from, as % of the composition")
+st.bar_chart(pd.DataFrame({"fraction %": [
+    a.area_literature, a.area_similar, a.area_model, a.area_unattributable]},
+    index=["measured for this compound", "estimated from an analogue",
+           "class verdict from the model", "no value"]), horizontal=True)
 
-BASIS = {"literature": "📗 literature", "model": "📘 model",
-         "model_active": "🔎 model: active", "none": "❌ no value"}
+# ------------------------------------------------------------------ table ---
+BASIS = {"literature": "📗 measured", "similar": "📙 analogue estimate",
+         "model": "📘 model", "model_active": "🔎 model: active", "none": "❌ no value"}
 df = pd.DataFrame([{
-    "compound": p.name, "class": p.head_group, "area %": p.area_percent,
-    "conc. at endpoint (µg/mL)": round(p.conc_at_endpoint, 3),
-    "its own MIC (µg/mL)": p.own_mic_text,
-    "basis": BASIS[p.basis], "note": p.note,
-    "FIC": round(p.fic, 4) if p.fic is not None else None,
-} for p in a.peaks]).sort_values(["FIC", "area %"], ascending=False, na_position="last")
+    "compound": p.name, "resolved by": p.resolved_by, "class": p.head_group,
+    "fraction %": p.fraction_percent,
+    "present at endpoint (µg/mL)": round(p.conc_at_endpoint, 3),
+    "its own MIC (µg/mL)": p.own_mic_text, "basis": BASIS[p.basis],
+    "shortfall ×": round(p.shortfall, 1) if p.shortfall is not None else None,
+    "FIC": round(p.fic, 5) if p.fic is not None else None,
+    "note": p.note, "SMILES": p.smiles,
+} for p in ranking])
 
-st.subheader("Per-compound contribution")
+st.subheader("Every compound")
 st.dataframe(df, hide_index=True, use_container_width=True)
 
+cA, cB = st.columns(2)
 buf = io.StringIO()
 df.to_csv(buf, index=False)
-st.download_button("Download this table as CSV", buf.getvalue(),
-                   file_name="attribution.csv", mime="text/csv")
+cA.download_button("Download the table (CSV)", buf.getvalue(),
+                   file_name="attribution.csv", mime="text/csv",
+                   use_container_width=True)
 
-# ------------------------------------------------------------------ method ---
-with st.expander("How the number is computed"):
+refs = sorted({c for p in a.peaks for c in p.citations})
+if refs:
+    lines = [f"Reference MIC values were taken from ChEMBL for "
+             f"{org} ({len(db):,} structures from {db.n_documents:,} publications). "
+             f"Values used in this analysis derive from:", ""]
+    lines += [f"  {i + 1}. {r}" for i, r in enumerate(refs)]
+    cB.download_button(f"Download the {len(refs)} source references (TXT)",
+                       "\n".join(lines), file_name="references.txt",
+                       mime="text/plain", use_container_width=True)
+
+# ----------------------------------------------------------------- method ---
+with st.expander("How the numbers are computed"):
     st.markdown(r"""
-Each compound is assumed present at its peak-area fraction. At the extract's
-endpoint $C_\text{ext}$, compound $i$ is present at
-
-$$C_i = C_\text{ext}\times \frac{\text{area}_i}{100}$$
-
-and its fractional inhibitory concentration is $\mathrm{FIC}_i = C_i / \mathrm{MIC}_i$.
+Each compound is assumed present at its stated fraction. At the extract's endpoint
+$C_\text{ext}$, compound $i$ is present at $C_i = C_\text{ext}\,\text{frac}_i/100$,
+and its fractional inhibitory concentration is $\mathrm{FIC}_i = C_i/\mathrm{MIC}_i$.
 Under Loewe additivity a mixture that just inhibits growth satisfies
-$\sum \mathrm{FIC} = 1$. So $\sum\mathrm{FIC}$ over the identified compounds is
-the fraction of the required inhibition they can account for, and
-$1/\sum\mathrm{FIC}$ is the synergy that would have to exist to close the gap.
+$\sum\mathrm{FIC}=1$.
 
-The calculation is deliberately one-sided: peak area is treated as mass, the
-**lowest** reported MIC is taken for every compound, and compounds with no value
-contribute nothing. Each choice inflates $\sum\mathrm{FIC}$. A value well below 1
-is therefore a robust exclusion; a value near or above 1 is **not** evidence that
-the identified compounds are responsible.
+The **shortfall** is $1/\mathrm{FIC}_i = \mathrm{MIC}_i/C_i$: the factor by which that
+compound would have to be more potent than any reported value for it to be the active
+principle on its own. It is the robust reading, because it survives a large error in
+the fraction or in the reference MIC. $\sum\mathrm{FIC}$ is a sum, so a single
+disputed value can dominate it — read it as a bound, not an estimate.
+
+Everything is one-sided in favour of the identified compounds: the **lowest** reported
+MIC is used, peak area is treated as mass unless you say it is calibrated, and
+compounds with no value contribute nothing. So a large shortfall is a sound exclusion;
+a small one is a lead, not a conclusion.
 """)
 
-with st.expander("Limits to report alongside the result"):
-    st.markdown("""
-- **Peak area is not mass.** Without per-compound response calibration, area % is
-  a relative detector response. Treating it as mass % is an assumption favourable
-  to the identified compounds.
-- **Library identification is tentative.** A spectral-library match is not an
-  identification. Confirm with authentic standards or retention indices before
-  naming a compound in print.
-- **Additivity may not hold.** Membrane-active lipids can act together; the
-  synergy factor is the amount by which additivity would have to be wrong.
-- **Literature MICs come from different laboratories.** The same compound can
-  differ by orders of magnitude between papers; where several records exist the
-  spread is shown in the note column. The lowest is used.
-- **An agar-diffusion endpoint is not a broth MIC.** If the extract value came
-  from a zone-of-inhibition series, say so and treat it as a bound.
-- **No MIC is predicted for a new structure.** That was tested across
-  laboratories and failed, so the app does not offer it.
-""")
-
-with st.expander("Built-in literature set"):
-    st.write(f"{len(literature)} structures with a measured MIC against "
-             f"*Staphylococcus aureus*, from the published literature and ChEMBL. "
-             f"The model was trained on {model.m['n_train']} of these records "
-             f"({model.m['n_active']} active at the "
-             f"{model.m['cutoff_ug_ml']:g} µg/mL cutoff).")
-    st.write("Classes the model answers for, with their training support:")
+with st.expander("The model, and when it refuses"):
+    v = model.validation
     st.dataframe(pd.DataFrame([
-        {"class": g, "records": model.m["group_support"][g],
-         "active": model.m["group_active"][g]}
-        for g in model.m["group_support"]], ), hide_index=True)
-    st.caption("Lookup is by structure with stereochemistry ignored. Any "
-               "methyl-branched compound is outside the domain, because the "
-               "training set contains none.")
+        {"validation": "chemical class represented in training",
+         "AUROC": v["in_domain"]["auroc"], "accuracy": v["in_domain"]["accuracy"],
+         "sensitivity": v["in_domain"]["sensitivity"],
+         "specificity": v["in_domain"]["specificity"]},
+        {"validation": "chemical class held out of training",
+         "AUROC": v["head_group_held_out"]["auroc"],
+         "accuracy": v["head_group_held_out"]["accuracy"],
+         "sensitivity": v["head_group_held_out"]["sensitivity"],
+         "specificity": v["head_group_held_out"]["specificity"]},
+    ]), hide_index=True, use_container_width=True)
+    st.markdown(f"""
+The second row is why the app refuses rather than guesses: held out of its chemical
+class, the classifier is close to chance. It answers only for classes with enough
+training support — {', '.join(f"**{g}** ({model.m['group_support'][g]} records)"
+                              for g in model.m['group_support'])} — and reports the
+reason for every refusal. A compound it calls *active* is flagged but adds no FIC,
+because a class is not a concentration.
+
+**No MIC is predicted for a new structure.** Tested across six laboratories that
+failed badly — the same compound is reported up to 15× apart between them — so it is
+not offered. Where a compound is absent from the database, the app offers its nearest
+measured analogue and labels it an estimate.
+""")
+
+with st.expander("Why atom-pair fingerprints, not ECFP"):
+    st.markdown("""
+Similarity search uses atom-pair fingerprints, which encode topological distances.
+Binary circular fingerprints cannot be used here: **ECFP4 assigns Tanimoto 1.000 to
+every saturated fatty acid from C7 to C20, and to every 1-alkanol from C6 to C20** —
+they are the same point in its feature space. Yet 1-tridecanol inhibits at 4 µg/mL
+and 1-octadecanol not at all above 512 µg/mL, measured in one laboratory on one
+strain. The same holds for ECFP6, ECFP8, RDKit path, topological torsion and MACCS.
+
+Run `python descriptor_failure.py` to reproduce it.
+""")
+
+with st.expander("Limits to report alongside any result"):
+    st.markdown("""
+- **Peak area is not mass** without per-compound response calibration. Switch the
+  sidebar to *calibrated mass %* only if you really have calibrated.
+- **A spectral-library match is not an identification.** Confirm with authentic
+  standards or retention indices before naming a compound in print.
+- **Additivity may not hold.** Membrane-active lipids can act together; the synergy
+  factor is the amount by which additivity would have to be wrong.
+- **Reference MICs come from many laboratories.** The same compound can differ by
+  orders of magnitude; where several records exist, the spread is shown in the note.
+  The lowest is used.
+- **An analogue estimate is not a measurement** of the compound you entered.
+- **An agar-diffusion endpoint is not a broth MIC** — treat it as a bound.
+""")
+
+st.caption(f"Reference data: ChEMBL, {org} — {len(db):,} structures, "
+           f"{db.n_records:,} records, {db.n_documents:,} publications. "
+           f"Names resolved against a {len(name_cache)}-compound cache"
+           + (" and PubChem." if use_net else " (PubChem lookup off)."))

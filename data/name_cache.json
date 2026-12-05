@@ -1,0 +1,1381 @@
+{
+"1,3-dipalmitin": {
+"cid": 68149,
+"flat": "CCCCCCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCC)O",
+"formula": "C35H68O5",
+"mw": 568.9,
+"smiles": "CCCCCCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCC)O"
+},
+"1-decanol": {
+"cid": 8174,
+"flat": "CCCCCCCCCCO",
+"formula": "C10H22O",
+"mw": 158.28,
+"smiles": "CCCCCCCCCCO"
+},
+"1-dodecanol": {
+"cid": 8193,
+"flat": "CCCCCCCCCCCCO",
+"formula": "C12H26O",
+"mw": 186.33,
+"smiles": "CCCCCCCCCCCCO"
+},
+"1-heptadecanol": {
+"cid": 15076,
+"flat": "CCCCCCCCCCCCCCCCCO",
+"formula": "C17H36O",
+"mw": 256.5,
+"smiles": "CCCCCCCCCCCCCCCCCO"
+},
+"1-hexadecanol": {
+"cid": 2682,
+"flat": "CCCCCCCCCCCCCCCCO",
+"formula": "C16H34O",
+"mw": 242.44,
+"smiles": "CCCCCCCCCCCCCCCCO"
+},
+"1-nonanol": {
+"cid": 8914,
+"flat": "CCCCCCCCCO",
+"formula": "C9H20O",
+"mw": 144.25,
+"smiles": "CCCCCCCCCO"
+},
+"1-octadecanol": {
+"cid": 8221,
+"flat": "CCCCCCCCCCCCCCCCCCO",
+"formula": "C18H38O",
+"mw": 270.5,
+"smiles": "CCCCCCCCCCCCCCCCCCO"
+},
+"1-octanol": {
+"cid": 957,
+"flat": "CCCCCCCCO",
+"formula": "C8H18O",
+"mw": 130.23,
+"smiles": "CCCCCCCCO"
+},
+"1-pentadecanol": {
+"cid": 12397,
+"flat": "CCCCCCCCCCCCCCCO",
+"formula": "C15H32O",
+"mw": 228.41,
+"smiles": "CCCCCCCCCCCCCCCO"
+},
+"1-tetradecanol": {
+"cid": 8209,
+"flat": "CCCCCCCCCCCCCCO",
+"formula": "C14H30O",
+"mw": 214.39,
+"smiles": "CCCCCCCCCCCCCCO"
+},
+"1-tridecanol": {
+"cid": 8207,
+"flat": "CCCCCCCCCCCCCO",
+"formula": "C13H28O",
+"mw": 200.36,
+"smiles": "CCCCCCCCCCCCCO"
+},
+"1-undecanol": {
+"cid": 8184,
+"flat": "CCCCCCCCCCCO",
+"formula": "C11H24O",
+"mw": 172.31,
+"smiles": "CCCCCCCCCCCO"
+},
+"2-heptadecanone": {
+"cid": 18027,
+"flat": "CCCCCCCCCCCCCCCC(=O)C",
+"formula": "C17H34O",
+"mw": 254.5,
+"smiles": "CCCCCCCCCCCCCCCC(=O)C"
+},
+"2-pentadecanone": {
+"cid": 61303,
+"flat": "CCCCCCCCCCCCCC(=O)C",
+"formula": "C15H30O",
+"mw": 226.4,
+"smiles": "CCCCCCCCCCCCCC(=O)C"
+},
+"5-hydroxymethylfurfural": {
+"cid": 237332,
+"flat": "C1=C(OC(=C1)C=O)CO",
+"formula": "C6H6O3",
+"mw": 126.11,
+"smiles": "C1=C(OC(=C1)C=O)CO"
+},
+"6,10,14-trimethylpentadecan-2-one": {
+"cid": 10408,
+"flat": "CC(C)CCCC(C)CCCC(C)CCCC(=O)C",
+"formula": "C18H36O",
+"mw": 268.5,
+"smiles": "CC(C)CCCC(C)CCCC(C)CCCC(=O)C"
+},
+"acetic acid": {
+"cid": 176,
+"flat": "CC(=O)O",
+"formula": "C2H4O2",
+"mw": 60.05,
+"smiles": "CC(=O)O"
+},
+"alpha-bisabolol": {
+"cid": 1549992,
+"flat": "CC1=CCC(CC1)C(C)(CCC=C(C)C)O",
+"formula": "C15H26O",
+"mw": 222.37,
+"smiles": "CC1=CC[C@@H](CC1)[C@@](C)(CCC=C(C)C)O"
+},
+"alpha-humulene": {
+"cid": 5281520,
+"flat": "CC1=CCC(C=CCC(=CCC1)C)(C)C",
+"formula": "C15H24",
+"mw": 204.35,
+"smiles": "C/C/1=C\\CC(/C=C/C/C(=C/CC1)/C)(C)C"
+},
+"alpha-phellandrene": {
+"cid": 7460,
+"flat": "CC1=CCC(C=C1)C(C)C",
+"formula": "C10H16",
+"mw": 136.23,
+"smiles": "CC1=CCC(C=C1)C(C)C"
+},
+"alpha-pinene": {
+"cid": 6654,
+"flat": "CC1=CCC2CC1C2(C)C",
+"formula": "C10H16",
+"mw": 136.23,
+"smiles": "CC1=CCC2CC1C2(C)C"
+},
+"alpha-terpineol": {
+"cid": 17100,
+"flat": "CC1=CCC(CC1)C(C)(C)O",
+"formula": "C10H18O",
+"mw": 154.25,
+"smiles": "CC1=CCC(CC1)C(C)(C)O"
+},
+"alpha-tocopherol": {
+"cid": 14985,
+"flat": "CC1=C(C2=C(CCC(O2)(C)CCCC(C)CCCC(C)CCCC(C)C)C(=C1O)C)C",
+"formula": "C29H50O2",
+"mw": 430.7,
+"smiles": "CC1=C(C2=C(CC[C@@](O2)(C)CCC[C@H](C)CCC[C@H](C)CCCC(C)C)C(=C1O)C)C"
+},
+"ampicillin": {
+"cid": 6249,
+"flat": "CC1(C(N2C(S1)C(C2=O)NC(=O)C(C3=CC=CC=C3)N)C(=O)O)C",
+"formula": "C16H19N3O4S",
+"mw": 349.4,
+"smiles": "CC1([C@@H](N2[C@H](S1)[C@@H](C2=O)NC(=O)[C@@H](C3=CC=CC=C3)N)C(=O)O)C"
+},
+"anethole": {
+"cid": 637563,
+"flat": "CC=CC1=CC=C(C=C1)OC",
+"formula": "C10H12O",
+"mw": 148.2,
+"smiles": "C/C=C/C1=CC=C(C=C1)OC"
+},
+"apigenin": {
+"cid": 5280443,
+"flat": "C1=CC(=CC=C1C2=CC(=O)C3=C(C=C(C=C3O2)O)O)O",
+"formula": "C15H10O5",
+"mw": 270.24,
+"smiles": "C1=CC(=CC=C1C2=CC(=O)C3=C(C=C(C=C3O2)O)O)O"
+},
+"arachidic acid": {
+"cid": 10467,
+"flat": "CCCCCCCCCCCCCCCCCCCC(=O)O",
+"formula": "C20H40O2",
+"mw": 312.5,
+"smiles": "CCCCCCCCCCCCCCCCCCCC(=O)O"
+},
+"arachidonic acid": {
+"cid": 444899,
+"flat": "CCCCCC=CCC=CCC=CCC=CCCCC(=O)O",
+"formula": "C20H32O2",
+"mw": 304.5,
+"smiles": "CCCCC/C=C\\C/C=C\\C/C=C\\C/C=C\\CCCC(=O)O"
+},
+"artemisinin": {
+"cid": 68827,
+"flat": "CC1CCC2C(C(=O)OC3C24C1CCC(O3)(OO4)C)C",
+"formula": "C15H22O5",
+"mw": 282.33,
+"smiles": "C[C@@H]1CC[C@H]2[C@H](C(=O)O[C@H]3[C@@]24[C@H]1CC[C@](O3)(OO4)C)C"
+},
+"astaxanthin": {
+"cid": 5281224,
+"flat": "CC1=C(C(CC(C1=O)O)(C)C)C=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC2=C(C(=O)C(CC2(C)C)O)C)C)C",
+"formula": "C40H52O4",
+"mw": 596.8,
+"smiles": "CC1=C(C(C[C@@H](C1=O)O)(C)C)/C=C/C(=C/C=C/C(=C/C=C/C=C(/C=C/C=C(/C=C/C2=C(C(=O)[C@H](CC2(C)C)O)C)\\C)\\C)/C)/C"
+},
+"behenic acid": {
+"cid": 8215,
+"flat": "CCCCCCCCCCCCCCCCCCCCCC(=O)O",
+"formula": "C22H44O2",
+"mw": 340.6,
+"smiles": "CCCCCCCCCCCCCCCCCCCCCC(=O)O"
+},
+"benzoic acid": {
+"cid": 243,
+"flat": "C1=CC=C(C=C1)C(=O)O",
+"formula": "C7H6O2",
+"mw": 122.12,
+"smiles": "C1=CC=C(C=C1)C(=O)O"
+},
+"berberine": {
+"cid": 2353,
+"flat": "COC1=C(C2=C[N+]3=C(C=C2C=C1)C4=CC5=C(C=C4CC3)OCO5)OC",
+"formula": "C20H18NO4+",
+"mw": 336.4,
+"smiles": "COC1=C(C2=C[N+]3=C(C=C2C=C1)C4=CC5=C(C=C4CC3)OCO5)OC"
+},
+"beta-carotene": {
+"cid": 5280489,
+"flat": "CC1=C(C(CCC1)(C)C)C=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC2=C(CCCC2(C)C)C)C)C",
+"formula": "C40H56",
+"mw": 536.9,
+"smiles": "CC1=C(C(CCC1)(C)C)/C=C/C(=C/C=C/C(=C/C=C/C=C(/C=C/C=C(/C=C/C2=C(CCCC2(C)C)C)\\C)\\C)/C)/C"
+},
+"beta-caryophyllene": {
+"cid": 5281515,
+"flat": "CC1=CCCC(=C)C2CC(C2CC1)(C)C",
+"formula": "C15H24",
+"mw": 204.35,
+"smiles": "C/C/1=C\\CCC(=C)[C@H]2CC([C@@H]2CC1)(C)C"
+},
+"beta-pinene": {
+"cid": 14896,
+"flat": "CC1(C2CCC(=C)C1C2)C",
+"formula": "C10H16",
+"mw": 136.23,
+"smiles": "CC1(C2CCC(=C)C1C2)C"
+},
+"beta-sitosterol": {
+"cid": 222284,
+"flat": "CCC(CCC(C)C1CCC2C1(CCC3C2CC=C4C3(CCC(C4)O)C)C)C(C)C",
+"formula": "C29H50O",
+"mw": 414.7,
+"smiles": "CC[C@H](CC[C@@H](C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)O)C)C)C(C)C"
+},
+"borneol": {
+"cid": 64685,
+"flat": "CC1(C2CCC1(C(C2)O)C)C",
+"formula": "C10H18O",
+"mw": 154.25,
+"smiles": "CC1(C2CCC1(C(C2)O)C)C"
+},
+"butyric acid": {
+"cid": 264,
+"flat": "CCCC(=O)O",
+"formula": "C4H8O2",
+"mw": 88.11,
+"smiles": "CCCC(=O)O"
+},
+"caffeic acid": {
+"cid": 689043,
+"flat": "C1=CC(=C(C=C1C=CC(=O)O)O)O",
+"formula": "C9H8O4",
+"mw": 180.16,
+"smiles": "C1=CC(=C(C=C1/C=C/C(=O)O)O)O"
+},
+"caffeine": {
+"cid": 2519,
+"flat": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C",
+"formula": "C8H10N4O2",
+"mw": 194.19,
+"smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C"
+},
+"campesterol": {
+"cid": 173183,
+"flat": "CC(C)C(C)CCC(C)C1CCC2C1(CCC3C2CC=C4C3(CCC(C4)O)C)C",
+"formula": "C28H48O",
+"mw": 400.7,
+"smiles": "C[C@H](CC[C@@H](C)C(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)O)C)C"
+},
+"camphene": {
+"cid": 6616,
+"flat": "CC1(C2CCC(C2)C1=C)C",
+"formula": "C10H16",
+"mw": 136.23,
+"smiles": "CC1(C2CCC(C2)C1=C)C"
+},
+"camphor": {
+"cid": 2537,
+"flat": "CC1(C2CCC1(C(=O)C2)C)C",
+"formula": "C10H16O",
+"mw": 152.23,
+"smiles": "CC1(C2CCC1(C(=O)C2)C)C"
+},
+"capric acid": {
+"cid": 2969,
+"flat": "CCCCCCCCCC(=O)O",
+"formula": "C10H20O2",
+"mw": 172.26,
+"smiles": "CCCCCCCCCC(=O)O"
+},
+"caprylic acid": {
+"cid": 379,
+"flat": "CCCCCCCC(=O)O",
+"formula": "C8H16O2",
+"mw": 144.21,
+"smiles": "CCCCCCCC(=O)O"
+},
+"capsaicin": {
+"cid": 1548943,
+"flat": "CC(C)C=CCCCCC(=O)NCC1=CC(=C(C=C1)O)OC",
+"formula": "C18H27NO3",
+"mw": 305.4,
+"smiles": "CC(C)/C=C/CCCCC(=O)NCC1=CC(=C(C=C1)O)OC"
+},
+"carvacrol": {
+"cid": 10364,
+"flat": "CC1=C(C=C(C=C1)C(C)C)O",
+"formula": "C10H14O",
+"mw": 150.22,
+"smiles": "CC1=C(C=C(C=C1)C(C)C)O"
+},
+"carvone": {
+"cid": 7439,
+"flat": "CC1=CCC(CC1=O)C(=C)C",
+"formula": "C10H14O",
+"mw": 150.22,
+"smiles": "CC1=CCC(CC1=O)C(=C)C"
+},
+"caryophyllene oxide": {
+"cid": 1742210,
+"flat": "CC1(CC2C1CCC3(C(O3)CCC2=C)C)C",
+"formula": "C15H24O",
+"mw": 220.35,
+"smiles": "C[C@@]12CC[C@@H]3[C@H](CC3(C)C)C(=C)CC[C@H]1O2"
+},
+"catechin": {
+"cid": 9064,
+"flat": "C1C(C(OC2=CC(=CC(=C21)O)O)C3=CC(=C(C=C3)O)O)O",
+"formula": "C15H14O6",
+"mw": 290.27,
+"smiles": "C1[C@@H]([C@H](OC2=CC(=CC(=C21)O)O)C3=CC(=C(C=C3)O)O)O"
+},
+"cedrol": {
+"cid": 65575,
+"flat": "CC1CCC2C13CCC(C(C3)C2(C)C)(C)O",
+"formula": "C15H26O",
+"mw": 222.37,
+"smiles": "C[C@@H]1CC[C@@H]2[C@]13CC[C@@]([C@H](C3)C2(C)C)(C)O"
+},
+"chloramphenicol": {
+"cid": 5959,
+"flat": "C1=CC(=CC=C1C(C(CO)NC(=O)C(Cl)Cl)O)[N+](=O)[O-]",
+"formula": "C11H12Cl2N2O5",
+"mw": 323.13,
+"smiles": "C1=CC(=CC=C1[C@H]([C@@H](CO)NC(=O)C(Cl)Cl)O)[N+](=O)[O-]"
+},
+"chlorogenic acid": {
+"cid": 1794427,
+"flat": "C1C(C(C(CC1(C(=O)O)O)OC(=O)C=CC2=CC(=C(C=C2)O)O)O)O",
+"formula": "C16H18O9",
+"mw": 354.31,
+"smiles": "C1[C@H]([C@H]([C@@H](C[C@@]1(C(=O)O)O)OC(=O)/C=C/C2=CC(=C(C=C2)O)O)O)O"
+},
+"cholesterol": {
+"cid": 5997,
+"flat": "CC(C)CCCC(C)C1CCC2C1(CCC3C2CC=C4C3(CCC(C4)O)C)C",
+"formula": "C27H46O",
+"mw": 386.7,
+"smiles": "C[C@H](CCCC(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)O)C)C"
+},
+"cinnamaldehyde": {
+"cid": 637511,
+"flat": "C1=CC=C(C=C1)C=CC=O",
+"formula": "C9H8O",
+"mw": 132.16,
+"smiles": "C1=CC=C(C=C1)/C=C/C=O"
+},
+"cinnamic acid": {
+"cid": 444539,
+"flat": "C1=CC=C(C=C1)C=CC(=O)O",
+"formula": "C9H8O2",
+"mw": 148.16,
+"smiles": "C1=CC=C(C=C1)/C=C/C(=O)O"
+},
+"ciprofloxacin": {
+"cid": 2764,
+"flat": "C1CC1N2C=C(C(=O)C3=CC(=C(C=C32)N4CCNCC4)F)C(=O)O",
+"formula": "C17H18FN3O3",
+"mw": 331.34,
+"smiles": "C1CC1N2C=C(C(=O)C3=CC(=C(C=C32)N4CCNCC4)F)C(=O)O"
+},
+"citral": {
+"cid": 638011,
+"flat": "CC(=CCCC(=CC=O)C)C",
+"formula": "C10H16O",
+"mw": 152.23,
+"smiles": "CC(=CCC/C(=C/C=O)/C)C"
+},
+"citronellal": {
+"cid": 7794,
+"flat": "CC(CCC=C(C)C)CC=O",
+"formula": "C10H18O",
+"mw": 154.25,
+"smiles": "CC(CCC=C(C)C)CC=O"
+},
+"citronellol": {
+"cid": 8842,
+"flat": "CC(CCC=C(C)C)CCO",
+"formula": "C10H20O",
+"mw": 156.26,
+"smiles": "CC(CCC=C(C)C)CCO"
+},
+"curcumin": {
+"cid": 969516,
+"flat": "COC1=C(C=CC(=C1)C=CC(=O)CC(=O)C=CC2=CC(=C(C=C2)O)OC)O",
+"formula": "C21H20O6",
+"mw": 368.4,
+"smiles": "COC1=C(C=CC(=C1)/C=C/C(=O)CC(=O)/C=C/C2=CC(=C(C=C2)O)OC)O"
+},
+"delta-tocopherol": {
+"cid": 92094,
+"flat": "CC1=CC(=CC2=C1OC(CC2)(C)CCCC(C)CCCC(C)CCCC(C)C)O",
+"formula": "C27H46O2",
+"mw": 402.7,
+"smiles": "CC1=CC(=CC2=C1O[C@](CC2)(C)CCC[C@H](C)CCC[C@H](C)CCCC(C)C)O"
+},
+"dha": {
+"cid": 445580,
+"flat": "CCC=CCC=CCC=CCC=CCC=CCC=CCCC(=O)O",
+"formula": "C22H32O2",
+"mw": 328.5,
+"smiles": "CC/C=C\\C/C=C\\C/C=C\\C/C=C\\C/C=C\\C/C=C\\CCC(=O)O"
+},
+"docosahexaenoic acid": {
+"cid": 445580,
+"flat": "CCC=CCC=CCC=CCC=CCC=CCC=CCCC(=O)O",
+"formula": "C22H32O2",
+"mw": 328.5,
+"smiles": "CC/C=C\\C/C=C\\C/C=C\\C/C=C\\C/C=C\\C/C=C\\CCC(=O)O"
+},
+"eicosane": {
+"cid": 8222,
+"flat": "CCCCCCCCCCCCCCCCCCCC",
+"formula": "C20H42",
+"mw": 282.5,
+"smiles": "CCCCCCCCCCCCCCCCCCCC"
+},
+"eicosapentaenoic acid": {
+"cid": 5282847,
+"flat": "CCC=CCC=CCC=CCC=CCC=CCCCC(=O)O",
+"formula": "C20H30O2",
+"mw": 302.5,
+"smiles": "CC/C=C/C/C=C/C/C=C/C/C=C/C/C=C/CCCC(=O)O"
+},
+"elaidic acid": {
+"cid": 637517,
+"flat": "CCCCCCCCC=CCCCCCCCC(=O)O",
+"formula": "C18H34O2",
+"mw": 282.5,
+"smiles": "CCCCCCCC/C=C/CCCCCCCC(=O)O"
+},
+"epa": {
+"cid": 5282847,
+"flat": "CCC=CCC=CCC=CCC=CCC=CCCCC(=O)O",
+"formula": "C20H30O2",
+"mw": 302.5,
+"smiles": "CC/C=C/C/C=C/C/C=C/C/C=C/C/C=C/CCCC(=O)O"
+},
+"epicatechin": {
+"cid": 72276,
+"flat": "C1C(C(OC2=CC(=CC(=C21)O)O)C3=CC(=C(C=C3)O)O)O",
+"formula": "C15H14O6",
+"mw": 290.27,
+"smiles": "C1[C@H]([C@H](OC2=CC(=CC(=C21)O)O)C3=CC(=C(C=C3)O)O)O"
+},
+"ergosterol": {
+"cid": 444679,
+"flat": "CC(C)C(C)C=CC(C)C1CCC2C1(CCC3C2=CC=C4C3(CCC(C4)O)C)C",
+"formula": "C28H44O",
+"mw": 396.6,
+"smiles": "C[C@H](/C=C/[C@H](C)C(C)C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3C2=CC=C4[C@@]3(CC[C@@H](C4)O)C)C"
+},
+"erucamide": {
+"cid": 5365371,
+"flat": "CCCCCCCCC=CCCCCCCCCCCCC(=O)N",
+"formula": "C22H43NO",
+"mw": 337.6,
+"smiles": "CCCCCCCC/C=C\\CCCCCCCCCCCC(=O)N"
+},
+"erucic acid": {
+"cid": 5281116,
+"flat": "CCCCCCCCC=CCCCCCCCCCCCC(=O)O",
+"formula": "C22H42O2",
+"mw": 338.6,
+"smiles": "CCCCCCCC/C=C\\CCCCCCCCCCCC(=O)O"
+},
+"estragole": {
+"cid": 8815,
+"flat": "COC1=CC=C(C=C1)CC=C",
+"formula": "C10H12O",
+"mw": 148.2,
+"smiles": "COC1=CC=C(C=C1)CC=C"
+},
+"ethyl caprate": {
+"cid": 8048,
+"flat": "CCCCCCCCCC(=O)OCC",
+"formula": "C12H24O2",
+"mw": 200.32,
+"smiles": "CCCCCCCCCC(=O)OCC"
+},
+"ethyl caprylate": {
+"cid": 7799,
+"flat": "CCCCCCCC(=O)OCC",
+"formula": "C10H20O2",
+"mw": 172.26,
+"smiles": "CCCCCCCC(=O)OCC"
+},
+"ethyl laurate": {
+"cid": 7800,
+"flat": "CCCCCCCCCCCC(=O)OCC",
+"formula": "C14H28O2",
+"mw": 228.37,
+"smiles": "CCCCCCCCCCCC(=O)OCC"
+},
+"ethyl linoleate": {
+"cid": 5282184,
+"flat": "CCCCCC=CCC=CCCCCCCCC(=O)OCC",
+"formula": "C20H36O2",
+"mw": 308.5,
+"smiles": "CCCCC/C=C\\C/C=C\\CCCCCCCC(=O)OCC"
+},
+"ethyl myristate": {
+"cid": 31283,
+"flat": "CCCCCCCCCCCCCC(=O)OCC",
+"formula": "C16H32O2",
+"mw": 256.42,
+"smiles": "CCCCCCCCCCCCCC(=O)OCC"
+},
+"ethyl oleate": {
+"cid": 5363269,
+"flat": "CCCCCCCCC=CCCCCCCCC(=O)OCC",
+"formula": "C20H38O2",
+"mw": 310.5,
+"smiles": "CCCCCCCC/C=C\\CCCCCCCC(=O)OCC"
+},
+"ethyl palmitate": {
+"cid": 12366,
+"flat": "CCCCCCCCCCCCCCCC(=O)OCC",
+"formula": "C18H36O2",
+"mw": 284.5,
+"smiles": "CCCCCCCCCCCCCCCC(=O)OCC"
+},
+"ethyl stearate": {
+"cid": 8122,
+"flat": "CCCCCCCCCCCCCCCCCC(=O)OCC",
+"formula": "C20H40O2",
+"mw": 312.5,
+"smiles": "CCCCCCCCCCCCCCCCCC(=O)OCC"
+},
+"eucalyptol": {
+"cid": 2758,
+"flat": "CC1(C2CCC(O1)(CC2)C)C",
+"formula": "C10H18O",
+"mw": 154.25,
+"smiles": "CC1(C2CCC(O1)(CC2)C)C"
+},
+"eugenol": {
+"cid": 3314,
+"flat": "COC1=C(C=CC(=C1)CC=C)O",
+"formula": "C10H12O2",
+"mw": 164.2,
+"smiles": "COC1=C(C=CC(=C1)CC=C)O"
+},
+"farnesene": {
+"cid": 5281516,
+"flat": "CC(=CCCC(=CCC=C(C)C=C)C)C",
+"formula": "C15H24",
+"mw": 204.35,
+"smiles": "CC(=CCC/C(=C/C/C=C(\\C)/C=C)/C)C"
+},
+"farnesol": {
+"cid": 445070,
+"flat": "CC(=CCCC(=CCCC(=CCO)C)C)C",
+"formula": "C15H26O",
+"mw": 222.37,
+"smiles": "CC(=CCC/C(=C/CC/C(=C/CO)/C)/C)C"
+},
+"farnesylacetone": {
+"cid": 1711945,
+"flat": "CC(=CCCC(=CCCC(=CCCC(=O)C)C)C)C",
+"formula": "C18H30O",
+"mw": 262.4,
+"smiles": "CC(=CCC/C(=C/CC/C(=C/CCC(=O)C)/C)/C)C"
+},
+"ferulic acid": {
+"cid": 445858,
+"flat": "COC1=C(C=CC(=C1)C=CC(=O)O)O",
+"formula": "C10H10O4",
+"mw": 194.18,
+"smiles": "COC1=C(C=CC(=C1)/C=C/C(=O)O)O"
+},
+"formic acid": {
+"cid": 284,
+"flat": "C(=O)O",
+"formula": "CH2O2",
+"mw": 46.025,
+"smiles": "C(=O)O"
+},
+"fucosterol": {
+"cid": 5281328,
+"flat": "CC=C(CCC(C)C1CCC2C1(CCC3C2CC=C4C3(CCC(C4)O)C)C)C(C)C",
+"formula": "C29H48O",
+"mw": 412.7,
+"smiles": "C/C=C(\\CC[C@@H](C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)O)C)C)/C(C)C"
+},
+"fucoxanthin": {
+"cid": 5281239,
+"flat": "CC(=CC=CC=C(C)C=CC=C(C)C(=O)CC12C(CC(CC1(O2)C)O)(C)C)C=CC=C(C)C=C=C3C(CC(CC3(C)O)OC(=O)C)(C)C",
+"formula": "C42H58O6",
+"mw": 658.9,
+"smiles": "C/C(=C\\C=C\\C=C(/C)\\C=C\\C=C(/C)\\C(=O)C[C@]12[C@](O1)(C[C@H](CC2(C)C)O)C)/C=C/C=C(\\C)/C=C=C3[C@](C[C@H](CC3(C)C)OC(=O)C)(C)O"
+},
+"furfural": {
+"cid": 7362,
+"flat": "C1=COC(=C1)C=O",
+"formula": "C5H4O2",
+"mw": 96.08,
+"smiles": "C1=COC(=C1)C=O"
+},
+"gallic acid": {
+"cid": 370,
+"flat": "C1=C(C=C(C(=C1O)O)O)C(=O)O",
+"formula": "C7H6O5",
+"mw": 170.12,
+"smiles": "C1=C(C=C(C(=C1O)O)O)C(=O)O"
+},
+"gamma-linolenic acid": {
+"cid": 5280933,
+"flat": "CCCCCC=CCC=CCC=CCCCCC(=O)O",
+"formula": "C18H30O2",
+"mw": 278.4,
+"smiles": "CCCCC/C=C\\C/C=C\\C/C=C\\CCCCC(=O)O"
+},
+"gamma-terpinene": {
+"cid": 7461,
+"flat": "CC1=CCC(=CC1)C(C)C",
+"formula": "C10H16",
+"mw": 136.23,
+"smiles": "CC1=CCC(=CC1)C(C)C"
+},
+"gamma-tocopherol": {
+"cid": 92729,
+"flat": "CC1=C(C=C2CCC(OC2=C1C)(C)CCCC(C)CCCC(C)CCCC(C)C)O",
+"formula": "C28H48O2",
+"mw": 416.7,
+"smiles": "CC1=C(C=C2CC[C@@](OC2=C1C)(C)CCC[C@H](C)CCC[C@H](C)CCCC(C)C)O"
+},
+"gentamicin": {
+"cid": 3467,
+"flat": "CC(C1CCC(C(O1)OC2C(CC(C(C2O)OC3C(C(C(CO3)(C)O)NC)O)N)N)N)NC",
+"formula": "C21H43N5O7",
+"mw": 477.6,
+"smiles": "CC(C1CCC(C(O1)OC2C(CC(C(C2O)OC3C(C(C(CO3)(C)O)NC)O)N)N)N)NC"
+},
+"geraniol": {
+"cid": 637566,
+"flat": "CC(=CCCC(=CCO)C)C",
+"formula": "C10H18O",
+"mw": 154.25,
+"smiles": "CC(=CCC/C(=C/CO)/C)C"
+},
+"geranylacetone": {
+"cid": 1549778,
+"flat": "CC(=CCCC(=CCCC(=O)C)C)C",
+"formula": "C13H22O",
+"mw": 194.31,
+"smiles": "CC(=CCC/C(=C/CCC(=O)C)/C)C"
+},
+"geranylgeraniol": {
+"cid": 5281365,
+"flat": "CC(=CCCC(=CCCC(=CCCC(=CCO)C)C)C)C",
+"formula": "C20H34O",
+"mw": 290.5,
+"smiles": "CC(=CCC/C(=C/CC/C(=C/CC/C(=C/CO)/C)/C)/C)C"
+},
+"germacrene d": {
+"cid": 5317570,
+"flat": "CC1=CCCC(=C)C=CC(CC1)C(C)C",
+"formula": "C15H24",
+"mw": 204.35,
+"smiles": "C/C/1=C\\CCC(=C)/C=C/[C@@H](CC1)C(C)C"
+},
+"glycerol": {
+"cid": 753,
+"flat": "C(C(CO)O)O",
+"formula": "C3H8O3",
+"mw": 92.09,
+"smiles": "C(C(CO)O)O"
+},
+"glyceryl monostearate": {
+"cid": 24699,
+"flat": "CCCCCCCCCCCCCCCCCC(=O)OCC(CO)O",
+"formula": "C21H42O4",
+"mw": 358.6,
+"smiles": "CCCCCCCCCCCCCCCCCC(=O)OCC(CO)O"
+},
+"guaiol": {
+"cid": 227829,
+"flat": "CC1CCC(CC2=C1CCC2C)C(C)(C)O",
+"formula": "C15H26O",
+"mw": 222.37,
+"smiles": "C[C@H]1CC[C@H](CC2=C1CC[C@@H]2C)C(C)(C)O"
+},
+"heneicosane": {
+"cid": 12403,
+"flat": "CCCCCCCCCCCCCCCCCCCCC",
+"formula": "C21H44",
+"mw": 296.6,
+"smiles": "CCCCCCCCCCCCCCCCCCCCC"
+},
+"hentriacontane": {
+"cid": 12410,
+"flat": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+"formula": "C31H64",
+"mw": 436.8,
+"smiles": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+},
+"heptacosane": {
+"cid": 11636,
+"flat": "CCCCCCCCCCCCCCCCCCCCCCCCCCC",
+"formula": "C27H56",
+"mw": 380.7,
+"smiles": "CCCCCCCCCCCCCCCCCCCCCCCCCCC"
+},
+"hesperidin": {
+"cid": 10621,
+"flat": "CC1C(C(C(C(O1)OCC2C(C(C(C(O2)OC3=CC(=C4C(=O)CC(OC4=C3)C5=CC(=C(C=C5)OC)O)O)O)O)O)O)O)O",
+"formula": "C28H34O15",
+"mw": 610.6,
+"smiles": "C[C@H]1[C@@H]([C@H]([C@H]([C@@H](O1)OC[C@@H]2[C@H]([C@@H]([C@H]([C@@H](O2)OC3=CC(=C4C(=O)C[C@H](OC4=C3)C5=CC(=C(C=C5)OC)O)O)O)O)O)O)O)O"
+},
+"hexadecanamide": {
+"cid": 69421,
+"flat": "CCCCCCCCCCCCCCCC(=O)N",
+"formula": "C16H33NO",
+"mw": 255.44,
+"smiles": "CCCCCCCCCCCCCCCC(=O)N"
+},
+"hexadecane": {
+"cid": 11006,
+"flat": "CCCCCCCCCCCCCCCC",
+"formula": "C16H34",
+"mw": 226.44,
+"smiles": "CCCCCCCCCCCCCCCC"
+},
+"hexahydrofarnesylacetone": {
+"cid": 10408,
+"flat": "CC(C)CCCC(C)CCCC(C)CCCC(=O)C",
+"formula": "C18H36O",
+"mw": 268.5,
+"smiles": "CC(C)CCCC(C)CCCC(C)CCCC(=O)C"
+},
+"hexanoic acid": {
+"cid": 8892,
+"flat": "CCCCCC(=O)O",
+"formula": "C6H12O2",
+"mw": 116.16,
+"smiles": "CCCCCC(=O)O"
+},
+"indole": {
+"cid": 798,
+"flat": "C1=CC=C2C(=C1)C=CN2",
+"formula": "C8H7N",
+"mw": 117.15,
+"smiles": "C1=CC=C2C(=C1)C=CN2"
+},
+"isophytol": {
+"cid": 10453,
+"flat": "CC(C)CCCC(C)CCCC(C)CCCC(C)(C=C)O",
+"formula": "C20H40O",
+"mw": 296.5,
+"smiles": "CC(C)CCCC(C)CCCC(C)CCCC(C)(C=C)O"
+},
+"kaempferol": {
+"cid": 5280863,
+"flat": "C1=CC(=CC=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O",
+"formula": "C15H10O6",
+"mw": 286.24,
+"smiles": "C1=CC(=CC=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O"
+},
+"lauric acid": {
+"cid": 3893,
+"flat": "CCCCCCCCCCCC(=O)O",
+"formula": "C12H24O2",
+"mw": 200.32,
+"smiles": "CCCCCCCCCCCC(=O)O"
+},
+"lauryl acetate": {
+"cid": 8205,
+"flat": "CCCCCCCCCCCCOC(=O)C",
+"formula": "C14H28O2",
+"mw": 228.37,
+"smiles": "CCCCCCCCCCCCOC(=O)C"
+},
+"limonene": {
+"cid": 22311,
+"flat": "CC1=CCC(CC1)C(=C)C",
+"formula": "C10H16",
+"mw": 136.23,
+"smiles": "CC1=CCC(CC1)C(=C)C"
+},
+"linalool": {
+"cid": 6549,
+"flat": "CC(=CCCC(C)(C=C)O)C",
+"formula": "C10H18O",
+"mw": 154.25,
+"smiles": "CC(=CCCC(C)(C=C)O)C"
+},
+"linoleic acid": {
+"cid": 5280450,
+"flat": "CCCCCC=CCC=CCCCCCCCC(=O)O",
+"formula": "C18H32O2",
+"mw": 280.4,
+"smiles": "CCCCC/C=C\\C/C=C\\CCCCCCCC(=O)O"
+},
+"linolenic acid": {
+"cid": 5280934,
+"flat": "CCC=CCC=CCC=CCCCCCCCC(=O)O",
+"formula": "C18H30O2",
+"mw": 278.4,
+"smiles": "CC/C=C\\C/C=C\\C/C=C\\CCCCCCCC(=O)O"
+},
+"loliolide": {
+"cid": 100332,
+"flat": "CC1(CC(CC2(C1=CC(=O)O2)C)O)C",
+"formula": "C11H16O3",
+"mw": 196.24,
+"smiles": "C[C@@]12C[C@H](CC(C1=CC(=O)O2)(C)C)O"
+},
+"lutein": {
+"cid": 5281243,
+"flat": "CC1=C(C(CC(C1)O)(C)C)C=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC2C(=CC(CC2(C)C)O)C)C)C",
+"formula": "C40H56O2",
+"mw": 568.9,
+"smiles": "CC1=C(C(C[C@@H](C1)O)(C)C)/C=C/C(=C/C=C/C(=C/C=C/C=C(\\C)/C=C/C=C(\\C)/C=C/[C@H]2C(=C[C@@H](CC2(C)C)O)C)/C)/C"
+},
+"luteolin": {
+"cid": 5280445,
+"flat": "C1=CC(=C(C=C1C2=CC(=O)C3=C(C=C(C=C3O2)O)O)O)O",
+"formula": "C15H10O6",
+"mw": 286.24,
+"smiles": "C1=CC(=C(C=C1C2=CC(=O)C3=C(C=C(C=C3O2)O)O)O)O"
+},
+"lycopene": {
+"cid": 446925,
+"flat": "CC(=CCCC(=CC=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC=C(C)CCC=C(C)C)C)C)C)C",
+"formula": "C40H56",
+"mw": 536.9,
+"smiles": "CC(=CCC/C(=C/C=C/C(=C/C=C/C(=C/C=C/C=C(/C=C/C=C(/C=C/C=C(/CCC=C(C)C)\\C)\\C)\\C)/C)/C)/C)C"
+},
+"mannitol": {
+"cid": 6251,
+"flat": "C(C(C(C(C(CO)O)O)O)O)O",
+"formula": "C6H14O6",
+"mw": 182.17,
+"smiles": "C([C@H]([C@H]([C@@H]([C@@H](CO)O)O)O)O)O"
+},
+"margaric acid": {
+"cid": 10465,
+"flat": "CCCCCCCCCCCCCCCCC(=O)O",
+"formula": "C17H34O2",
+"mw": 270.5,
+"smiles": "CCCCCCCCCCCCCCCCC(=O)O"
+},
+"menthol": {
+"cid": 1254,
+"flat": "CC1CCC(C(C1)O)C(C)C",
+"formula": "C10H20O",
+"mw": 156.26,
+"smiles": "CC1CCC(C(C1)O)C(C)C"
+},
+"menthone": {
+"cid": 26447,
+"flat": "CC1CCC(C(=O)C1)C(C)C",
+"formula": "C10H18O",
+"mw": 154.25,
+"smiles": "C[C@@H]1CC[C@H](C(=O)C1)C(C)C"
+},
+"methyl arachidonate": {
+"cid": 6421258,
+"flat": "CCCCCC=CCC=CCC=CCC=CCCCC(=O)OC",
+"formula": "C21H34O2",
+"mw": 318.5,
+"smiles": "CCCCC/C=C\\C/C=C\\C/C=C\\C/C=C\\CCCC(=O)OC"
+},
+"methyl caprate": {
+"cid": 8050,
+"flat": "CCCCCCCCCC(=O)OC",
+"formula": "C11H22O2",
+"mw": 186.29,
+"smiles": "CCCCCCCCCC(=O)OC"
+},
+"methyl eugenol": {
+"cid": 7127,
+"flat": "COC1=C(C=C(C=C1)CC=C)OC",
+"formula": "C11H14O2",
+"mw": 178.23,
+"smiles": "COC1=C(C=C(C=C1)CC=C)OC"
+},
+"methyl laurate": {
+"cid": 8139,
+"flat": "CCCCCCCCCCCC(=O)OC",
+"formula": "C13H26O2",
+"mw": 214.34,
+"smiles": "CCCCCCCCCCCC(=O)OC"
+},
+"methyl linoleate": {
+"cid": 5284421,
+"flat": "CCCCCC=CCC=CCCCCCCCC(=O)OC",
+"formula": "C19H34O2",
+"mw": 294.5,
+"smiles": "CCCCC/C=C\\C/C=C\\CCCCCCCC(=O)OC"
+},
+"methyl linolenate": {
+"cid": 5319706,
+"flat": "CCC=CCC=CCC=CCCCCCCCC(=O)OC",
+"formula": "C19H32O2",
+"mw": 292.5,
+"smiles": "CC/C=C\\C/C=C\\C/C=C\\CCCCCCCC(=O)OC"
+},
+"methyl myristate": {
+"cid": 31284,
+"flat": "CCCCCCCCCCCCCC(=O)OC",
+"formula": "C15H30O2",
+"mw": 242.4,
+"smiles": "CCCCCCCCCCCCCC(=O)OC"
+},
+"methyl oleate": {
+"cid": 5364509,
+"flat": "CCCCCCCCC=CCCCCCCCC(=O)OC",
+"formula": "C19H36O2",
+"mw": 296.5,
+"smiles": "CCCCCCCC/C=C\\CCCCCCCC(=O)OC"
+},
+"methyl palmitate": {
+"cid": 8181,
+"flat": "CCCCCCCCCCCCCCCC(=O)OC",
+"formula": "C17H34O2",
+"mw": 270.5,
+"smiles": "CCCCCCCCCCCCCCCC(=O)OC"
+},
+"methyl stearate": {
+"cid": 8201,
+"flat": "CCCCCCCCCCCCCCCCCC(=O)OC",
+"formula": "C19H38O2",
+"mw": 298.5,
+"smiles": "CCCCCCCCCCCCCCCCCC(=O)OC"
+},
+"monocaprin": {
+"cid": 92926,
+"flat": "CCCCCCCCCC(=O)OCC(CO)O",
+"formula": "C13H26O4",
+"mw": 246.34,
+"smiles": "CCCCCCCCCC(=O)OCC(CO)O"
+},
+"monolaurin": {
+"cid": 14871,
+"flat": "CCCCCCCCCCCC(=O)OCC(CO)O",
+"formula": "C15H30O4",
+"mw": 274.4,
+"smiles": "CCCCCCCCCCCC(=O)OCC(CO)O"
+},
+"monomyristin": {
+"cid": 79050,
+"flat": "CCCCCCCCCCCCCC(=O)OCC(CO)O",
+"formula": "C17H34O4",
+"mw": 302.4,
+"smiles": "CCCCCCCCCCCCCC(=O)OCC(CO)O"
+},
+"monoolein": {
+"cid": 5283468,
+"flat": "CCCCCCCCC=CCCCCCCCC(=O)OCC(CO)O",
+"formula": "C21H40O4",
+"mw": 356.5,
+"smiles": "CCCCCCCC/C=C\\CCCCCCCC(=O)OCC(CO)O"
+},
+"monostearin": {
+"cid": 24699,
+"flat": "CCCCCCCCCCCCCCCCCC(=O)OCC(CO)O",
+"formula": "C21H42O4",
+"mw": 358.6,
+"smiles": "CCCCCCCCCCCCCCCCCC(=O)OCC(CO)O"
+},
+"myrcene": {
+"cid": 31253,
+"flat": "CC(=CCCC(=C)C=C)C",
+"formula": "C10H16",
+"mw": 136.23,
+"smiles": "CC(=CCCC(=C)C=C)C"
+},
+"myristic acid": {
+"cid": 11005,
+"flat": "CCCCCCCCCCCCCC(=O)O",
+"formula": "C14H28O2",
+"mw": 228.37,
+"smiles": "CCCCCCCCCCCCCC(=O)O"
+},
+"myristoleic acid": {
+"cid": 5281119,
+"flat": "CCCCC=CCCCCCCCC(=O)O",
+"formula": "C14H26O2",
+"mw": 226.35,
+"smiles": "CCCC/C=C\\CCCCCCCC(=O)O"
+},
+"naringenin": {
+"cid": 439246,
+"flat": "C1C(OC2=CC(=CC(=C2C1=O)O)O)C3=CC=C(C=C3)O",
+"formula": "C15H12O5",
+"mw": 272.25,
+"smiles": "C1[C@H](OC2=CC(=CC(=C2C1=O)O)O)C3=CC=C(C=C3)O"
+},
+"neophytadiene": {
+"cid": 10446,
+"flat": "CC(C)CCCC(C)CCCC(C)CCCC(=C)C=C",
+"formula": "C20H38",
+"mw": 278.5,
+"smiles": "CC(C)CCCC(C)CCCC(C)CCCC(=C)C=C"
+},
+"nerol": {
+"cid": 643820,
+"flat": "CC(=CCCC(=CCO)C)C",
+"formula": "C10H18O",
+"mw": 154.25,
+"smiles": "CC(=CCC/C(=C\\CO)/C)C"
+},
+"nerolidol": {
+"cid": 5284507,
+"flat": "CC(=CCCC(=CCCC(C)(C=C)O)C)C",
+"formula": "C15H26O",
+"mw": 222.37,
+"smiles": "CC(=CCC/C(=C/CCC(C)(C=C)O)/C)C"
+},
+"nerolidol acetate": {
+"cid": 5363426,
+"flat": "CC(=CCCC(=CCCC(C)(C=C)OC(=O)C)C)C",
+"formula": "C17H28O2",
+"mw": 264.4,
+"smiles": "CC(=CCC/C(=C/CCC(C)(C=C)OC(=O)C)/C)C"
+},
+"nonacosane": {
+"cid": 12409,
+"flat": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+"formula": "C29H60",
+"mw": 408.8,
+"smiles": "CCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
+},
+"octadecane": {
+"cid": 11635,
+"flat": "CCCCCCCCCCCCCCCCCC",
+"formula": "C18H38",
+"mw": 254.5,
+"smiles": "CCCCCCCCCCCCCCCCCC"
+},
+"octanoic acid": {
+"cid": 379,
+"flat": "CCCCCCCC(=O)O",
+"formula": "C8H16O2",
+"mw": 144.21,
+"smiles": "CCCCCCCC(=O)O"
+},
+"oleamide": {
+"cid": 5283387,
+"flat": "CCCCCCCCC=CCCCCCCCC(=O)N",
+"formula": "C18H35NO",
+"mw": 281.5,
+"smiles": "CCCCCCCC/C=C\\CCCCCCCC(=O)N"
+},
+"oleic acid": {
+"cid": 445639,
+"flat": "CCCCCCCCC=CCCCCCCCC(=O)O",
+"formula": "C18H34O2",
+"mw": 282.5,
+"smiles": "CCCCCCCC/C=C\\CCCCCCCC(=O)O"
+},
+"p-coumaric acid": {
+"cid": 637542,
+"flat": "C1=CC(=CC=C1C=CC(=O)O)O",
+"formula": "C9H8O3",
+"mw": 164.16,
+"smiles": "C1=CC(=CC=C1/C=C/C(=O)O)O"
+},
+"p-cymene": {
+"cid": 7463,
+"flat": "CC1=CC=C(C=C1)C(C)C",
+"formula": "C10H14",
+"mw": 134.22,
+"smiles": "CC1=CC=C(C=C1)C(C)C"
+},
+"palmitamide": {
+"cid": 69421,
+"flat": "CCCCCCCCCCCCCCCC(=O)N",
+"formula": "C16H33NO",
+"mw": 255.44,
+"smiles": "CCCCCCCCCCCCCCCC(=O)N"
+},
+"palmitic acid": {
+"cid": 985,
+"flat": "CCCCCCCCCCCCCCCC(=O)O",
+"formula": "C16H32O2",
+"mw": 256.42,
+"smiles": "CCCCCCCCCCCCCCCC(=O)O"
+},
+"palmitoleic acid": {
+"cid": 445638,
+"flat": "CCCCCCC=CCCCCCCCC(=O)O",
+"formula": "C16H30O2",
+"mw": 254.41,
+"smiles": "CCCCCC/C=C\\CCCCCCCC(=O)O"
+},
+"patchoulol": {
+"cid": 442384,
+"flat": "CC1CCC2(C(C3CCC2(C1C3)C)(C)C)O",
+"formula": "C15H26O",
+"mw": 222.37,
+"smiles": "C[C@H]1CCC2([C@@]3(C1CC(C2(C)C)CC3)C)O"
+},
+"pentacosane": {
+"cid": 12406,
+"flat": "CCCCCCCCCCCCCCCCCCCCCCCCC",
+"formula": "C25H52",
+"mw": 352.7,
+"smiles": "CCCCCCCCCCCCCCCCCCCCCCCCC"
+},
+"pentadecanoic acid": {
+"cid": 13849,
+"flat": "CCCCCCCCCCCCCCC(=O)O",
+"formula": "C15H30O2",
+"mw": 242.4,
+"smiles": "CCCCCCCCCCCCCCC(=O)O"
+},
+"phenol": {
+"cid": 996,
+"flat": "C1=CC=C(C=C1)O",
+"formula": "C6H6O",
+"mw": 94.11,
+"smiles": "C1=CC=C(C=C1)O"
+},
+"phytanic acid": {
+"cid": 26840,
+"flat": "CC(C)CCCC(C)CCCC(C)CCCC(C)CC(=O)O",
+"formula": "C20H40O2",
+"mw": 312.5,
+"smiles": "CC(C)CCCC(C)CCCC(C)CCCC(C)CC(=O)O"
+},
+"phytol": {
+"cid": 5280435,
+"flat": "CC(C)CCCC(C)CCCC(C)CCCC(=CCO)C",
+"formula": "C20H40O",
+"mw": 296.5,
+"smiles": "C[C@@H](CCC[C@@H](C)CCC/C(=C/CO)/C)CCCC(C)C"
+},
+"piperine": {
+"cid": 638024,
+"flat": "C1CCN(CC1)C(=O)C=CC=CC2=CC3=C(C=C2)OCO3",
+"formula": "C17H19NO3",
+"mw": 285.34,
+"smiles": "C1CCN(CC1)C(=O)/C=C/C=C/C2=CC3=C(C=C2)OCO3"
+},
+"pristane": {
+"cid": 15979,
+"flat": "CC(C)CCCC(C)CCCC(C)CCCC(C)C",
+"formula": "C19H40",
+"mw": 268.5,
+"smiles": "CC(C)CCCC(C)CCCC(C)CCCC(C)C"
+},
+"propionic acid": {
+"cid": 1032,
+"flat": "CCC(=O)O",
+"formula": "C3H6O2",
+"mw": 74.08,
+"smiles": "CCC(=O)O"
+},
+"quercetin": {
+"cid": 5280343,
+"flat": "C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O)O",
+"formula": "C15H10O7",
+"mw": 302.23,
+"smiles": "C1=CC(=C(C=C1C2=C(C(=O)C3=C(C=C(C=C3O2)O)O)O)O)O"
+},
+"resveratrol": {
+"cid": 445154,
+"flat": "C1=CC(=CC=C1C=CC2=CC(=CC(=C2)O)O)O",
+"formula": "C14H12O3",
+"mw": 228.24,
+"smiles": "C1=CC(=CC=C1/C=C/C2=CC(=CC(=C2)O)O)O"
+},
+"ricinoleic acid": {
+"cid": 643684,
+"flat": "CCCCCCC(CC=CCCCCCCCC(=O)O)O",
+"formula": "C18H34O3",
+"mw": 298.5,
+"smiles": "CCCCCC[C@H](C/C=C\\CCCCCCCC(=O)O)O"
+},
+"rutin": {
+"cid": 5280805,
+"flat": "CC1C(C(C(C(O1)OCC2C(C(C(C(O2)OC3=C(OC4=CC(=CC(=C4C3=O)O)O)C5=CC(=C(C=C5)O)O)O)O)O)O)O)O",
+"formula": "C27H30O16",
+"mw": 610.5,
+"smiles": "C[C@H]1[C@@H]([C@H]([C@H]([C@@H](O1)OC[C@@H]2[C@H]([C@@H]([C@H]([C@@H](O2)OC3=C(OC4=CC(=CC(=C4C3=O)O)O)C5=CC(=C(C=C5)O)O)O)O)O)O)O)O"
+},
+"sabinene": {
+"cid": 18818,
+"flat": "CC(C)C12CCC(=C)C1C2",
+"formula": "C10H16",
+"mw": 136.23,
+"smiles": "CC(C)C12CCC(=C)C1C2"
+},
+"safrole": {
+"cid": 5144,
+"flat": "C=CCC1=CC2=C(C=C1)OCO2",
+"formula": "C10H10O2",
+"mw": 162.18,
+"smiles": "C=CCC1=CC2=C(C=C1)OCO2"
+},
+"salicylic acid": {
+"cid": 338,
+"flat": "C1=CC=C(C(=C1)C(=O)O)O",
+"formula": "C7H6O3",
+"mw": 138.12,
+"smiles": "C1=CC=C(C(=C1)C(=O)O)O"
+},
+"sorbic acid": {
+"cid": 643460,
+"flat": "CC=CC=CC(=O)O",
+"formula": "C6H8O2",
+"mw": 112.13,
+"smiles": "C/C=C/C=C/C(=O)O"
+},
+"sorbitol": {
+"cid": 5780,
+"flat": "C(C(C(C(C(CO)O)O)O)O)O",
+"formula": "C6H14O6",
+"mw": 182.17,
+"smiles": "C([C@H]([C@H]([C@@H]([C@H](CO)O)O)O)O)O"
+},
+"spathulenol": {
+"cid": 92231,
+"flat": "CC1(C2C1C3C(CCC3(C)O)C(=C)CC2)C",
+"formula": "C15H24O",
+"mw": 220.35,
+"smiles": "C[C@@]1(CC[C@@H]2[C@@H]1[C@H]3[C@H](C3(C)C)CCC2=C)O"
+},
+"squalene": {
+"cid": 638072,
+"flat": "CC(=CCCC(=CCCC(=CCCC=C(C)CCC=C(C)CCC=C(C)C)C)C)C",
+"formula": "C30H50",
+"mw": 410.7,
+"smiles": "CC(=CCC/C(=C/CC/C(=C/CC/C=C(/CC/C=C(/CCC=C(C)C)\\C)\\C)/C)/C)C"
+},
+"stearamide": {
+"cid": 31292,
+"flat": "CCCCCCCCCCCCCCCCCC(=O)N",
+"formula": "C18H37NO",
+"mw": 283.5,
+"smiles": "CCCCCCCCCCCCCCCCCC(=O)N"
+},
+"stearic acid": {
+"cid": 5281,
+"flat": "CCCCCCCCCCCCCCCCCC(=O)O",
+"formula": "C18H36O2",
+"mw": 284.5,
+"smiles": "CCCCCCCCCCCCCCCCCC(=O)O"
+},
+"stigmasterol": {
+"cid": 5280794,
+"flat": "CCC(C=CC(C)C1CCC2C1(CCC3C2CC=C4C3(CCC(C4)O)C)C)C(C)C",
+"formula": "C29H48O",
+"mw": 412.7,
+"smiles": "CC[C@H](/C=C/[C@@H](C)[C@H]1CC[C@@H]2[C@@]1(CC[C@H]3[C@H]2CC=C4[C@@]3(CC[C@@H](C4)O)C)C)C(C)C"
+},
+"terpinen-4-ol": {
+"cid": 11230,
+"flat": "CC1=CCC(CC1)(C(C)C)O",
+"formula": "C10H18O",
+"mw": 154.25,
+"smiles": "CC1=CCC(CC1)(C(C)C)O"
+},
+"tetracycline": {
+"cid": 54675776,
+"flat": "CC1(C2CC3C(C(=O)C(=C(C3(C(=O)C2=C(C4=C1C=CC=C4O)O)O)O)C(=O)N)N(C)C)O",
+"formula": "C22H24N2O8",
+"mw": 444.4,
+"smiles": "C[C@@]1([C@H]2C[C@H]3[C@@H](C(=O)C(=C([C@]3(C(=O)C2=C(C4=C1C=CC=C4O)O)O)O)C(=O)N)N(C)C)O"
+},
+"tetradecane": {
+"cid": 12389,
+"flat": "CCCCCCCCCCCCCC",
+"formula": "C14H30",
+"mw": 198.39,
+"smiles": "CCCCCCCCCCCCCC"
+},
+"thymol": {
+"cid": 6989,
+"flat": "CC1=CC(=C(C=C1)C(C)C)O",
+"formula": "C10H14O",
+"mw": 150.22,
+"smiles": "CC1=CC(=C(C=C1)C(C)C)O"
+},
+"tricosane": {
+"cid": 12534,
+"flat": "CCCCCCCCCCCCCCCCCCCCCCC",
+"formula": "C23H48",
+"mw": 324.6,
+"smiles": "CCCCCCCCCCCCCCCCCCCCCCC"
+},
+"tridecanoic acid": {
+"cid": 12530,
+"flat": "CCCCCCCCCCCCC(=O)O",
+"formula": "C13H26O2",
+"mw": 214.34,
+"smiles": "CCCCCCCCCCCCC(=O)O"
+},
+"tripalmitin": {
+"cid": 11147,
+"flat": "CCCCCCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCC",
+"formula": "C51H98O6",
+"mw": 807.3,
+"smiles": "CCCCCCCCCCCCCCCC(=O)OCC(COC(=O)CCCCCCCCCCCCCCC)OC(=O)CCCCCCCCCCCCCCC"
+},
+"undecanoic acid": {
+"cid": 8180,
+"flat": "CCCCCCCCCCC(=O)O",
+"formula": "C11H22O2",
+"mw": 186.29,
+"smiles": "CCCCCCCCCCC(=O)O"
+},
+"vaccenic acid": {
+"cid": 5281127,
+"flat": "CCCCCCC=CCCCCCCCCCC(=O)O",
+"formula": "C18H34O2",
+"mw": 282.5,
+"smiles": "CCCCCC/C=C/CCCCCCCCCC(=O)O"
+},
+"vancomycin": {
+"cid": 14969,
+"flat": "CC1C(C(CC(O1)OC2C(C(C(OC2OC3=C4C=C5C=C3OC6=C(C=C(C=C6)C(C(C(=O)NC(C(=O)NC5C(=O)NC7C8=CC(=C(C=C8)O)C9=C(C=C(C=C9O)O)C(NC(=O)C(C(C1=CC(=C(O4)C=C1)Cl)O)NC7=O)C(=O)O)CC(=O)N)NC(=O)C(CC(C)C)NC)O)Cl)CO)O)O)(C)N)O",
+"formula": "C66H75Cl2N9O24",
+"mw": 1449.2,
+"smiles": "C[C@H]1[C@H]([C@@](C[C@@H](O1)O[C@@H]2[C@H]([C@@H]([C@H](O[C@H]2OC3=C4C=C5C=C3OC6=C(C=C(C=C6)[C@H]([C@H](C(=O)N[C@H](C(=O)N[C@H]5C(=O)N[C@@H]7C8=CC(=C(C=C8)O)C9=C(C=C(C=C9O)O)[C@H](NC(=O)[C@H]([C@@H](C1=CC(=C(O4)C=C1)Cl)O)NC7=O)C(=O)O)CC(=O)N)NC(=O)[C@@H](CC(C)C)NC)O)Cl)CO)O)O)(C)N)O"
+},
+"vanillin": {
+"cid": 1183,
+"flat": "COC1=C(C=CC(=C1)C=O)O",
+"formula": "C8H8O3",
+"mw": 152.15,
+"smiles": "COC1=C(C=CC(=C1)C=O)O"
+},
+"zeaxanthin": {
+"cid": 5280899,
+"flat": "CC1=C(C(CC(C1)O)(C)C)C=CC(=CC=CC(=CC=CC=C(C)C=CC=C(C)C=CC2=C(CC(CC2(C)C)O)C)C)C",
+"formula": "C40H56O2",
+"mw": 568.9,
+"smiles": "CC1=C(C(C[C@@H](C1)O)(C)C)/C=C/C(=C/C=C/C(=C/C=C/C=C(/C=C/C=C(/C=C/C2=C(C[C@H](CC2(C)C)O)C)\\C)\\C)/C)/C"
+}
+}
