@@ -1,89 +1,144 @@
 # Extract Activity Attribution
 
-How much of a crude extract's antibacterial activity can its GC-MS-identified
-compounds actually account for?
+**Which compound in an extract can account for its antibacterial activity — and
+which should you isolate first?**
 
-Natural-product papers routinely attribute an extract's activity to its most
-abundant GC-MS peak without checking the arithmetic. This app checks it. Given
-the extract's measured endpoint and its peak list, it works out the
-concentration of each compound at that endpoint, compares it with that
-compound's own inhibitory concentration, and sums the fractions.
+Natural-product papers routinely credit an extract's activity to its most
+abundant GC-MS peak without checking the arithmetic. This checks it. Give it the
+extract's measured endpoint and its composition; it works out how much of each
+compound is present at that endpoint, compares that with the concentration the
+compound needs on its own, and ranks the candidates.
 
-## The calculation
-
-At the extract's endpoint `C_ext`, compound *i* is present at
-
-```
-C_i = C_ext × area_i / 100
+```bash
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
-Its fractional inhibitory concentration is `FIC_i = C_i / MIC_i`. Under Loewe
-additivity a mixture that just inhibits growth satisfies `ΣFIC = 1`. So `ΣFIC`
-over the identified compounds is the fraction of the required inhibition they
-can account for, and `1 / ΣFIC` is the synergy that would have to exist to close
-the gap.
+## What it tells you
 
-The calculation is deliberately **one-sided**. Peak area is treated as mass, the
-lowest reported MIC is used for every compound, and compounds with no value
-contribute nothing. Every one of those choices inflates `ΣFIC`. A value well
-below 1 is therefore a robust exclusion; a value near or above 1 is **not**
-evidence that the identified compounds are responsible.
+**Isolation priority.** For each compound, the **shortfall**: the factor by which
+its potency would have to exceed every reported value for it to be the active
+principle on its own.
+
+> *Sargassum* methanol extract, active at ≤ 25 µg/mL against *S. aureus*
+> ATCC 25923:
+>
+> | compound | fraction | present at endpoint | its own MIC | shortfall |
+> |---|---|---|---|---|
+> | phytol (3 peaks) | 27.06% | 6.77 µg/mL | 31 | **4.6×** |
+> | oleic acid | 5.21% | 1.30 | 32 | 24.6× |
+> | palmitic acid | 11.16% | 2.79 | > 103 | 36.8× |
+> | methyl palmitate | 8.34% | 2.09 | ≥ 4000 | 1,918× |
+>
+> Nothing is within 2×. Phytol is the only compound worth isolating, and its
+> reported MIC is itself disputed (31 vs > 512 µg/mL in two papers).
+
+**Whether additivity closes.** `ΣFIC` over the identified compounds, and the
+synergy that would have to exist to close the gap. Read it as a bound: it is a
+sum, so one disputed value can dominate it. The per-compound shortfalls are the
+robust reading — each survives a large error in its own inputs.
+
+Everything is one-sided in favour of the identified compounds: the **lowest**
+reported MIC is used, peak area is treated as mass unless you say it is
+calibrated, and compounds with no value contribute nothing. A large shortfall is
+therefore a sound exclusion; a small one is a lead, not a conclusion.
+
+## Input
+
+One compound per line, tab- or comma-separated. Any of these work:
+
+```
+palmitic acid, 11.16, CCCCCCCCCCCCCCCC(=O)O     name + fraction + SMILES
+phytol, 15.64                                   name only, structure looked up
+CCCCCCCCCCCCO, 3.2                              SMILES only
+unidentified peak, 4.05                         no structure: counts as unattributed
+```
+
+Names are resolved against a 197-compound cache of GC-MS regulars, then PubChem.
+Turn PubChem off in the sidebar to work entirely offline. CSV upload accepts
+columns `compound`/`name`, `area_percent`/`mass_percent`/`fraction`, and
+optionally `smiles`.
+
+Peaks of the same structure are combined by default — a chromatogram often
+splits one compound across several retention times, and for deciding what to
+isolate the fractions add.
 
 ## Where each MIC comes from
 
-1. **Literature lookup** — 65 structures with a measured MIC against
-   *Staphylococcus aureus*, matched by structure with stereochemistry ignored.
-2. **A classifier**, for compounds with no measured value. It gives a *class*,
-   never a number.
-3. **Nothing** — the compound's area counts toward the unattributable fraction,
-   and the app says why.
+In order, and always labelled:
 
-## The classifier, and why it refuses
+1. **Measured for that compound** — 12,613 structures with MIC values against
+   *S. aureus*, from 910 publications via ChEMBL, plus a curated lipid set.
+2. **Estimated from the nearest measured analogue** — atom-pair Tanimoto above a
+   threshold you set. Flagged as an estimate, never as a measurement.
+3. **A class verdict from a classifier** — a class, not a concentration.
+4. **Nothing** — the fraction counts as unattributable and the app says why.
+
+Where several records exist for one compound, the spread between them is shown.
+It is often large: of the structures with more than one record, 18% differ by
+more than 10×.
+
+### Adding organisms
+
+The shipped database covers *S. aureus*. Add others from ChEMBL:
+
+```bash
+python build_database.py --organism "Escherichia coli" --tax-id 562 --strain-contains 25922
+```
+
+It pages the API, checkpoints after each page so it can be interrupted, and
+appends in the same format. Restart the app and the organism appears in the
+sidebar. Restricting to one strain is worth it: mixing strains inherits all of
+their between-laboratory spread.
+
+## The classifier, and when it refuses
 
 Logistic regression on five lipid descriptors, trained on 57 amphiphilic lipid
 records at a 128 µg/mL cutoff.
 
 | validation | AUROC | accuracy | sensitivity | specificity |
 |---|---|---|---|---|
-| head group represented in training (5-fold) | 0.906 | 0.860 | 0.938 | 0.829 |
-| head group held out of training | 0.585 | 0.754 | 0.188 | 0.976 |
+| chemical class represented in training (5-fold) | 0.906 | 0.860 | 0.938 | 0.829 |
+| chemical class held out of training | 0.585 | 0.754 | 0.188 | 0.976 |
 
-The second row is the whole reason for the refusal gate: outside the chemical
-classes it was trained on, the classifier is close to chance. So it answers only
-for three descriptor classes, and reports its training support for each:
-
-| class | records | active |
-|---|---|---|
-| free acid | 30 | 4 |
-| monoglyceride | 18 | 12 |
-| monohydric ester (methyl, ethyl, acetate) | 6 | 0 |
-
-It refuses everything else and states the reason. Among the refusals:
-
-- **any methyl-branched compound** — the training set contains none, so every
-  acyclic isoprenoid (phytol, farnesol, their ketones) is refused;
-- **diglycerides** — one training record, inactive, while the descriptor that
-  marks a polyol ester cannot tell a diglyceride from a monoglyceride, so the
-  model would carry the monoglycerides' activity over to a class that
-  contradicts it;
-- anything with a ring or a non-C/H/O atom.
+The second row is the whole reason for the refusal gate: held out of its class,
+the classifier is close to chance. So it answers only for classes with enough
+support — free acid (30 records), monoglyceride (18), monohydric ester (6) — and
+states a reason for every refusal. Among them: **any methyl-branched compound**,
+because the training set contains none, so every acyclic isoprenoid is refused;
+**diglycerides**, because the one training record is inactive while the
+descriptor cannot tell them from monoglycerides.
 
 **No MIC in µg/mL is predicted for a new structure.** Across six independent
-laboratories that failed badly (R² ≈ 0.04 on log MIC, because the same compound
-is reported up to 15× apart between laboratories), so it is not offered.
+laboratories that failed badly (R² ≈ 0.04 on log MIC — the same compound is
+reported up to 15× apart between them), so it is not offered.
 
-## Run it
+## Why atom-pair fingerprints and not ECFP
 
 ```bash
-git clone https://github.com/<you>/<repo>.git
-cd <repo>
-pip install -r requirements.txt
-streamlit run app.py
+python descriptor_failure.py
 ```
 
-To deploy free: push to GitHub, then at
-[share.streamlit.io](https://share.streamlit.io) point a new app at your repo
-with `app.py` as the entry point.
+**ECFP4 assigns Tanimoto 1.000 to every saturated fatty acid from C7 to C20, and
+to every 1-alkanol from C6 to C20.** They are one point in its feature space.
+Yet 1-tridecanol inhibits *S. aureus* at 4 µg/mL and 1-octadecanol not at all
+above 512 — a >128-fold difference measured in one laboratory on one strain. The
+same degeneracy holds for ECFP6, ECFP8, RDKit path, MACCS and topological
+torsion. No model can recover what the descriptor has already discarded.
+
+| descriptor | distinct points among 11 alkanols | learns the series |
+|---|---|---|
+| ECFP4 / ECFP6 / ECFP8 binary | 1 / 11 | impossible |
+| RDKit path, MACCS | 1 / 11 | impossible |
+| ECFP4 count-based | 11 / 11 | no (ρ = −0.64) |
+| **atom-pair count-based** | 11 / 11 | **yes (ρ = +0.93)** |
+
+And a second consequence, which is why an aggregate benchmark is not the test:
+on 12,563 structures measured against one *S. aureus* strain — 11,340 aromatic,
+**12** acyclic lipids — leave-publication-out AUROC is 0.666 for count ECFP and
+0.633 for atom-pair. The aggregate selects ECFP: the descriptor that learns this
+series backwards. A minority chemotype cannot move an aggregate metric, however
+badly the chosen descriptor serves it.
 
 ## Check it before trusting it
 
@@ -92,46 +147,37 @@ python test_attribution.py
 ```
 
 Verifies the descriptors against reference values, that the refusal gate fires
-where it should, and that the worked example reproduces its published numbers
-(ΣFIC 0.288; coverage 43.43% literature, 33.60% model, 22.95% unattributable).
+where it should, that all three input shapes parse, that offline name resolution
+works, that the database loads with citations, that similarity search runs, and
+that the worked example reproduces ΣFIC 0.288 with shortfall = 1/FIC throughout.
 
-## Worked example
-
-`data/example_sargassum_methanol.csv` — methanol extract of *Sargassum* sp.,
-one GC-MS run, 30 peaks, 99.98% of chromatogram area, endpoint ≤ 25 µg/mL
-against *S. aureus* ATCC 25923. Result: **ΣFIC 0.288** — the identified
-compounds account for 28.8% of the inhibition required, so closing the gap
-needs 3.5× synergy or an active principle in the unattributed 23%.
-
-## Input format
-
-One peak per line: compound name, peak area %, SMILES — tabs or commas. Leave
-the SMILES blank for an unassigned peak; its area still counts toward the
-unattributable fraction. CSV upload expects the columns `compound`,
-`area_percent`, `smiles`.
+`data/test_cases.md` holds three pastable cases with expected numbers.
 
 ## Limits to report alongside any result
 
-- Peak area is not mass without per-compound response calibration.
-- A spectral-library match is not an identification.
-- Additivity may not hold; membrane-active lipids can act together.
-- Literature MICs come from different laboratories and can differ by orders of
-  magnitude. Where several records exist, the spread is shown.
-- An agar-diffusion endpoint is not a broth MIC — treat it as a bound.
+- **Peak area is not mass** without per-compound response calibration.
+- **A spectral-library match is not an identification.** Confirm with authentic
+  standards or retention indices before naming a compound in print.
+- **Additivity may not hold.** Membrane-active lipids can act together.
+- **Reference MICs come from many laboratories** and can differ by orders of
+  magnitude. The lowest is used, which keeps exclusions one-sided.
+- **An analogue estimate is not a measurement** of the compound you entered.
+- **An agar-diffusion endpoint is not a broth MIC** — treat it as a bound.
 
 ## Files
 
 | file | what it is |
 |---|---|
 | `app.py` | Streamlit interface |
-| `attribution.py` | descriptors, classifier, refusal gate, FIC arithmetic — no Streamlit, no RDKit |
+| `attribution.py` | structures, database, similarity, classifier, arithmetic — no Streamlit |
 | `test_attribution.py` | self-test |
-| `data/model.json` | coefficients, applicability-domain bounds, training support, validation figures |
-| `data/literature.json` | the literature MIC set, keyed by structure |
+| `descriptor_failure.py` | reproduces the fingerprint result above |
+| `build_database.py` | add an organism from ChEMBL |
+| `data/mic_reference.csv.gz` | 14,664 MIC records, 12,613 structures, 910 publications |
+| `data/name_cache.json` | 197 GC-MS regulars, name → structure, for offline use |
+| `data/model.json` | coefficients, domain bounds, training support, validation figures |
 | `data/example_sargassum_methanol.csv` | the worked example |
+| `data/test_cases.md` | pastable cases with expected numbers |
 
-## Test cases
-
-`data/test_cases.md` holds three pastable cases with their expected numbers —
-additivity reached, shortfall, and nothing attributable — so the deployed app can
-be checked end to end.
+Reference MIC data is from [ChEMBL](https://www.ebi.ac.uk/chembl/) (CC BY-SA
+3.0); names are resolved against [PubChem](https://pubchem.ncbi.nlm.nih.gov/).
