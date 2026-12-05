@@ -129,3 +129,9 @@ unattributable fraction. CSV upload expects the columns `compound`,
 | `data/model.json` | coefficients, applicability-domain bounds, training support, validation figures |
 | `data/literature.json` | the literature MIC set, keyed by structure |
 | `data/example_sargassum_methanol.csv` | the worked example |
+
+## Test cases
+
+`data/test_cases.md` holds three pastable cases with their expected numbers —
+additivity reached, shortfall, and nothing attributable — so the deployed app can
+be checked end to end.

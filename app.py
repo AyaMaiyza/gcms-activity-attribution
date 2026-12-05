@@ -116,7 +116,15 @@ if not peaks:
 a = attribute(peaks, endpoint, model, literature, endpoint_is_bound=is_bound)
 
 st.subheader("Result")
-if a.sum_fic < 1:
+if a.sum_fic <= 0:
+    st.error(
+        f"**Nothing could be attributed.** None of the {len(a.peaks)} peaks has a "
+        f"measured MIC in the built-in set, and the model refused every one of "
+        f"them — see the reason against each compound below. The whole "
+        f"{a.area_unattributable:.1f}% of chromatogram area is unattributable, so "
+        f"this extract's activity cannot be assigned to its identified "
+        f"constituents on the evidence available.", icon="⛔")
+elif a.sum_fic < 1:
     msg = (f"**Shortfall.** The identified compounds account for "
            f"**{a.percent_explained:.1f}%** of the inhibition required at an "
            f"endpoint of {'≤ ' if is_bound else ''}{endpoint:,.0f} µg/mL. "
