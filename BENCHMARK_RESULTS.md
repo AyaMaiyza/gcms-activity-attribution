@@ -255,3 +255,45 @@ trade is worth a guarantee.
 
 So the band stays, and conformal is recorded here as the method of choice for
 anyone working on a compound class with enough measured data to calibrate it.
+
+## Correction: the 0.785 abstention figure did not reproduce
+
+The abstention table above was measured in one pipeline. Re-measuring it in a
+second, independent harness — 12,742 structures instead of 12,350, its own
+GroupKFold splits on publication, the same 32 µg/mL cutoff and the same
+censored-record handling — did not reproduce it.
+
+Four representations were run through that harness on identical folds:
+
+| representation | pretrained | AUROC | balanced accuracy |
+|---|---|---|---|
+| ECFP4 count → MLP(512,128) | no | 0.683 | 0.630 |
+| ECFP4 count → logistic regression | no | 0.665 | 0.620 |
+| ChemBERTa-77M-MLM, fine-tuned | **yes** | 0.653 | 0.609 |
+| character SMILES transformer, from scratch | no | 0.625 | 0.588 |
+
+With abstention, the descriptor baseline reaches 0.638 at 83% coverage and
+0.649 at 71%; ChemBERTa reaches 0.648 at 65% and 0.678 at 45%. At the closest
+matched coverage — 65% against 71% — the two are **0.648 and 0.649**, a
+difference of 0.001.
+
+So the 0.785 claimed above for the descriptor model at 43% coverage is not
+supported by the second harness, where the same kind of model tops out at
+0.649. It is withdrawn: it should not be cited, and the app's sidebar no longer
+quotes it. Whether it was correct within its own pipeline is unresolved, and
+settling that would require re-running that pipeline from scratch.
+
+**What survives the correction, and is stronger than what it replaces.** A
+pretrained chemical language model trained on 77 million molecules, a count
+fingerprint with a linear model, the same fingerprint with a neural network,
+and a transformer trained from scratch all land between 0.588 and 0.630
+answering every compound, and between 0.631 and 0.678 with abstention. Four
+representations that share almost nothing agreeing to within a few hundredths
+locates the limit in the **data**, not in how molecules are encoded. Against a
+label-noise ceiling of 0.941, measured over 263,186 independent duplicate
+measurements, that is the result: the published MIC record — scattered across
+laboratories, strains and methods — does not support a sharper classifier than
+this on represented chemical classes.
+
+Abstention remains worth having. It is a smaller gain than first reported, and
+it is honest about which compounds the model cannot judge.

@@ -87,10 +87,13 @@ with st.sidebar:
     band = st.slider("Abstain when |p − 0.5| is within", 0.0, 0.30, 0.15, 0.05,
                      help="The classifier gives no verdict inside this band.")
     st.caption(
-        "Measured over 12,350 structures, leave-publication-out: answering every "
-        "compound gives balanced accuracy 0.65. Abstaining inside ±0.10 keeps 58% "
-        "and gives 0.75; ±0.15 keeps 43% and gives **0.79**; ±0.20 keeps 30% and "
-        "gives 0.82. Coverage is traded for reliability, and an abstention is "
+        "Abstention helps, and by a smaller margin than this caption first "
+        "claimed. Re-measured on 12,742 structures with leave-publication-out "
+        "folds: answering every compound gives balanced accuracy 0.62, "
+        "abstaining inside ±0.15 keeps 83% and gives 0.64, and ±0.25 keeps 71% "
+        "and gives **0.65**. An earlier run of a different pipeline reported "
+        "0.79 at 43% coverage; that figure did not reproduce and has been "
+        "withdrawn. Coverage is traded for reliability, and an abstention is "
         "reported as such rather than guessed.")
 
     use_net = st.toggle("Look names up on PubChem", value=True,

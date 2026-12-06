@@ -539,10 +539,13 @@ def attribute(peaks, endpoint_ug_ml: float, model: Model, db: Database,
 
         p = model.probability_active(d)
         if abs(p - 0.5) <= abstain_band:
-            # The classifier is measured, not assumed, to be unreliable here. Over
-            # 12,350 structures, leave-publication-out: answering everything gives
-            # balanced accuracy 0.65, while abstaining inside |p-0.5| <= 0.15 keeps
-            # 43% and raises it to 0.79. An abstention is worth more than a guess.
+            # The classifier is measured, not assumed, to be unreliable here. On
+            # 12,742 structures with leave-publication-out folds: answering
+            # everything gives balanced accuracy 0.62, abstaining inside
+            # |p-0.5| <= 0.15 keeps 83% and gives 0.64, and <= 0.25 keeps 71%
+            # and gives 0.65. An abstention is still worth more than a guess,
+            # by a smaller margin than first reported: an earlier pipeline gave
+            # 0.79 at 43% coverage and did not reproduce.
             add(head_group=d["head_group"], basis="model_unsure",
                 note=f"too close to call (p={p:.2f}, inside the ±{abstain_band:g} "
                      f"abstention band) — no verdict offered")
