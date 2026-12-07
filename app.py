@@ -122,17 +122,44 @@ st.subheader("Composition")
 st.caption("One compound per line: **name, fraction, SMILES** — tabs or commas. "
            "Give a name, a SMILES, or both; a name alone is resolved to a structure.")
 
-tab_paste, tab_upload, tab_example = st.tabs(["Paste", "Upload CSV", "Worked example"])
-text = ""
-with tab_paste:
-    text = st.text_area("Composition", height=230, key="pasted", label_visibility="collapsed",
-                        placeholder="palmitic acid, 11.16\n"
-                                    "phytol, 15.64\n"
-                                    "methyl palmitate, 8.34, COC(=O)CCCCCCCCCCCCCCC\n"
-                                    "unidentified peak, 4.05")
-with tab_upload:
-    up = st.file_uploader("CSV with a compound column, a fraction column, "
-                          "and optionally smiles", type="csv")
+# A widget's key can only be written BEFORE the widget is created, so the
+# example is loaded at the top of the run, from a flag the button sets. Writing
+# st.session_state["pasted"] after the text area exists raises.
+if st.session_state.pop("_load_example", False):
+    st.session_state["pasted"] = open(
+        "data/example_sargassum_methanol.csv").read().split("\n", 1)[1]
+    st.session_state["submitted"] = st.session_state["pasted"]
+
+# Everything that defines the extract sits in one form, so nothing is analysed
+# until Run is pressed: a long composition is edited line by line, and a rerun
+# on every keystroke's blur makes that unusable. The sidebar stays outside the
+# form, so changing organism or endpoint re-analyses what was last submitted.
+with st.form("composition", border=False):
+    tab_paste, tab_upload, tab_example = st.tabs(
+        ["Paste", "Upload CSV", "Worked example"])
+    with tab_paste:
+        st.text_area("Composition", height=230, key="pasted",
+                     label_visibility="collapsed",
+                     placeholder="palmitic acid, 11.16\n"
+                                 "phytol, 15.64\n"
+                                 "methyl palmitate, 8.34, COC(=O)CCCCCCCCCCCCCCC\n"
+                                 "unidentified peak, 4.05")
+    with tab_upload:
+        up = st.file_uploader("CSV with a compound column, a fraction column, "
+                              "and optionally smiles", type="csv")
+    with tab_example:
+        st.write("Methanol extract of *Sargassum* sp., one GC-MS run, 30 peaks, "
+                 "99.98% of chromatogram area, active at ≤ 25 µg/mL against "
+                 "*S. aureus* ATCC 25923.")
+        load_example = st.form_submit_button("Load this example")
+    run = st.form_submit_button("Run", type="primary", use_container_width=True)
+
+if load_example:
+    st.session_state["_load_example"] = True
+    st.rerun()
+
+if run:
+    submitted = st.session_state.get("pasted", "")
     if up is not None:
         df_in = pd.read_csv(up)
         cols = {c.lower().strip(): c for c in df_in.columns}
@@ -143,22 +170,30 @@ with tab_upload:
         if frac_c is None or (name_c is None and smi_c is None):
             st.error("Need a fraction column, and a compound/name or smiles column. "
                      f"Found: {list(df_in.columns)}")
+            submitted = ""
         else:
             df_in = df_in.fillna("")
-            text = "\n".join(
-                f"{r[name_c] if name_c else ''}\t{r[frac_c]}\t{r[smi_c] if smi_c else ''}"
-                for _, r in df_in.iterrows())
+            submitted = "\n".join(
+                f"{r[name_c] if name_c else ''}\t{r[frac_c]}\t"
+                f"{r[smi_c] if smi_c else ''}" for _, r in df_in.iterrows())
             st.success(f"Read {len(df_in)} rows.")
-with tab_example:
-    st.write("Methanol extract of *Sargassum* sp., one GC-MS run, 30 peaks, 99.98% of "
-             "chromatogram area, active at ≤ 25 µg/mL against *S. aureus* ATCC 25923.")
-    if st.button("Load this example"):
-        st.session_state["pasted"] = open(
-            "data/example_sargassum_methanol.csv").read().split("\n", 1)[1]
-        st.rerun()
+    st.session_state["submitted"] = submitted
 
+# The last submission is kept, so adjusting the organism, the endpoint or a
+# threshold re-analyses it without retyping anything.
+text = st.session_state.get("submitted", "")
 if not text.strip():
+    st.info("Paste a composition, upload a CSV, or load the worked example — "
+            "then press **Run**.")
     st.stop()
+
+# Edited text that has not been run would otherwise sit above results computed
+# from the previous version, with nothing to say so.
+pasted_now = st.session_state.get("pasted", "")
+if pasted_now.strip() and pasted_now.strip() != text.strip():
+    st.warning("The composition above has been edited since the last run. "
+               "Everything below still describes the previous one — press "
+               "**Run** to analyse the new text.")
 
 peaks, skipped = parse_peak_table(text)
 if skipped:
