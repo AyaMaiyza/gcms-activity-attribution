@@ -265,7 +265,7 @@ st.dataframe(df, hide_index=True, use_container_width=True)
 # answer whether the published record can support read-across in a given
 # chemistry at all. Where it cannot, the user should see that before trusting
 # an estimate rather than after.
-support = load_class_support()
+support = load_class_support(org)
 if support:
     classes = support.get("classes", {})
     seen = {}

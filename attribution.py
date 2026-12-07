@@ -132,12 +132,27 @@ def chemical_class(smiles: str) -> str | None:
     return f"aromatic/{min(ar, 3)}ar/{core}"
 
 
-def load_class_support(path: Path | None = None) -> dict:
+def load_class_support(organism: str | None = None,
+                       path: Path | None = None) -> dict:
+    """The per-class table for one organism.
+
+    The file holds one entry per organism, because the app offers eight and a
+    table measured on S. aureus shown under E. coli would be the wrong number
+    under the right label. Returns {} when that organism was not measured --
+    the caller shows nothing rather than something borrowed.
+    """
     p = path or (DATA_DIR / "class_support.json")
     try:
-        return json.loads(Path(p).read_text())
+        blob = json.loads(Path(p).read_text())
     except Exception:
         return {}
+    by_org = blob.get("by_organism")
+    if by_org is None:                      # single-organism file, older format
+        return blob if (organism is None
+                        or blob.get("organism") == organism) else {}
+    if organism is None:
+        return next(iter(by_org.values()), {})
+    return by_org.get(organism, {})
 
 
 # Resolving a compound: name, SMILES, or both

@@ -181,41 +181,53 @@ that the worked example reproduces ΣFIC 0.288 with shortfall = 1/FIC throughout
 
 ## What the reference data supports, by chemical class
 
-The app shows this for whatever you enter. It is a property of the **database**,
-not a confidence in the classifier: given the reference set, how well can a
-standard model do on each class of chemistry? Measured with ECFP4 count
-fingerprints into logistic regression, leave-publication-out, on 12,742
-structures for *S. aureus* (overall AUROC 0.665).
+The app shows this for whatever you enter, for the organism you select. It is a
+property of the **database**, not a confidence in the classifier: given the
+reference set, how well can a standard model do on each class of chemistry?
+Measured with ECFP4 count fingerprints into logistic regression,
+leave-publication-out, separately for all eight organisms.
 
-| chemical class | structures | % of database | AUROC there |
-|---|---|---|---|
-| aromatic, 2 rings, N | 2,994 | 23.5% | **0.709** |
-| alicyclic, 3+ rings (steroids, terpenoids) | 562 | 4.4% | **0.720** |
-| alicyclic, 2 rings | 202 | 1.6% | 0.706 |
-| aromatic, 3+ rings, N | 6,406 | 50.3% | 0.654 |
-| aromatic, 1 ring, N | 1,217 | 9.6% | 0.654 |
-| aromatic, 3+ rings, O | 188 | 1.5% | 0.597 |
-| aromatic, 2 rings, O (flavonoids, coumarins) | 317 | 2.5% | 0.516 |
-| acyclic with N/S/halogen | 321 | 2.5% | 0.508 |
-| aromatic, 1 ring, O (simple phenolics) | 267 | 2.1% | **0.481** |
-| **acyclic, C/H/O only (fatty acids, esters, isoprenoids)** | **66** | **0.52%** | 0.454 |
+Overall AUROC is unremarkable and much the same everywhere — 0.665 for
+*S. aureus*, 0.678 *E. coli*, 0.682 *P. aeruginosa*, 0.727 *C. albicans*. Split
+by class it is not:
 
-Two things follow, and both are limits worth stating in a paper.
+| chemical class | median AUROC across the eight organisms |
+|---|---|
+| acyclic with N/S/halogen | 0.563 |
+| **aromatic, 1 ring, O — simple phenolics** | **0.563** |
+| **aromatic, 3+ rings, O** | **0.597** |
+| **aromatic, 2 rings, O — flavonoids, coumarins** | **0.626** |
+| aromatic, 3+ rings, N | 0.681 |
+| alicyclic, 1 ring | 0.692 |
+| aromatic, 2 rings, N | 0.694 |
+| alicyclic, 3+ rings — steroids, terpenoids | 0.720 |
+| aromatic, 1 ring, N | 0.728 |
+| alicyclic, 2 rings | 0.737 |
 
-**Performance is not uniform.** It runs from 0.481 — worse than a coin — to
-0.720. Simple phenolics and flavonoids, the classes a natural-products paper is
-most likely to care about, are among the worst. An aggregate AUROC of 0.665
-hides that completely.
+**The oxygenated aromatics are the weakest class in almost every organism, and
+the nitrogen heterocycles and alicyclics the strongest.** Four organism-class
+combinations fall below chance outright: simple phenolics in *S. aureus* (0.481)
+and *E. coli* (0.402), and 3-ring oxygenated aromatics in *E. coli* (0.388) and
+*E. faecalis* (0.356). A model that is worse than a coin on a class is not a
+weak model there; it is a class the data cannot support.
 
-**The database is 83% aromatic nitrogen heterocycles**, because that is what
-medicinal-chemistry programmes submit to ChEMBL. Acyclic lipids — the chemistry
-that dominates a GC-MS profile of an algal or plant extract — are 66 structures,
-half a percent of the set, 15% of them active. For that chemistry the published
-record cannot support read-across at all, and the app says so rather than
-returning a number.
+Two things follow, and both belong in a paper that uses any such tool.
+
+**An aggregate AUROC hides this completely.** Performance spans 0.36 to 0.85
+across classes within a single organism. One number for a model is a number for
+whichever chemistry dominates its training set.
+
+**The chemistry it supports is not the chemistry of natural products.** The
+database is 83% aromatic nitrogen heterocycles for *S. aureus*, because that is
+what medicinal-chemistry programmes submit to ChEMBL. Phenolics and flavonoids
+— the classes a natural-products paper is most likely to care about — are among
+the worst served. Acyclic C/H/O compounds, which dominate a GC-MS profile of an
+algal or plant extract, number 66 structures for *S. aureus*: half a percent of
+the set, AUROC 0.454. For that chemistry the published record cannot support
+read-across at all, and the app says so rather than returning a number.
 
 ```bash
-python class_support.py                      # regenerate
+python class_support.py                              # every organism
 python class_support.py --organism "Escherichia coli"
 ```
 
