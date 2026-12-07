@@ -144,6 +144,42 @@ def main() -> int:
         b = ranked[0]
         print(f"   closest candidate      {b.name} — short by {b.shortfall:,.1f}x")
 
+    # Each worked example in the app claims a particular outcome in its "what to
+    # look for" caption. If a change to the model or the database makes an
+    # example say something else, the caption becomes a lie, and nothing else
+    # would catch it. Checked with similarity off, which is the reproducible
+    # setting; the thresholds are loose enough to be about direction, not value.
+    cases = [
+        ("example_fatty_acid_profile.csv",   25.0, "unexplained", None),
+        ("example_fatty_acid_profile.csv", 1000.0, "explained",    None),
+        ("example_potent_constituent.csv",  100.0, "explained",    None),
+        ("example_unidentified_only.csv",    25.0, "nothing",      None),
+        ("example_novel_structure.csv",     100.0, "unexplained",  "model_unsure"),
+    ]
+    for fname, ep, want, want_basis in cases:
+        rows = open(f"data/{fname}").read().splitlines()[1:]
+        pk, bad = parse_peak_table("\n".join(rows))
+        if bad:
+            fails.append(f"{fname}: rows skipped {bad}")
+            continue
+        r = attribute(pk, ep, model, db, sim=None, name_cache=cache,
+                      allow_network=False, endpoint_is_bound=True)
+        if want == "explained" and r.sum_fic < 1.0:
+            fails.append(f"{fname} @ {ep:g}: expected the composition to account "
+                         f"for the endpoint, SumFIC {r.sum_fic:.3f}")
+        if want == "unexplained" and r.sum_fic >= 1.0:
+            fails.append(f"{fname} @ {ep:g}: expected a shortfall, "
+                         f"SumFIC {r.sum_fic:.3f}")
+        if want == "nothing" and (r.sum_fic != 0.0 or r.area_unattributable < 99.9):
+            fails.append(f"{fname} @ {ep:g}: expected nothing attributable, "
+                         f"SumFIC {r.sum_fic:.3f}, "
+                         f"{r.area_unattributable:.1f}% unattributable")
+        if want_basis and want_basis not in {p.basis for p in r.peaks}:
+            fails.append(f"{fname} @ {ep:g}: expected a {want_basis} peak, "
+                         f"got {sorted({p.basis for p in r.peaks})}")
+    print(f"8. worked examples        {len(cases)} examples, each still giving the "
+          f"outcome its caption claims")
+
     print()
     if fails:
         print(f"FAILED ({len(fails)})")

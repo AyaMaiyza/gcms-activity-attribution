@@ -256,7 +256,8 @@ python class_support.py --organism "Escherichia coli"
 | `data/name_cache.json` | 197 GC-MS regulars, name → structure, for offline use |
 | `data/model.json` | coefficients, domain bounds, training support, validation figures |
 | `data/class_support.json` | per-class performance of a standard model on the reference set |
-| `data/example_sargassum_methanol.csv` | the worked example |
+| `data/example_sargassum_methanol.csv` | a measured GC-MS run, the one real worked example |
+| `data/example_*.csv` (four others) | constructed examples, one per verdict the tool can give: a composition that falls short, the same one against a weaker endpoint, one a potent constituent accounts for, peaks with no structure at all, and a structure the database has never measured |
 | `data/test_cases.md` | pastable cases with expected numbers |
 
 Reference MIC data is from [ChEMBL](https://www.ebi.ac.uk/chembl/) (CC BY-SA

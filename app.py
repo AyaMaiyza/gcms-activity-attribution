@@ -44,6 +44,89 @@ def organisms():
 
 
 ORGS = organisms()
+
+# Named, because an example has to select one of them by value.
+REL_BOUND = "≤  lowest active concentration tested"
+REL_EXACT = "=  titrated MIC"
+
+# Worked examples. Each one carries its endpoint and organism, because the
+# verdict depends on them as much as on the composition: the same extract is
+# explained or unexplained according to the concentration it was active at.
+# Only the first is a measured extract; the rest are constructed from compounds
+# whose MIC this database holds, one per path the tool can take, so that each
+# verdict can be seen at least once. "expect" says what to look for, not a
+# number: the reported totals move with the similarity setting.
+EXAMPLES = {
+    "Sargassum aquifolium, methanol — real GC-MS run": dict(
+        file="example_sargassum_methanol.csv", endpoint=25.0, unit="µg/mL",
+        bound=True, organism="Staphylococcus aureus",
+        about="30 peaks, 99.98% of chromatogram area, active at ≤ 25 µg/mL "
+              "against *S. aureus* ATCC 25923. The one measured extract here.",
+        expect="The identified peaks fall far short of the endpoint — the "
+               "ordinary outcome for an algal extract, and the reason the "
+               "isolation priority matters more than the total."),
+    "Fatty-acid profile, strongly active (≤ 25 µg/mL)": dict(
+        file="example_fatty_acid_profile.csv", endpoint=25.0, unit="µg/mL",
+        bound=True, organism="Staphylococcus aureus",
+        about="Constructed: the chemistry a brown-alga extract usually shows — "
+              "saturated fatty acids, a methyl ester, a fatty alcohol, phytol, "
+              "squalene, an aldehyde, and two unidentified peaks.",
+        expect="Nothing in it can account for activity at 25 µg/mL: palmitic "
+               "acid is the best of them and is present at a fraction of its "
+               "own MIC. Phytol, squalene, the alcohol and the aldehyde are "
+               "refused outright — no training records for those head groups."),
+    "The same profile, weakly active (≤ 1000 µg/mL)": dict(
+        file="example_fatty_acid_profile.csv", endpoint=1000.0, unit="µg/mL",
+        bound=True, organism="Staphylococcus aureus",
+        about="The same composition as above, nothing changed but the endpoint.",
+        expect="Now the fatty acids do account for it. The pair is worth running "
+               "back to back: the arithmetic is driven by the endpoint, so an "
+               "extract's composition explains its activity or fails to only "
+               "relative to the concentration it was active at."),
+    "A potent constituent present (≤ 100 µg/mL)": dict(
+        file="example_potent_constituent.csv", endpoint=100.0, unit="µg/mL",
+        bound=True, organism="Staphylococcus aureus",
+        about="Constructed: α-linolenic and oleic acid at fractions high enough "
+              "to matter. Both have measured MICs against this organism.",
+        expect="α-linolenic acid very nearly accounts for the endpoint on its "
+               "own, with the publication it was measured in cited. This is what "
+               "an answer looks like when the tool has something to say."),
+    "Unidentified peaks only (≤ 25 µg/mL)": dict(
+        file="example_unidentified_only.csv", endpoint=25.0, unit="µg/mL",
+        bound=True, organism="Staphylococcus aureus",
+        about="Constructed: eight peaks with no structure — a chromatogram whose "
+              "library match failed.",
+        expect="Nothing attributed, nothing guessed, 100% of the area "
+               "unaccounted for. Worth seeing: the tool says it cannot answer "
+               "rather than ranking the peaks by size."),
+    "A structure never measured (≤ 100 µg/mL)": dict(
+        file="example_novel_structure.csv", endpoint=100.0, unit="µg/mL",
+        bound=True, organism="Staphylococcus aureus",
+        about="Constructed: arachidonic acid, which this database has no record "
+              "of, plus two compounds the classifier is confident about.",
+        expect="Arachidonic acid is where the settings show: with "
+               "nearest-analogue estimates on it is read across from its "
+               "closest measured relative and flagged as an estimate; with them "
+               "off the classifier is asked, lands at p = 0.64 — inside the "
+               "±0.15 band — and abstains instead of guessing."),
+}
+
+# A widget's key can only be written before that widget is created, so an
+# example is loaded at the top of the run, from a flag its button sets. This has
+# to happen above the sidebar, because an example sets the endpoint too.
+_pending = st.session_state.pop("_load_example", None)
+if _pending in EXAMPLES:
+    ex = EXAMPLES[_pending]
+    raw = open(f"data/{ex['file']}").read().split("\n", 1)[1]
+    st.session_state["pasted"] = raw
+    st.session_state["submitted"] = raw
+    st.session_state["endpoint_value"] = ex["endpoint"]
+    st.session_state["endpoint_unit"] = ex["unit"]
+    st.session_state["relation"] = REL_BOUND if ex["bound"] else REL_EXACT
+    if ex["organism"] in ORGS:
+        st.session_state["organism"] = ex["organism"]
+    st.session_state["loaded_example"] = _pending
+
 st.title("Extract Activity Attribution")
 st.caption("Which compound in an extract can account for its antibacterial "
            "activity — and which should you isolate first?")
@@ -51,7 +134,7 @@ st.caption("Which compound in an extract can account for its antibacterial "
 # ---------------------------------------------------------------- sidebar ---
 with st.sidebar:
     st.header("Organism")
-    org = st.selectbox("Reference MIC data", sorted(ORGS),
+    org = st.selectbox("Reference MIC data", sorted(ORGS), key="organism",
                        format_func=lambda o: f"{o}  ({ORGS[o]:,} records)")
     db, sim, model, name_cache = load(org)
     st.caption(f"{len(db):,} structures · {db.n_records:,} records · "
@@ -61,16 +144,16 @@ with st.sidebar:
                    "see the README.")
 
     st.header("Extract endpoint")
-    rel = st.radio("Relation", ["≤  lowest active concentration tested",
-                                "=  titrated MIC"],
+    rel = st.radio("Relation", [REL_BOUND, REL_EXACT], key="relation",
                    help="Choose ≤ if the assay only showed the extract was active at "
                         "the lowest concentration tested. Every result is then an "
                         "upper bound: the true endpoint is lower, which makes the "
                         "shortfall larger, not smaller.")
     is_bound = rel.startswith("≤")
     c1, c2 = st.columns([2, 1])
-    value = c1.number_input("Value", min_value=0.0, value=25.0, step=1.0)
-    unit = c2.selectbox("Unit", ["µg/mL", "mg/mL"])
+    value = c1.number_input("Value", min_value=0.0, value=25.0, step=1.0,
+                            key="endpoint_value")
+    unit = c2.selectbox("Unit", ["µg/mL", "mg/mL"], key="endpoint_unit")
     endpoint = value * (1000.0 if unit == "mg/mL" else 1.0)
 
     st.header("Composition")
@@ -148,17 +231,27 @@ with st.form("composition", border=False):
         up = st.file_uploader("CSV with a compound column, a fraction column, "
                               "and optionally smiles", type="csv")
     with tab_example:
-        st.write("Methanol extract of *Sargassum* sp., one GC-MS run, 30 peaks, "
-                 "99.98% of chromatogram area, active at ≤ 25 µg/mL against "
-                 "*S. aureus* ATCC 25923.")
-        load_example = st.form_submit_button("Load this example")
+        chosen = st.selectbox("Example", list(EXAMPLES), key="example_choice",
+                              label_visibility="collapsed")
+        st.write(EXAMPLES[chosen]["about"])
+        st.caption(f"**What to look for.** {EXAMPLES[chosen]['expect']}")
+        st.caption("Loading an example sets the organism, the endpoint and the "
+                   "relation with it, and runs straight away.")
+        load_example = st.form_submit_button("Load and run this example")
     run = st.form_submit_button("Run", type="primary", use_container_width=True)
 
 if load_example:
-    st.session_state["_load_example"] = True
+    st.session_state["_load_example"] = st.session_state["example_choice"]
     st.rerun()
 
+if st.session_state.get("loaded_example"):
+    st.caption(f"Showing the worked example **{st.session_state['loaded_example']}**. "
+               "Edit the composition, or change anything in the sidebar, to take "
+               "it over as your own starting point.")
+
 if run:
+    # Pressing Run means this is the user's own input now, whatever it started as.
+    st.session_state["loaded_example"] = None
     submitted = st.session_state.get("pasted", "")
     if up is not None:
         df_in = pd.read_csv(up)
