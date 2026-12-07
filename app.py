@@ -300,22 +300,28 @@ if support:
             for k, names in sorted(seen.items(),
                                    key=lambda kv: -len(kv[1])):
                 c = classes.get(k, {})
-                au = c.get("auroc")
-                if c.get("n", 0) < 150 or au is None:
-                    verdict = "too little data to judge"
-                elif au < 0.60:
-                    verdict = "at or near chance — do not rely on an estimate"
+                au, n = c.get("auroc"), c.get("n", 0)
+                # Below ~150 structures the class AUROC is itself too noisy to
+                # quote: showing a number and calling it unjudgeable in the
+                # same row asks the reader to hold two contradictory things.
+                # So the number is withheld exactly when it cannot be trusted.
+                if n < 150 or au is None:
+                    shown, verdict = "—", f"only {n} structures — too few to judge"
+                elif au < 0.55:
+                    shown, verdict = au, "at or near chance — do not rely on an estimate"
+                elif au < 0.65:
+                    shown, verdict = au, "weak"
                 elif au < 0.70:
-                    verdict = "weak"
+                    shown, verdict = au, "moderate"
                 else:
-                    verdict = "the best this database does"
+                    shown, verdict = au, "the best this database does"
                 rows.append({
                     "chemical class": k,
                     "your compounds": len(names),
-                    "structures in the reference set": c.get("n", 0),
+                    "structures in the reference set": n,
                     "% of the database": (f"{100 * c.get('fraction_of_database', 0):.2f}%"
-                                          if c.get("n") else "—"),
-                    "AUROC there": au if au is not None else "n/a",
+                                          if n else "—"),
+                    "AUROC there": shown,
                     "what that means": verdict,
                 })
             st.dataframe(pd.DataFrame(rows), hide_index=True,
@@ -338,7 +344,8 @@ if support:
                     f"{wc.get('n', 0)} structures, "
                     f"{100 * wc.get('fraction_of_database', 0):.2f}% of the "
                     f"reference set"
-                    + (f", AUROC {wc['auroc']} there" if wc.get("auroc") else "")
+                    + (f", AUROC {wc['auroc']} there" if wc.get("auroc")
+                       and wc.get("n", 0) >= 150 else "")
                     + ". Literature values measured for the exact compound are "
                     "still sound; analogue estimates and model verdicts in this "
                     "chemistry are not, and should be treated as untested.")
