@@ -1,0 +1,147 @@
+{
+ "organism": "Staphylococcus aureus",
+ "cutoff_ug_ml": 32.0,
+ "folds": 5,
+ "protocol": "ECFP4 count -> logistic regression, GroupKFold by publication, out-of-fold predictions split by class",
+ "min_to_score": 50,
+ "overall": {
+  "n": 12742,
+  "auroc": 0.664744158484442,
+  "bal_acc": 0.6201268401469232
+ },
+ "classes": {
+  "acyclic/heteroatom": {
+   "n": 321,
+   "fraction_of_database": 0.02519,
+   "active_fraction": 0.502,
+   "description": "acyclic with N, S or halogen",
+   "auroc": 0.508,
+   "bal_acc": 0.555
+  },
+  "acyclic/lipid": {
+   "n": 66,
+   "fraction_of_database": 0.00518,
+   "active_fraction": 0.152,
+   "description": "acyclic, C/H/O only \u2014 fatty acids, esters, alcohols, isoprenoids",
+   "auroc": 0.454,
+   "bal_acc": 0.482
+  },
+  "alicyclic/1ring": {
+   "n": 151,
+   "fraction_of_database": 0.01185,
+   "active_fraction": 0.377,
+   "description": "one non-aromatic ring",
+   "auroc": 0.666,
+   "bal_acc": 0.615
+  },
+  "alicyclic/2ring": {
+   "n": 202,
+   "fraction_of_database": 0.01585,
+   "active_fraction": 0.5,
+   "description": "two non-aromatic rings",
+   "auroc": 0.706,
+   "bal_acc": 0.584
+  },
+  "alicyclic/3ring": {
+   "n": 562,
+   "fraction_of_database": 0.04411,
+   "active_fraction": 0.58,
+   "description": "three or more non-aromatic rings \u2014 steroids, terpenoids",
+   "auroc": 0.72,
+   "bal_acc": 0.641
+  },
+  "aromatic/1ar/N": {
+   "n": 1217,
+   "fraction_of_database": 0.09551,
+   "active_fraction": 0.531,
+   "description": "one aromatic ring, contains nitrogen",
+   "auroc": 0.654,
+   "bal_acc": 0.602
+  },
+  "aromatic/1ar/O": {
+   "n": 267,
+   "fraction_of_database": 0.02095,
+   "active_fraction": 0.449,
+   "description": "one aromatic ring, oxygen but no nitrogen \u2014 simple phenolics",
+   "auroc": 0.481,
+   "bal_acc": 0.521
+  },
+  "aromatic/1ar/S": {
+   "n": 17,
+   "fraction_of_database": 0.00133,
+   "active_fraction": 0.706,
+   "description": "one aromatic ring, sulfur",
+   "auroc": null,
+   "bal_acc": null,
+   "note": "fewer than 50 structures \u2014 not scorable"
+  },
+  "aromatic/1ar/none": {
+   "n": 6,
+   "fraction_of_database": 0.00047,
+   "active_fraction": 0.0,
+   "description": "aromatic hydrocarbon",
+   "auroc": null,
+   "bal_acc": null,
+   "note": "fewer than 50 structures \u2014 not scorable"
+  },
+  "aromatic/2ar/N": {
+   "n": 2994,
+   "fraction_of_database": 0.23497,
+   "active_fraction": 0.608,
+   "description": "two aromatic rings, contains nitrogen",
+   "auroc": 0.709,
+   "bal_acc": 0.646
+  },
+  "aromatic/2ar/O": {
+   "n": 317,
+   "fraction_of_database": 0.02488,
+   "active_fraction": 0.454,
+   "description": "two aromatic rings, oxygen but no nitrogen \u2014 flavonoids, coumarins",
+   "auroc": 0.516,
+   "bal_acc": 0.534
+  },
+  "aromatic/2ar/S": {
+   "n": 15,
+   "fraction_of_database": 0.00118,
+   "active_fraction": 0.533,
+   "description": "two aromatic rings, sulfur",
+   "auroc": null,
+   "bal_acc": null,
+   "note": "fewer than 50 structures \u2014 not scorable"
+  },
+  "aromatic/3ar/N": {
+   "n": 6406,
+   "fraction_of_database": 0.50275,
+   "active_fraction": 0.6,
+   "description": "three or more aromatic rings, contains nitrogen",
+   "auroc": 0.654,
+   "bal_acc": 0.614
+  },
+  "aromatic/3ar/O": {
+   "n": 188,
+   "fraction_of_database": 0.01475,
+   "active_fraction": 0.585,
+   "description": "three or more aromatic rings, oxygen but no nitrogen",
+   "auroc": 0.597,
+   "bal_acc": 0.555
+  },
+  "aromatic/3ar/S": {
+   "n": 11,
+   "fraction_of_database": 0.00086,
+   "active_fraction": 0.364,
+   "description": "three or more aromatic rings, sulfur",
+   "auroc": null,
+   "bal_acc": null,
+   "note": "fewer than 50 structures \u2014 not scorable"
+  },
+  "unparsed": {
+   "n": 2,
+   "fraction_of_database": 0.00016,
+   "active_fraction": 0.0,
+   "description": "structure could not be parsed",
+   "auroc": null,
+   "bal_acc": null,
+   "note": "fewer than 50 structures \u2014 not scorable"
+  }
+ }
+}

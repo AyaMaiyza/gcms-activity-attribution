@@ -8,8 +8,8 @@ import io
 import pandas as pd
 import streamlit as st
 
-from attribution import (Database, Model, Similarity, attribute, load_name_cache,
-                         parse_peak_table)
+from attribution import (Database, Model, Similarity, attribute, chemical_class,
+                         load_class_support, load_name_cache, parse_peak_table)
 
 st.set_page_config(page_title="Extract Activity Attribution",
                    page_icon="🧪", layout="wide")
@@ -256,6 +256,75 @@ df = pd.DataFrame([{
 
 st.subheader("Every compound")
 st.dataframe(df, hide_index=True, use_container_width=True)
+
+# ------------------------------------------------- what the data supports ---
+# A declared limit, not a hidden one. These figures describe the reference
+# DATABASE, measured with a standard model (ECFP4 count into logistic
+# regression, leave-publication-out) by class_support.py. They are not the
+# confidence of this app's lipid classifier, which has its own validation; they
+# answer whether the published record can support read-across in a given
+# chemistry at all. Where it cannot, the user should see that before trusting
+# an estimate rather than after.
+support = load_class_support()
+if support:
+    classes = support.get("classes", {})
+    seen = {}
+    for p in a.peaks:
+        k = chemical_class(p.smiles) if p.smiles else None
+        if k:
+            seen.setdefault(k, []).append(p.name or p.smiles)
+    if seen:
+        with st.expander("What the reference data supports for these compounds",
+                         expanded=any(
+                             (classes.get(k, {}).get("auroc") or 0) < 0.6
+                             or classes.get(k, {}).get("n", 0) < 150
+                             for k in seen)):
+            rows = []
+            for k, names in sorted(seen.items(),
+                                   key=lambda kv: -len(kv[1])):
+                c = classes.get(k, {})
+                au = c.get("auroc")
+                if c.get("n", 0) < 150 or au is None:
+                    verdict = "too little data to judge"
+                elif au < 0.60:
+                    verdict = "at or near chance — do not rely on an estimate"
+                elif au < 0.70:
+                    verdict = "weak"
+                else:
+                    verdict = "the best this database does"
+                rows.append({
+                    "chemical class": k,
+                    "your compounds": len(names),
+                    "structures in the reference set": c.get("n", 0),
+                    "% of the database": (f"{100 * c.get('fraction_of_database', 0):.2f}%"
+                                          if c.get("n") else "—"),
+                    "AUROC there": au if au is not None else "n/a",
+                    "what that means": verdict,
+                })
+            st.dataframe(pd.DataFrame(rows), hide_index=True,
+                         use_container_width=True)
+            st.caption(
+                f"Measured on the shipped database for "
+                f"{support.get('organism', org)} at "
+                f"{support.get('cutoff_ug_ml', 32):g} µg/mL with "
+                f"{support.get('protocol', 'a standard model')}; overall AUROC "
+                f"{support['overall']['auroc']:.3f} across all "
+                f"{support['overall']['n']:,} structures. A class where a "
+                f"standard model sits at chance is a class the published record "
+                f"does not support, whatever model is used. Regenerate with "
+                f"`python class_support.py`.")
+            worst = min(seen, key=lambda k: classes.get(k, {}).get("auroc") or 0)
+            wc = classes.get(worst, {})
+            if (wc.get("auroc") or 0) < 0.60 or wc.get("n", 0) < 150:
+                st.warning(
+                    f"Most of what you entered falls in **{worst}** — "
+                    f"{wc.get('n', 0)} structures, "
+                    f"{100 * wc.get('fraction_of_database', 0):.2f}% of the "
+                    f"reference set"
+                    + (f", AUROC {wc['auroc']} there" if wc.get("auroc") else "")
+                    + ". Literature values measured for the exact compound are "
+                    "still sound; analogue estimates and model verdicts in this "
+                    "chemistry are not, and should be treated as untested.")
 
 cA, cB = st.columns(2)
 buf = io.StringIO()

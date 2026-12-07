@@ -93,6 +93,53 @@ def descriptors(smiles: str) -> dict | None:
 
 
 # ---------------------------------------------------------------------------
+# What the reference data supports, by chemical class
+# ---------------------------------------------------------------------------
+# Measured per class with a standard model on the shipped database, by
+# class_support.py. This is a property of the DATABASE, not a confidence in
+# this app's lipid classifier, which has its own validation figures: it answers
+# whether the published record can support read-across in a given chemistry at
+# all. Some classes sit at chance, and a user is entitled to know that before
+# reading an estimate for a compound in one of them.
+
+
+def chemical_class(smiles: str) -> str | None:
+    """Rings, aromaticity and heteroatoms. Same definition as class_support.py.
+
+    RDKit is imported here rather than at module scope, as everywhere else in
+    this file: the app runs without it, with similarity search switched off.
+    """
+    if not smiles:
+        return None
+    try:
+        from rdkit import Chem, RDLogger
+        from rdkit.Chem import rdMolDescriptors
+        RDLogger.DisableLog("rdApp.*")
+    except Exception:
+        return None
+    m = Chem.MolFromSmiles(smiles)
+    if m is None:
+        return None
+    ar = rdMolDescriptors.CalcNumAromaticRings(m)
+    rings = rdMolDescriptors.CalcNumRings(m)
+    het = {a.GetSymbol() for a in m.GetAtoms()} - {"C", "H"}
+    if rings == 0:
+        return "acyclic/lipid" if het <= {"O"} else "acyclic/heteroatom"
+    if ar == 0:
+        return f"alicyclic/{min(rings, 3)}ring"
+    core = "N" if "N" in het else ("S" if "S" in het else
+                                   ("O" if "O" in het else "none"))
+    return f"aromatic/{min(ar, 3)}ar/{core}"
+
+
+def load_class_support(path: Path | None = None) -> dict:
+    p = path or (DATA_DIR / "class_support.json")
+    try:
+        return json.loads(Path(p).read_text())
+    except Exception:
+        return {}
+
+
 # Resolving a compound: name, SMILES, or both
 # ---------------------------------------------------------------------------
 

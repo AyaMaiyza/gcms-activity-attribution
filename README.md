@@ -179,6 +179,46 @@ that the worked example reproduces ΣFIC 0.288 with shortfall = 1/FIC throughout
 
 `data/test_cases.md` holds three pastable cases with expected numbers.
 
+## What the reference data supports, by chemical class
+
+The app shows this for whatever you enter. It is a property of the **database**,
+not a confidence in the classifier: given the reference set, how well can a
+standard model do on each class of chemistry? Measured with ECFP4 count
+fingerprints into logistic regression, leave-publication-out, on 12,742
+structures for *S. aureus* (overall AUROC 0.665).
+
+| chemical class | structures | % of database | AUROC there |
+|---|---|---|---|
+| aromatic, 2 rings, N | 2,994 | 23.5% | **0.709** |
+| alicyclic, 3+ rings (steroids, terpenoids) | 562 | 4.4% | **0.720** |
+| alicyclic, 2 rings | 202 | 1.6% | 0.706 |
+| aromatic, 3+ rings, N | 6,406 | 50.3% | 0.654 |
+| aromatic, 1 ring, N | 1,217 | 9.6% | 0.654 |
+| aromatic, 3+ rings, O | 188 | 1.5% | 0.597 |
+| aromatic, 2 rings, O (flavonoids, coumarins) | 317 | 2.5% | 0.516 |
+| acyclic with N/S/halogen | 321 | 2.5% | 0.508 |
+| aromatic, 1 ring, O (simple phenolics) | 267 | 2.1% | **0.481** |
+| **acyclic, C/H/O only (fatty acids, esters, isoprenoids)** | **66** | **0.52%** | 0.454 |
+
+Two things follow, and both are limits worth stating in a paper.
+
+**Performance is not uniform.** It runs from 0.481 — worse than a coin — to
+0.720. Simple phenolics and flavonoids, the classes a natural-products paper is
+most likely to care about, are among the worst. An aggregate AUROC of 0.665
+hides that completely.
+
+**The database is 83% aromatic nitrogen heterocycles**, because that is what
+medicinal-chemistry programmes submit to ChEMBL. Acyclic lipids — the chemistry
+that dominates a GC-MS profile of an algal or plant extract — are 66 structures,
+half a percent of the set, 15% of them active. For that chemistry the published
+record cannot support read-across at all, and the app says so rather than
+returning a number.
+
+```bash
+python class_support.py                      # regenerate
+python class_support.py --organism "Escherichia coli"
+```
+
 ## Limits to report alongside any result
 
 - **Peak area is not mass** without per-compound response calibration.
@@ -199,9 +239,11 @@ that the worked example reproduces ΣFIC 0.288 with shortfall = 1/FIC throughout
 | `test_attribution.py` | self-test |
 | `descriptor_failure.py` | reproduces the fingerprint result above |
 | `build_database.py` | add an organism from ChEMBL |
+| `class_support.py` | measures the per-class table above |
 | `data/mic_reference.csv.gz` | 76,611 MIC records, 27,819 structures, 2,122 publications, 8 organisms |
 | `data/name_cache.json` | 197 GC-MS regulars, name → structure, for offline use |
 | `data/model.json` | coefficients, domain bounds, training support, validation figures |
+| `data/class_support.json` | per-class performance of a standard model on the reference set |
 | `data/example_sargassum_methanol.csv` | the worked example |
 | `data/test_cases.md` | pastable cases with expected numbers |
 
