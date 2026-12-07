@@ -289,6 +289,27 @@ if pasted_now.strip() and pasted_now.strip() != text.strip():
                "**Run** to analyse the new text.")
 
 peaks, skipped = parse_peak_table(text)
+
+# Every concentration is endpoint x fraction/100, so a composition that does not
+# cover the chromatogram silently produces a confident-looking answer about a
+# part of it. A GC-MS run normally totals 97-100%; a partial table totals far
+# less, and nothing downstream says so.
+_area = sum(float(f) for _, f, _ in peaks)
+if peaks and _area < 95.0:
+    st.warning(
+        f"The composition adds up to **{_area:.1f}%** of the chromatogram, not "
+        f"~100%. Everything below is computed from these peaks alone — the "
+        f"missing {100 - _area:.1f}% is absent, not counted as unattributable. "
+        f"Entering the rest can only raise the explained percentage, so treat "
+        f"the shortfall here as the largest it could be, not the real one.",
+        icon="📄")
+elif peaks and _area > 105.0:
+    st.warning(
+        f"The fractions add up to **{_area:.1f}%**, above 100%. Each compound's "
+        f"concentration at the endpoint is scaled by its fraction, so every "
+        f"value below is inflated by about {_area / 100:.2f}×. Check for a "
+        f"duplicated peak or a column that is not a percentage.",
+        icon="📄")
 if skipped:
     st.warning(f"Skipped line(s) {skipped} — no numeric fraction found.")
 if not peaks:
@@ -374,16 +395,23 @@ m1.metric("ΣFIC", f"{a.sum_fic:.3f}")
 m2.metric("Explained", f"{a.percent_explained:.1f}%")
 m3.metric("Synergy needed", f"{a.synergy_needed:.1f}×" if a.synergy_needed else "—")
 m4.metric("Unattributable", f"{a.area_unattributable:.1f}%",
-          help=f"of {a.area_total:.1f}% total read")
+          help=f"of {a.area_total:.1f}% of the chromatogram entered. Peaks you "
+               f"did not enter at all are not in this figure.")
 
 st.caption("⚠️ ΣFIC is a sum, so one disputed MIC can dominate it. The per-compound "
            "shortfalls above are the robust reading: each survives a large error in "
            "its own inputs.")
-st.caption("Where each inhibitory concentration came from, as % of the composition")
+st.caption("Where each inhibitory concentration came from, as % of the "
+           f"{a.area_total:.1f}% entered")
+# Short labels: Streamlit truncates a long category name on the y-axis, and a
+# label cut to "class verdict from…" tells the reader nothing.
 st.bar_chart(pd.DataFrame({"fraction %": [
     a.area_literature, a.area_similar, a.area_model, a.area_unattributable]},
-    index=["measured for this compound", "estimated from an analogue",
-           "class verdict from the model", "no value"]), horizontal=True)
+    index=["measured", "analogue", "model", "no value"]), horizontal=True)
+st.caption("**measured** — a MIC for that exact structure in the reference "
+           "database · **analogue** — read across from its nearest measured "
+           "relative · **model** — the classifier's verdict · **no value** — "
+           "no structure, outside the model's domain, or too close to call.")
 
 # ------------------------------------------------------------------ table ---
 BASIS = {"literature": "📗 measured", "similar": "📙 analogue estimate",
