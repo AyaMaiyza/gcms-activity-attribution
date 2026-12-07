@@ -8,8 +8,25 @@ import io
 import pandas as pd
 import streamlit as st
 
-from attribution import (Database, Model, Similarity, attribute, chemical_class,
-                         load_class_support, load_name_cache, parse_peak_table)
+from attribution import (Database, Model, Similarity, attribute, load_name_cache,
+                         parse_peak_table)
+
+# The class-support panel is an addition, not a dependency. A deployment that
+# has picked up this file but not yet the matching attribution.py would
+# otherwise fail to start on the import alone, taking the whole tool down for
+# the sake of one panel. If the names are not there, the panel is skipped and
+# everything else works.
+try:
+    from attribution import chemical_class, load_class_support
+    CLASS_PANEL = True
+except ImportError:
+    CLASS_PANEL = False
+
+    def chemical_class(_smiles):
+        return None
+
+    def load_class_support(*_a, **_k):
+        return {}
 
 st.set_page_config(page_title="Extract Activity Attribution",
                    page_icon="🧪", layout="wide")
