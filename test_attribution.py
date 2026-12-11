@@ -128,7 +128,7 @@ def main() -> int:
     peaks, bad = parse_peak_table("\n".join(rows))
     if bad:
         fails.append(f"example rows skipped: {bad}")
-    a = attribute(peaks, 25.0, model, db, sim=None, name_cache=cache,
+    a = attribute(peaks, 25_000.0, model, db, sim=None, name_cache=cache,
                   allow_network=False, endpoint_is_bound=True)
     for p in a.peaks:
         if p.fic is not None and p.shortfall is not None:
@@ -142,7 +142,9 @@ def main() -> int:
           f"{len(ranked)} compounds ranked, shortfall = 1/FIC throughout")
     if ranked:
         b = ranked[0]
-        print(f"   closest candidate      {b.name} — short by {b.shortfall:,.1f}x")
+        print(f"   closest candidate      {b.name} — "
+              + (f"over its own MIC by {b.fic:,.1f}x" if b.fic and b.fic >= 1
+                 else f"short by {b.shortfall:,.1f}x"))
 
     # Each worked example in the app claims a particular outcome in its "what to
     # look for" caption. If a change to the model or the database makes an
@@ -150,6 +152,7 @@ def main() -> int:
     # would catch it. Checked with similarity off, which is the reproducible
     # setting; the thresholds are loose enough to be about direction, not value.
     cases = [
+        ("example_sargassum_methanol.csv", 25_000.0, "explained",   None),
         ("example_fatty_acid_profile.csv",   25.0, "unexplained", None),
         ("example_fatty_acid_profile.csv", 1000.0, "explained",    None),
         ("example_potent_constituent.csv",  100.0, "explained",    None),

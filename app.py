@@ -58,13 +58,16 @@ REL_EXACT = "=  titrated MIC"
 # number: the reported totals move with the similarity setting.
 EXAMPLES = {
     "Sargassum aquifolium, methanol — real GC-MS run": dict(
-        file="example_sargassum_methanol.csv", endpoint=25.0, unit="µg/mL",
+        file="example_sargassum_methanol.csv", endpoint=25.0, unit="mg/mL",
         bound=True, organism="Staphylococcus aureus",
-        about="30 peaks, 99.98% of chromatogram area, active at ≤ 25 µg/mL "
+        about="30 peaks, 99.98% of chromatogram area, active at ≤ 25 mg/mL "
               "against *S. aureus* ATCC 25923. The one measured extract here.",
-        expect="The identified peaks fall far short of the endpoint — the "
-               "ordinary outcome for an algal extract, and the reason the "
-               "isolation priority matters more than the total."),
+        expect="The identified fatty acids account for the endpoint many times "
+               "over. The question a run like this raises is not what is "
+               "missing but why the extract is so much weaker than its own "
+               "composition predicts — peak area overstating mass, poor "
+               "diffusion in agar, and binding in a crude matrix all push the "
+               "same way."),
     "Fatty-acid profile, strongly active (≤ 25 µg/mL)": dict(
         file="example_fatty_acid_profile.csv", endpoint=25.0, unit="µg/mL",
         bound=True, organism="Staphylococcus aureus",
@@ -331,8 +334,10 @@ if unresolved:
 # --------------------------------------------------------------- priority ---
 st.subheader("Isolation priority")
 st.caption("Ranked by how close each compound comes to accounting for the activity "
-           "on its own. The shortfall is the factor by which its potency would have "
-           "to exceed every reported value for it to be the active principle.")
+           "on its own. A compound short of the endpoint is listed with the factor "
+           "by which its potency would have to exceed every reported value for it "
+           "to be the active principle; one already present above its own MIC is "
+           "listed with the factor by which it exceeds it.")
 
 combine = st.toggle("Combine peaks of the same structure", value=True,
                     help="A chromatogram often splits one compound across several "
@@ -344,18 +349,29 @@ if pri:
         "rank": i + 1, "compound": p.name, "fraction %": p.fraction_percent,
         "present at endpoint (µg/mL)": round(p.conc_at_endpoint, 3),
         "its own MIC (µg/mL)": p.own_mic_text,
-        "shortfall": f"{p.shortfall:,.1f}×",
+        "vs its own MIC": (f"{p.fic:,.1f}× over" if p.fic and p.fic >= 1
+                           else f"{p.shortfall:,.1f}× short"),
         "basis": p.basis.replace("_", " "),
     } for i, p in enumerate(pri)]), hide_index=True, use_container_width=True)
     best = pri[0]
-    st.info(f"**Closest candidate: {best.name}** — present at "
-            f"{best.conc_at_endpoint:.2f} µg/mL where it needs "
-            f"{best.own_mic_text} µg/mL, so it falls short by "
-            f"**{best.shortfall:,.1f}×**. "
-            + ("Nothing in this list is within 2× of accounting for the activity."
-               if best.shortfall > 2 else
-               "This is close enough to be worth isolating and testing directly."),
-            icon="🎯")
+    if best.fic and best.fic >= 1:
+        st.info(f"**{best.name} already exceeds its own inhibitory concentration** "
+                f"— present at {best.conc_at_endpoint:,.1f} µg/mL against "
+                f"{best.own_mic_text} µg/mL, a factor of **{best.fic:,.1f}×**. "
+                "It accounts for the activity on its own, so there is no "
+                "unidentified principle to isolate. What such a result raises "
+                "instead is why the extract is not more active than it is: peak "
+                "area overstating mass, poor diffusion of the compound in agar, "
+                "and binding in a crude matrix all push that way.", icon="🎯")
+    else:
+        st.info(f"**Closest candidate: {best.name}** — present at "
+                f"{best.conc_at_endpoint:.2f} µg/mL where it needs "
+                f"{best.own_mic_text} µg/mL, so it falls short by "
+                f"**{best.shortfall:,.1f}×**. "
+                + ("Nothing in this list is within 2× of accounting for the activity."
+                   if best.shortfall > 2 else
+                   "This is close enough to be worth isolating and testing directly."),
+                icon="🎯")
 else:
     st.error("No compound could be given an inhibitory concentration, so nothing can "
              "be ranked. See the reasons in the table below.", icon="⛔")
@@ -422,7 +438,7 @@ df = pd.DataFrame([{
     "fraction %": p.fraction_percent,
     "present at endpoint (µg/mL)": round(p.conc_at_endpoint, 3),
     "its own MIC (µg/mL)": p.own_mic_text, "basis": BASIS[p.basis],
-    "shortfall ×": round(p.shortfall, 1) if p.shortfall is not None else None,
+    "shortfall ×": round(p.shortfall, 3) if p.shortfall is not None else None,
     "FIC": round(p.fic, 5) if p.fic is not None else None,
     "note": p.note, "SMILES": p.smiles,
 } for p in ranking])
