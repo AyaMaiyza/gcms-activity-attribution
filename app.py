@@ -467,6 +467,9 @@ if no_value:
 
 # ------------------------------------------------------------- additivity ---
 st.subheader("Can the identified compounds account for the activity?")
+_contrib = [p for p in ranking if p.fic]
+_bounded = [p for p in _contrib if p.own_mic_text.strip()[:1] in (">", "≥")]
+_defined = not _bounded
 if a.sum_fic <= 0:
     st.error(f"**Nothing could be attributed.** No compound has a measured value and "
              f"the model refused every one. The whole {a.area_unattributable:.1f}% is "
@@ -482,21 +485,44 @@ elif a.sum_fic < 1:
         msg += " The endpoint is an upper bound, so this percentage is one too."
     st.error(msg, icon="⚠️")
 else:
-    st.success(f"**Additivity reached** at {a.percent_explained:.1f}%. This does not "
-               f"establish that they *are* responsible: every assumption favours them. "
-               f"It can also mean the endpoint was measured too high.", icon="✅")
+    if _defined:
+        st.success(f"**Additivity reached** at {a.percent_explained:.1f}%. This does not "
+                   f"establish that they *are* responsible: every assumption favours them. "
+                   f"It can also mean the endpoint was measured too high.", icon="✅")
+    else:
+        st.warning(
+            f"**They reach the concentrations, but the total is not a number.** "
+            f"{len(_bounded)} of the {len(_contrib)} contributing values are not "
+            f"inhibitory concentrations: each is the highest concentration at which that "
+            f"compound was tested *without* inhibition, so its real value lies above the "
+            f"figure shown and the ratio formed against it is a ceiling, not a measurement. "
+            f"What the evidence supports is that these constituents reach concentrations at "
+            f"or above the highest ever tested against this organism — not by how much they "
+            f"exceed their inhibitory concentrations, which is unknown.", icon="⚠️")
 
+# A ">" or "≥" value is not an inhibitory concentration: it is the highest
+# concentration tested without inhibition. The true value lies above it, so the
+# ratio formed against it is an upper bound and a sum over such ratios has a
+# ceiling but no value. Showing one number would state more than is known.
 m1, m2, m3, m4 = st.columns(4)
-m1.metric("ΣFIC", f"{a.sum_fic:.3f}")
+m1.metric("ΣFIC" if _defined else "ΣFIC ceiling",
+          f"{a.sum_fic:.3f}" if _defined else f"≤ {a.sum_fic:.3f}")
 m2.metric("Explained", f"{a.percent_explained:.1f}%")
 m3.metric("Synergy needed", f"{a.synergy_needed:.1f}×" if a.synergy_needed else "—")
 m4.metric("Unattributable", f"{a.area_unattributable:.1f}%",
           help=f"of {a.area_total:.1f}% of the chromatogram entered. Peaks you "
                f"did not enter at all are not in this figure.")
 
-st.caption("⚠️ ΣFIC is a sum, so one disputed MIC can dominate it. The per-compound "
-           "shortfalls above are the robust reading: each survives a large error in "
-           "its own inputs.")
+if _defined:
+    st.caption("⚠️ ΣFIC is a sum, so one disputed MIC can dominate it. The per-compound "
+               "figures above are the robust reading: each survives a large error in "
+               "its own inputs.")
+else:
+    st.caption(f"⚠️ {len(_bounded)} of the {len(_contrib)} values behind this sum carry "
+               "**>** or **≥**, meaning the compound was not inhibited up to that "
+               "concentration. Its inhibitory concentration is somewhere above the figure "
+               "shown, so every ratio built on it is a ceiling and the sum has no defined "
+               "value. Read the per-compound column, not the total.")
 st.caption("Where each inhibitory concentration came from, as % of the "
            f"{a.area_total:.1f}% entered")
 # Short labels: Streamlit truncates a long category name on the y-axis, and a

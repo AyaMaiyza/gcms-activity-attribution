@@ -31,15 +31,20 @@ is already above that MIC, the margin by which it exceeds it.
 > | palmitic acid | 11.16% | 2,790 | > 103 | ≤ 27× over |
 > | methyl palmitate | 8.34% | 2,085 | ≥ 4000 | ≥ 1.9× short |
 >
-> The identified fatty acids account for the activity several times over, so
-> there is no unidentified principle to isolate. A result like this turns the
-> question around: what needs explaining is why the extract is not *more* active
-> than it is, given what it contains.
+> Read the relation signs before the numbers. **`≥ 4000` is not a MIC** — it is
+> the highest concentration at which that compound was tested *without* being
+> inhibited. Its real inhibitory concentration lies somewhere above 4000, so the
+> ratio you see is a ceiling, and a sum over such ratios has no defined value.
+> The tool says so rather than printing a total.
 >
-> Note how much the endpoint does. The same composition at ≤ 25 µg/mL — a
+> What this run supports: the identified constituents reach concentrations at or
+> above the highest at which they have ever been tested, so the extract's
+> activity needs no unidentified principle to explain it. What it does not
+> support: any statement of *by how much* they exceed their MICs.
+>
+> Note also how much the endpoint does. The same composition at ≤ 25 µg/mL — a
 > thousandfold lower, and the figure this extract was first recorded at — gives
-> ΣFIC 0.29 and the opposite conclusion. Check the units on your endpoint before
-> reading anything into the output.
+> the opposite conclusion. Check the units on your endpoint first.
 
 **Whether additivity closes.** `ΣFIC` over the identified compounds, and the
 synergy that would have to exist to close the gap. Read it as a bound: it is a
@@ -50,6 +55,13 @@ Everything is one-sided in favour of the identified compounds: the **lowest**
 reported MIC is used, peak area is treated as mass unless you say it is
 calibrated, and compounds with no value contribute nothing. A large shortfall is
 therefore a sound exclusion; a small one is a lead, not a conclusion.
+
+That bias has a direction, and the direction matters. Taking the lowest reported
+value makes an **exclusion** conservative — even at its most potent, the compound
+falls short. It makes an **inclusion** the opposite of conservative, because the
+lowest value may come from another strain or a single disputed source. If your
+result is that a compound clears its MIC, check which record supplied the number
+before you believe the margin.
 
 ## Input
 
