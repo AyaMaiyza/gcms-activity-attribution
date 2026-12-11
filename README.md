@@ -24,12 +24,16 @@ is already above that MIC, the margin by which it exceeds it.
 > *Sargassum* methanol extract, active at ≤ 25 mg/mL against *S. aureus*
 > ATCC 25923:
 >
-> | compound | fraction | present at endpoint | its own MIC | vs its own MIC |
+> | compound | fraction | present at endpoint | reported | vs that figure |
 > |---|---|---|---|---|
-> | phytol (3 peaks) | 27.06% | 6,765 µg/mL | 31 | **218× over** |
-> | oleic acid | 5.21% | 1,302 | 32 | 41× over |
-> | palmitic acid | 11.16% | 2,790 | > 103 | ≤ 27× over |
-> | methyl palmitate | 8.34% | 2,085 | ≥ 4000 | ≥ 1.9× short |
+> | phytol (3 peaks) | 27.06% | 6,765 µg/mL | **=** 31 | 218× over |
+> | oleic acid | 5.21% | 1,302 | **=** 32 ‡ | 41× over |
+> | palmitic acid | 11.16% | 2,790 | **>** 103 | ≤ 27× over |
+> | methyl palmitate | 8.34% | 2,085 | **≥** 4000 | ≥ 1.9× short |
+>
+> ‡ measured on a different strain. Restricted to the strain this extract was
+> tested on, oleic acid's only record is ≥ 1600 µg/mL — and the compound then
+> sits *below* it. Set the organism carefully, and read the strain column.
 >
 > Read the relation signs before the numbers. **`≥ 4000` is not a MIC** — it is
 > the highest concentration at which that compound was tested *without* being
@@ -195,7 +199,8 @@ python test_attribution.py
 Verifies the descriptors against reference values, that the refusal gate fires
 where it should, that all three input shapes parse, that offline name resolution
 works, that the database loads with citations, that similarity search runs, that
-the worked example reproduces ΣFIC 288.2 with shortfall = 1/FIC throughout, and
+the worked example still reproduces its ΣFIC ceiling of 288.2 with shortfall =
+1/FIC throughout, and
 that each of the six worked examples in the app still gives the outcome its
 caption claims.
 
