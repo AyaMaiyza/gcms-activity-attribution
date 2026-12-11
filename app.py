@@ -130,6 +130,45 @@ if _pending in EXAMPLES:
         st.session_state["organism"] = ex["organism"]
     st.session_state["loaded_example"] = _pending
 
+# A banner that states the question the tool answers: a chromatogram, the
+# concentration a compound needs to inhibit on its own, and the one peak that
+# clears it. Greys and mid-tones only, so it reads on the light and the dark
+# theme alike; no background fill, so it sits on whichever the viewer has.
+def _peak(cx: float, w: float, h: float, base: float = 118.0) -> str:
+    """One chromatographic peak as a smooth closed path."""
+    return (f"M{cx - w},{base} "
+            f"C{cx - w * .45},{base} {cx - w * .38},{base - h} {cx},{base - h} "
+            f"C{cx + w * .38},{base - h} {cx + w * .45},{base} {cx + w},{base} Z")
+
+
+_QUIET = [(118, 26, 32), (196, 21, 20), (294, 29, 50), (392, 23, 26),
+          (632, 25, 38), (712, 19, 16), (812, 29, 55), (910, 21, 24),
+          (1000, 27, 42), (1090, 19, 18)]
+_FOCAL = (512, 33, 92)
+_MIC_Y = 118 - 62          # the threshold line: only the focal peak crosses it
+
+HEADER_SVG = f"""
+<svg viewBox="0 0 1200 150" width="100%" height="104" role="img"
+     aria-label="A chromatogram in which one peak rises above the concentration
+                 a compound needs to inhibit on its own."
+     xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 0 .25rem">
+  <g fill="#8ba3b8" fill-opacity=".30" stroke="#8ba3b8" stroke-opacity=".55"
+     stroke-width="1.4">
+    {''.join(f'<path d="{_peak(*p)}"/>' for p in _QUIET)}
+  </g>
+  <path d="{_peak(*_FOCAL)}" fill="#3d8fc4" fill-opacity=".48"
+        stroke="#3d8fc4" stroke-width="2.2"/>
+  <circle cx="{_FOCAL[0]}" cy="{118 - _FOCAL[2]}" r="5" fill="#3d8fc4"/>
+  <line x1="40" y1="{_MIC_Y}" x2="1120" y2="{_MIC_Y}" stroke="#c2703f"
+        stroke-width="1.6" stroke-dasharray="7 6" stroke-opacity=".85"/>
+  <text x="1128" y="{_MIC_Y + 4}" font-size="15" fill="#c2703f"
+        fill-opacity=".95" font-family="system-ui,sans-serif">MIC</text>
+  <line x1="40" y1="118" x2="1160" y2="118" stroke="#9aa0a6"
+        stroke-opacity=".45" stroke-width="1.2"/>
+</svg>
+"""
+
+st.markdown(HEADER_SVG, unsafe_allow_html=True)
 st.title("Extract Activity Attribution")
 st.caption("Which compound in an extract can account for its antibacterial "
            "activity — and which should you isolate first?")
