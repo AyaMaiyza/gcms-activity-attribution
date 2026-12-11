@@ -132,40 +132,80 @@ if _pending in EXAMPLES:
 
 # A banner that states the question the tool answers: a chromatogram, the
 # concentration a compound needs to inhibit on its own, and the one peak that
-# clears it. Greys and mid-tones only, so it reads on the light and the dark
-# theme alike; no background fill, so it sits on whichever the viewer has.
-def _peak(cx: float, w: float, h: float, base: float = 118.0) -> str:
+# clears it. The wave ribbons are decoration; they are kept clear of the
+# baseline so they never read as part of the trace.
+_W, _H = 2160, 620
+_BASE, _MIC_Y = 430, 300
+_X1, _X2 = 760, 1460
+
+
+def _peak(cx: float, w: float, h: float, base: float = _BASE) -> str:
     """One chromatographic peak as a smooth closed path."""
     return (f"M{cx - w},{base} "
             f"C{cx - w * .45},{base} {cx - w * .38},{base - h} {cx},{base - h} "
             f"C{cx + w * .38},{base - h} {cx + w * .45},{base} {cx + w},{base} Z")
 
 
-_QUIET = [(118, 26, 32), (196, 21, 20), (294, 29, 50), (392, 23, 26),
-          (632, 25, 38), (712, 19, 16), (812, 29, 55), (910, 21, 24),
-          (1000, 27, 42), (1090, 19, 18)]
-_FOCAL = (512, 33, 92)
-_MIC_Y = 118 - 62          # the threshold line: only the focal peak crosses it
+def _band(y0, c1, c2, y1, dy):
+    """A ribbon between one cubic curve and the same curve shifted down."""
+    return (f"M-20,{y0} C{_X1},{c1} {_X2},{c2} {_W + 20},{y1} "
+            f"L{_W + 20},{y1 + dy} C{_X2},{c2 + dy} {_X1},{c1 + dy} -20,{y0 + dy} Z")
+
+
+def _cap(y0, c1, c2, y1, edge):
+    """The area between a cubic curve and the top or bottom edge."""
+    return (f"M-20,{edge} L{_W + 20},{edge} L{_W + 20},{y1} "
+            f"C{_X2},{c2} {_X1},{c1} -20,{y0} Z")
+
+
+_QUIET = [(195, 47, 58), (345, 38, 36), (530, 52, 90), (705, 42, 48),
+          (1140, 45, 68), (1295, 34, 30), (1480, 52, 96), (1655, 38, 42),
+          (1830, 48, 76), (1985, 34, 32)]
+_FOCAL = (925, 58, 165)
 
 HEADER_SVG = f"""
-<svg viewBox="0 0 1200 132" role="img"
+<svg viewBox="0 0 {_W} {_H}" role="img" xmlns="http://www.w3.org/2000/svg"
      aria-label="A chromatogram in which one peak rises above the concentration
                  a compound needs to inhibit on its own."
-     xmlns="http://www.w3.org/2000/svg"
-     style="display:block;width:100%;height:auto;margin:0 0 .35rem">
-  <g fill="#8ba3b8" fill-opacity=".42" stroke="#8ba3b8" stroke-opacity=".75"
-     stroke-width="1.6">
+     style="display:block;width:100%;height:auto;border-radius:14px;margin:0 0 .4rem">
+  <defs>
+    <linearGradient id="bgw" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#fbfdff"/>
+      <stop offset="1" stop-color="#f3f9fd"/>
+    </linearGradient>
+    <linearGradient id="deepw" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9cc6e8"/><stop offset=".55" stop-color="#cfe4f5"/>
+      <stop offset="1" stop-color="#8fbfe4"/>
+    </linearGradient>
+    <linearGradient id="palew" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d8e9f7"/><stop offset=".5" stop-color="#eef6fc"/>
+      <stop offset="1" stop-color="#cfe2f3"/>
+    </linearGradient>
+  </defs>
+  <rect width="{_W}" height="{_H}" rx="14" fill="url(#bgw)"/>
+  <path d="{_cap(60, 280, -40, 128, 0)}" fill="url(#palew)" opacity=".9"/>
+  <path d="{_band(34, 250, -70, 84, 34)}" fill="url(#deepw)" opacity=".8"/>
+  <path d="{_band(110, 300, 0, 160, 20)}" fill="#8fbfe4" opacity=".30"/>
+  <path d="M{_W + 20},-20 C{_W - 260},50 {_W - 150},140 {_W + 20},250 Z"
+        fill="url(#deepw)" opacity=".28"/>
+  <path d="{_cap(566, 474, 648, 524, _H)}" fill="url(#palew)" opacity=".9"/>
+  <path d="{_band(560, 470, 646, 512, 30)}" fill="url(#deepw)" opacity=".8"/>
+  <path d="{_band(516, 452, 608, 482, 16)}" fill="#8fbfe4" opacity=".30"/>
+  <path d="M{_W + 20},{_H + 20} C{_W - 260},{_H - 50} {_W - 150},{_H - 140} {_W + 20},{_H - 250} Z"
+        fill="url(#deepw)" opacity=".28"/>
+  <g fill="#c3d6e4" fill-opacity=".55" stroke="#a9c2d6" stroke-opacity=".9"
+     stroke-width="2.4">
     {''.join(f'<path d="{_peak(*p)}"/>' for p in _QUIET)}
   </g>
-  <path d="{_peak(*_FOCAL)}" fill="#3d8fc4" fill-opacity=".55"
-        stroke="#3d8fc4" stroke-width="2.4"/>
-  <circle cx="{_FOCAL[0]}" cy="{118 - _FOCAL[2]}" r="5.5" fill="#3d8fc4"/>
-  <line x1="40" y1="{_MIC_Y}" x2="1118" y2="{_MIC_Y}" stroke="#c2703f"
-        stroke-width="1.8" stroke-dasharray="7 6" stroke-opacity=".9"/>
-  <text x="1128" y="{_MIC_Y + 6}" font-size="19" fill="#c2703f"
-        font-family="system-ui,sans-serif">MIC</text>
-  <line x1="40" y1="118" x2="1160" y2="118" stroke="#9aa0a6"
-        stroke-opacity=".55" stroke-width="1.3"/>
+  <path d="{_peak(*_FOCAL)}" fill="#7cbbe8" fill-opacity=".62"
+        stroke="#1f8ad0" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="{_FOCAL[0]}" cy="{_BASE - _FOCAL[2] - 8}" r="15" fill="#1f8ad0"/>
+  <line x1="70" y1="{_MIC_Y}" x2="1960" y2="{_MIC_Y}" stroke="#d9641e"
+        stroke-width="5" stroke-dasharray="26 20" stroke-linecap="round"/>
+  <text x="1995" y="{_MIC_Y + 15}" font-size="46" font-weight="600"
+        fill="#d9641e" font-family="system-ui,-apple-system,sans-serif">MIC</text>
+  <line x1="70" y1="{_BASE}" x2="2090" y2="{_BASE}" stroke="#9fb4c4"
+        stroke-opacity=".8" stroke-width="2.6"/>
 </svg>
 """
 
