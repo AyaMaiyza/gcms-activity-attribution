@@ -16,22 +16,30 @@ streamlit run app.py
 
 ## What it tells you
 
-**Isolation priority.** For each compound, the **shortfall**: the factor by which
-its potency would have to exceed every reported value for it to be the active
-principle on its own.
+**Isolation priority.** For each compound, where it stands against its own MIC:
+either the **shortfall** — the factor by which its potency would have to exceed
+every reported value for it to be the active principle on its own — or, when it
+is already above that MIC, the margin by which it exceeds it.
 
-> *Sargassum* methanol extract, active at ≤ 25 µg/mL against *S. aureus*
+> *Sargassum* methanol extract, active at ≤ 25 mg/mL against *S. aureus*
 > ATCC 25923:
 >
-> | compound | fraction | present at endpoint | its own MIC | shortfall |
+> | compound | fraction | present at endpoint | its own MIC | vs its own MIC |
 > |---|---|---|---|---|
-> | phytol (3 peaks) | 27.06% | 6.77 µg/mL | 31 | **4.6×** |
-> | oleic acid | 5.21% | 1.30 | 32 | 24.6× |
-> | palmitic acid | 11.16% | 2.79 | > 103 | 36.8× |
-> | methyl palmitate | 8.34% | 2.09 | ≥ 4000 | 1,918× |
+> | phytol (3 peaks) | 27.06% | 6,765 µg/mL | 31 | **218× over** |
+> | oleic acid | 5.21% | 1,302 | 32 | 41× over |
+> | palmitic acid | 11.16% | 2,790 | > 103 | ≤ 27× over |
+> | methyl palmitate | 8.34% | 2,085 | ≥ 4000 | ≥ 1.9× short |
 >
-> Nothing is within 2×. Phytol is the only compound worth isolating, and its
-> reported MIC is itself disputed (31 vs > 512 µg/mL in two papers).
+> The identified fatty acids account for the activity several times over, so
+> there is no unidentified principle to isolate. A result like this turns the
+> question around: what needs explaining is why the extract is not *more* active
+> than it is, given what it contains.
+>
+> Note how much the endpoint does. The same composition at ≤ 25 µg/mL — a
+> thousandfold lower, and the figure this extract was first recorded at — gives
+> ΣFIC 0.29 and the opposite conclusion. Check the units on your endpoint before
+> reading anything into the output.
 
 **Whether additivity closes.** `ΣFIC` over the identified compounds, and the
 synergy that would have to exist to close the gap. Read it as a bound: it is a
@@ -174,8 +182,10 @@ python test_attribution.py
 
 Verifies the descriptors against reference values, that the refusal gate fires
 where it should, that all three input shapes parse, that offline name resolution
-works, that the database loads with citations, that similarity search runs, and
-that the worked example reproduces ΣFIC 0.288 with shortfall = 1/FIC throughout.
+works, that the database loads with citations, that similarity search runs, that
+the worked example reproduces ΣFIC 288.2 with shortfall = 1/FIC throughout, and
+that each of the six worked examples in the app still gives the outcome its
+caption claims.
 
 `data/test_cases.md` holds three pastable cases with expected numbers.
 
