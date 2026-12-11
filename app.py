@@ -148,23 +148,24 @@ _FOCAL = (512, 33, 92)
 _MIC_Y = 118 - 62          # the threshold line: only the focal peak crosses it
 
 HEADER_SVG = f"""
-<svg viewBox="0 0 1200 150" width="100%" height="104" role="img"
+<svg viewBox="0 0 1200 132" role="img"
      aria-label="A chromatogram in which one peak rises above the concentration
                  a compound needs to inhibit on its own."
-     xmlns="http://www.w3.org/2000/svg" style="display:block;margin:0 0 .25rem">
-  <g fill="#8ba3b8" fill-opacity=".30" stroke="#8ba3b8" stroke-opacity=".55"
-     stroke-width="1.4">
+     xmlns="http://www.w3.org/2000/svg"
+     style="display:block;width:100%;height:auto;margin:0 0 .35rem">
+  <g fill="#8ba3b8" fill-opacity=".42" stroke="#8ba3b8" stroke-opacity=".75"
+     stroke-width="1.6">
     {''.join(f'<path d="{_peak(*p)}"/>' for p in _QUIET)}
   </g>
-  <path d="{_peak(*_FOCAL)}" fill="#3d8fc4" fill-opacity=".48"
-        stroke="#3d8fc4" stroke-width="2.2"/>
-  <circle cx="{_FOCAL[0]}" cy="{118 - _FOCAL[2]}" r="5" fill="#3d8fc4"/>
-  <line x1="40" y1="{_MIC_Y}" x2="1120" y2="{_MIC_Y}" stroke="#c2703f"
-        stroke-width="1.6" stroke-dasharray="7 6" stroke-opacity=".85"/>
-  <text x="1128" y="{_MIC_Y + 4}" font-size="15" fill="#c2703f"
-        fill-opacity=".95" font-family="system-ui,sans-serif">MIC</text>
+  <path d="{_peak(*_FOCAL)}" fill="#3d8fc4" fill-opacity=".55"
+        stroke="#3d8fc4" stroke-width="2.4"/>
+  <circle cx="{_FOCAL[0]}" cy="{118 - _FOCAL[2]}" r="5.5" fill="#3d8fc4"/>
+  <line x1="40" y1="{_MIC_Y}" x2="1118" y2="{_MIC_Y}" stroke="#c2703f"
+        stroke-width="1.8" stroke-dasharray="7 6" stroke-opacity=".9"/>
+  <text x="1128" y="{_MIC_Y + 6}" font-size="19" fill="#c2703f"
+        font-family="system-ui,sans-serif">MIC</text>
   <line x1="40" y1="118" x2="1160" y2="118" stroke="#9aa0a6"
-        stroke-opacity=".45" stroke-width="1.2"/>
+        stroke-opacity=".55" stroke-width="1.3"/>
 </svg>
 """
 
