@@ -8,5 +8,19 @@
       "affiliation": "Informatics Research Institute (IRI), City of Scientific Research and Technological Applications (SRTA-City), Alexandria, Egypt"
     }
   ],
-  "keywords": ["GC-MS", "dereplication", "minimum inhibitory concentration", "activity attribution", "ChEMBL", "natural products"]
+  "keywords": [
+    "GC-MS",
+    "dereplication",
+    "minimum inhibitory concentration",
+    "activity attribution",
+    "ChEMBL",
+    "natural products"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/AyaMaiyza/gcms-activity-attribution",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
 }

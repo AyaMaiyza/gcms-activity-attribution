@@ -12,6 +12,7 @@ authors:
       Informatics Research Institute (IRI), City of Scientific
       Research and Technological Applications (SRTA-City),
       Alexandria, Egypt
+doi: 10.5281/zenodo.25123203
 repository-code: 'https://github.com/AyaMaiyza/gcms-activity-attribution'
 url: 'https://gcms-activity-attribution.streamlit.app'
 abstract: >-
