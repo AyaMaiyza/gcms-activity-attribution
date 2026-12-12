@@ -289,3 +289,13 @@ python class_support.py --organism "Escherichia coli"
 
 Reference MIC data is from [ChEMBL](https://www.ebi.ac.uk/chembl/) (CC BY-SA
 3.0); names are resolved against [PubChem](https://pubchem.ncbi.nlm.nih.gov/).
+
+## Licence
+
+The code in this repository is released under the MIT licence; see `LICENSE`.
+
+The bundled reference data (`data/mic_reference.csv.gz` and the tables derived
+from it) is extracted from ChEMBL and remains under ChEMBL's own CC BY-SA 3.0
+licence. Reusing that data, or anything derived from it, carries the
+attribution and share-alike conditions of that licence; the MIT grant above
+covers the code only.
