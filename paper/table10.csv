@@ -1,0 +1,27 @@
+"# Table 10. Constituents of the S. aquifolium methanol extract identified by GC-MS, after removal of a column-bleed siloxane peak (2.46% of raw area) and renormalisation of the remaining 29 peaks, with peaks of the same structure combined. Concentrations are each constituent's share of the extract's endpoint of 25 mg/mL. The fourth column gives every value reported for that compound against this strain: ≥ or > marks the highest concentration tested without inhibition, a lower bound rather than a measurement, and = marks a measured inhibitory concentration. Twenty-two of the 25 constituents, 55.5% of the chromatogram area, have no record against this strain."
+Constituent,Area (%),At endpoint (mg/mL),Reported against ATCC 25923 (µg/mL),vs the highest tested
+phytol-type isomer,27.75,6.94,"> 512 (Xiong et al., 2013); = 31 (Baloyi et al., 2023)",13.5× above
+palmitic acid,11.44,2.86,"≥ 1,600 (Castro et al., 2009); > 103 (ChEMBL document CHEMBL1150144); ≥ 103 (ChEMBL document CHEMBL1150144)",1.8× above
+methyl palmitate,8.55,2.14,not tested,—
+oleic acid,5.34,1.34,"≥ 1,600 (Castro et al., 2009)",1.2× below
+methyl vaccenate,5.01,1.25,not tested,—
+ethyl palmitate,4.29,1.07,not tested,—
+acetaldehyde diethyl acetal,4.15,1.04,not tested,—
+erucamide,3.99,1.00,not tested,—
+methyl arachidonate,3.37,0.84,not tested,—
+methyl palmitoleate,2.82,0.70,not tested,—
+"methyl linoleate (E,E)",2.77,0.69,not tested,—
+"1,3-dipalmitin",2.65,0.66,not tested,—
+methyl linolenate,2.20,0.55,not tested,—
+ethyl arachidonate,1.96,0.49,not tested,—
+beta-carotene,1.91,0.48,not tested,—
+methyl 12-methyltridecanoate,1.73,0.43,not tested,—
+ethyl oleate,1.66,0.42,not tested,—
+hexahydrofarnesyl acetone,1.50,0.37,not tested,—
+UNRESOLVED (see note),1.46,0.36,not tested,—
+"2,6,10-trimethyltetradecane",1.04,0.26,not tested,—
+"3,7,11-trimethyl-1-dodecanol",1.02,0.25,not tested,—
+ethyl linoleate,0.92,0.23,not tested,—
+ethyl palmitoleate,0.89,0.22,not tested,—
+unresolved steroid-like hit,0.84,0.21,not tested,—
+rhodopin (unresolved),0.74,0.18,not tested,—

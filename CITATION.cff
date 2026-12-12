@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+title: GC-MS activity attribution
+message: >-
+  If you use this software, please cite it using the metadata
+  from this file.
+type: software
+authors:
+  - given-names: Aya
+    name-particle: I.
+    family-names: Maiyza
+    affiliation: >-
+      Informatics Research Institute (IRI), City of Scientific
+      Research and Technological Applications (SRTA-City),
+      Alexandria, Egypt
+repository-code: 'https://github.com/AyaMaiyza/gcms-activity-attribution'
+url: 'https://gcms-activity-attribution.streamlit.app'
+abstract: >-
+  Given the GC-MS composition of an extract and the concentration
+  at which it was active, this tool matches each identified
+  constituent to what has been reported for it against the chosen
+  organism, computes the concentration at which that constituent
+  is present at the extract's endpoint, and reports what fraction
+  of the required inhibition the identified constituents account
+  for. It distinguishes a measured inhibitory concentration from a
+  censored bound, and reports a summed FIC only where every value
+  is a measurement.
+keywords:
+  - GC-MS
+  - dereplication
+  - minimum inhibitory concentration
+  - activity attribution
+  - ChEMBL
+  - natural products

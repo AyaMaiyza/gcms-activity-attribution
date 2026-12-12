@@ -1,0 +1,9 @@
+"# Table 12. Seven model families fitted to the Staphylococcus aureus reference database under five-fold cross-validation grouped by publication, at an activity cut-off of 32 µg/mL. Structures are described by ECFP4 count fingerprints folded to 1,024 dimensions. AUROC is computed from out-of-fold predictions, over the whole set and over the acyclic C/H/O lipids alone, the class to which every constituent of this extract belongs; the interval is from 2,000 bootstrap resamples. The baseline answers with the class prior and is included to show what the imbalance of the database achieves on its own."
+Model,"AUROC, all 12,789 structures","AUROC, acyclic C/H/O lipids, n = 64 (95% CI)",Balanced accuracy,Specificity
+always-active baseline,0.473,0.394 (0.26–0.51),0.500,0.000
+naive Bayes,0.644,0.405 (0.19–0.64),0.597,0.717
+k-nearest neighbours,0.653,0.289 (0.16–0.44),0.604,0.505
+logistic regression,0.656,0.362 (0.17–0.59),0.608,0.542
+random forest,0.710,0.478 (0.29–0.68),0.635,0.551
+gradient boosting,0.695,0.367 (0.19–0.58),0.628,0.538
+neural net (MLP),0.680,0.325 (0.15–0.51),0.629,0.569

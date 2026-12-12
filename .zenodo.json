@@ -1,0 +1,12 @@
+{
+  "title": "GC-MS activity attribution",
+  "description": "<p>Given the GC-MS composition of an extract and the concentration at which it was active, this tool matches each identified constituent to what has been reported for it against the chosen organism, computes the concentration at which that constituent is present at the extract's endpoint, and reports what fraction of the required inhibition the identified constituents account for. A measured inhibitory concentration is distinguished from a censored bound, and a summed FIC is reported only where every value is a measurement.</p>",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Maiyza, Aya I.",
+      "affiliation": "Informatics Research Institute (IRI), City of Scientific Research and Technological Applications (SRTA-City), Alexandria, Egypt"
+    }
+  ],
+  "keywords": ["GC-MS", "dereplication", "minimum inhibitory concentration", "activity attribution", "ChEMBL", "natural products"]
+}
